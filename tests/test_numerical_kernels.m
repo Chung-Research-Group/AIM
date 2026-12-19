@@ -406,6 +406,26 @@ function testAdsorptionStepIastNonIsoPreallocatesFullStateVector(testCase)
     verifyNonIsothermalBoundaryDerivativesAreClamped(testCase, derivatives, N);
 end
 
+function testEdslAndIastShareThermalBalanceDuringDesorption(testCase)
+    global Henry_Coeff
+    N = 12;
+    [params, iso, comp_num] = nonIsothermalTestFixture(N);
+    Henry_Coeff = iso(2, 1) * iso(3, 1);
+    params(10) = 59;  % Keep adsorbed and gas heat capacities distinct.
+
+    % With no adsorbate in the gas, both models have zero equilibrium loading.
+    state = reshape(neutralNonIsothermalStateVector(N), N+2, 12);
+    z = ((1:N)' - 0.5) / N;
+    state(2:end-1, 1) = 1 + 0.01*(1-z).^2;
+    state(:, 2) = 0;
+    state(2:end-1, 6) = 0.2*z;
+    state(2:end-1, 11) = 1.04 + 0.02*z;  % Also exercise the thermal inlet.
+
+    edsl = Adsorption_step_EDSL_Non_Iso(0, state(:), params, iso, comp_num);
+    iast = Adsorption_step_IAST_Non_Iso(0, state(:), params, iso, comp_num);
+    verifyEqual(testCase, edsl, iast, 'AbsTol', 1e-11, 'RelTol', 1e-12);
+end
+
 function iso = singleSiteLangmuir(capacity, affinity)
     iso = zeros(7, 1);
     iso(1) = 1;

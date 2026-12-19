@@ -92,8 +92,6 @@ function derivatives = Adsorption_step_EDSL_Non_Iso(~, state_vars, Params, isoth
     dTdt3       = zeros(N+2, 1)    ;
     dTdt4       = zeros(N+2, 1)    ;
     dTdt5       = zeros(N+2, 1)    ;
-    dTdt6       = zeros(N+2, 1)    ;
-    dTdt7       = zeros(N+2, 1)    ;
     dTwdt       = zeros(N+2, 1)    ;
     dTwdt1      = zeros(N+2 ,1)    ;
     dTwdt2      = zeros(N+2, 1)    ;
@@ -119,9 +117,9 @@ function derivatives = Adsorption_step_EDSL_Non_Iso(~, state_vars, Params, isoth
     D_l  = 0.7*D_m + v_0*r_p  ;                
     Pe   = v_0*L/D_l;                          
     phi  = R*T_0*q_s0*ro_s/epsilon_3/P_0   ;      
-    sigma_ads = ro_s*C_pa*q_s0;
+    sigma_ads = ro_s*(C_pa-C_pg)*q_s0;
     ro_g = P(1:N+2).*P_0/R./T(1:N+2)/T_0      ;
-    Pe_h = epsilon_3*v_0*L*ro_g(1)*C_pg/K_z       ;  
+    Pe_h = v_0*L*ro_g(1)*C_pg/K_z       ;
     MW_t = MW_1.*y_1 + MW_2.*y_2 + MW_3.*y_3...
             + MW_4.*y_4 + MW_5.*(1-y_1-y_2-y_3-y_4)  ;
 %   
@@ -139,7 +137,7 @@ function derivatives = Adsorption_step_EDSL_Non_Iso(~, state_vars, Params, isoth
     y_2(1) = (y_2(2) + v_0/v_0/epsilon*Pe*y_0_2*0.5*dz)/(1 + v_0/v_0/epsilon*Pe*0.5*dz);               
     y_3(1) = (y_3(2) + v_0/v_0/epsilon*Pe*y_0_3*0.5*dz)/(1 + v_0/v_0/epsilon*Pe*0.5*dz);        
     y_4(1) = (y_4(2) + v_0/v_0/epsilon*Pe*y_0_4*0.5*dz)/(1 + v_0/v_0/epsilon*Pe*0.5*dz);         
-    T(1) = (T(2) + v_0/v_0/epsilon*Pe_h*T_0/T_0*0.5*dz)/(1 + v_0/v_0/epsilon*Pe_h*0.5*dz);       
+    T(1) = (T(2) + Pe_h*T_0/T_0*0.5*dz)/(1 + Pe_h*0.5*dz);
     Tw(1) = T_amb/T_0;
 
     if Params(end) == 1
@@ -307,11 +305,10 @@ function derivatives = Adsorption_step_EDSL_Non_Iso(~, state_vars, Params, isoth
 %   2.2) Calculate the temperature change due to advection
   
     PvT          = Ph(1:N+1).*vh(1:N+1)./Th(1:N+1) ;
-    Pv           = Ph(1:N+1).*vh(1:N+1)            ;
-%     dTdt2(2:N+1) = -epsilon.*C_pg.*P_0./R./T_0.*((Pv(2:N+1)-Pv(1:N))- ... 
-%                     T(2:N+1).*(PvT(2:N+1)-PvT(1:N)))./dz./sink_term      ;
-    dTdt2(2:N+1) = - epsilon .* C_pg .* P_0 .* (Pv(2:N+1)-Pv(1:N)) ./dz ...
-                    ./ (T_0 * R) ./ sink_term    ;
+
+    dTdt2(2:N+1) = -epsilon .* C_pg .* P_0 ./ (R * T_0) ...
+                    .* ((PvT(2:N+1) .* (Th(2:N+1) - T(2:N+1)) + PvT(1:N) .* (T(2:N+1) - Th(1:N))) ./ dz) ...
+                    ./ sink_term;
 %   
 %%   2.3) Calculate the temperature change due to adsorption/desoprtion enthalpy  
     % generation_term_1 = -(deltaU_1-R.* T .* T_0);
@@ -338,20 +335,16 @@ function derivatives = Adsorption_step_EDSL_Non_Iso(~, state_vars, Params, isoth
                          generation_term_4.* dx4dt(2:N+1) + ...
                          generation_term_5.* dx5dt(2:N+1))./sink_term     ; 
 %    
-%%  2.4) Temperature Change due to mass capacity change of gas
-
-    dTdt5(2:N+1) = -C_pg .* epsilon_3 .* P_0 .* dPdt(2:N+1)...
-                   ./ (R * T_0) ./ sink_term;
-%%  2.5) Temperature change due to heat transfer to wall
-    % T_w = (T_wall)/T_0  ;
-    dTdt6(2:N+1) = (2 * h_in * L / r_in /v_0) .* (Tw(2:N+1) - T(2:N+1)) ./ sink_term;
-   
-%%  2.7) Temperature change due to mass transfer from gas to adsorbent
-    dTdt7(2:N+1) = - sigma_ads .* T(2:N+1) .* (dx1dt(2:N+1) + dx2dt(2:N+1) + ...
+%%  2.4) Temperature change due to mass transfer from gas to adsorbent
+    dTdt4(2:N+1) = - sigma_ads .* T(2:N+1) .* (dx1dt(2:N+1) + dx2dt(2:N+1) + ...
                            dx3dt(2:N+1) + dx4dt(2:N+1) + dx5dt(2:N+1)) ./ sink_term;
-%%   2.8) Total sum of all temperature derivatives 
-        dTdt(2:N+1) = dTdt1(2:N+1) + dTdt2(2:N+1) + dTdt3(2:N+1) + dTdt4(2:N+1)...
-                       + dTdt5(2:N+1) + dTdt6(2:N+1) + dTdt7(2:N+1);
+
+%%  2.5) Temperature change due to heat transfer to wall
+    dTdt5(2:N+1) = (2 * h_in * L / r_in /v_0) .* (Tw(2:N+1) - T(2:N+1)) ./ sink_term;
+
+%%   2.7) Total sum of all temperature derivatives
+    dTdt(2:N+1) = dTdt1(2:N+1) + dTdt2(2:N+1) + dTdt3(2:N+1) + dTdt4(2:N+1)...
+                    + dTdt5(2:N+1);
 %
 %% Wall energy balance
 dTwdt1(2:N+1) = K_w/ro_w/C_pw/v_0/L .* d2Twdz2(2:N+1);
