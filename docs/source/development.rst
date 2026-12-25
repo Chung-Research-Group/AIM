@@ -18,9 +18,9 @@ From the repository root, run:
    buildtool check
    buildtool test
 
-Pull requests run repository hygiene, MATLAB Code Analyzer, and numerical
-tests. The test matrix covers R2024a on Linux and the latest MATLAB release on
-Windows. The required checks and artifact policy are documented in
+Pull requests run repository hygiene checks, MATLAB Code Analyzer on Linux,
+and numerical tests on Linux and Windows. All MATLAB checks use R2025b.
+The required checks and artifact policy are documented in
 `.github/CI.md <https://github.com/Chung-Research-Group/AIM/blob/main/.github/CI.md>`_.
 
 Build these docs locally

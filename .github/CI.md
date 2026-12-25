@@ -9,9 +9,9 @@ merge blocker.
 | Check | Purpose | Failure condition |
 |---|---|---|
 | Repository hygiene | Portable and reviewable repository state | Whitespace errors in changed lines, unresolved conflict markers, case-insensitive path or MATLAB source-name collisions, tracked temporary/build output, or missing CI-critical files |
-| MATLAB Code Analyzer (R2024a) | Parse and statically inspect the full `src`, `tests`, and build file | Any Code Analyzer **error**. Warnings are retained in SARIF/MAT artifacts but are not yet blocking |
-| MATLAB tests (R2024a / Linux) | Enforce the documented minimum MATLAB release and numerical invariants | Any failed, incomplete, or warning-emitting test |
-| MATLAB tests (latest / Windows) | Detect forward-compatibility and primary desktop-platform regressions | Any failed, incomplete, or warning-emitting test |
+| MATLAB Code Analyzer (R2025b) | Parse and statically inspect the full `src`, `tests`, and build file | Any Code Analyzer **error**. Warnings are retained in SARIF/MAT artifacts but are not yet blocking |
+| MATLAB tests (R2025b / Linux) | Check numerical results and application behavior on Linux | Any failed, incomplete, or warning-emitting test |
+| MATLAB tests (R2025b / Windows) | Check numerical results and application behavior on Windows | Any failed, incomplete, or warning-emitting test |
 | PR gate | Stable branch-protection target | Any required job is not successful |
 
 Configure branch protection for `main` to require only the stable check name
@@ -20,7 +20,7 @@ does not need to change when the matrix expands.
 
 ## Local reproduction
 
-From the repository root in MATLAB R2024a or newer:
+To reproduce the CI checks, run these commands from the repository root in MATLAB R2025b.
 
 ```matlab
 buildtool check

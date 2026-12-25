@@ -19,15 +19,20 @@ function [dH, dH_RMSE, theta_iso_array, theta_RMSE_array, Isotherm_struc_ref_2] 
     theta_ub = ub_matrix(end, 1);
     
     % Reference variables
-    pressure_ref = rmmissing(pressure_data(:, ID_T_ref));
-    loading_ref = rmmissing(loading_data(:, ID_T_ref));
-    T_ref = temperature_data(ID_T_ref);
-    
-    % Checking that the isotherm data for all the temperature has been
-    % provided.
-    if ~(size(loading_data, 2) == length(temperature_data))
-        error('Isotherm data corresponding to all the temperature values is required...')
+    temperature_data = temperature_data(:).';
+    if ~isequal(size(pressure_data), size(loading_data)) || size(loading_data, 2) ~= numel(temperature_data)
+        error('Pressure and loading data are required for every temperature.')
     end
+    validateattributes(temperature_data, {'numeric'}, {'real', 'finite', 'positive'});
+    validateattributes(ID_T_ref, {'numeric'}, {'scalar', 'integer', '>=', 1, '<=', numel(temperature_data)});
+    valid = isfinite(pressure_data) & isfinite(loading_data);
+    has_data = any(valid, 1);
+    if ~has_data(ID_T_ref)
+        error('The reference temperature requires at least one pressure and loading pair.')
+    end
+    pressure_ref = pressure_data(valid(:, ID_T_ref), ID_T_ref);
+    loading_ref = loading_data(valid(:, ID_T_ref), ID_T_ref);
+    T_ref = temperature_data(ID_T_ref);
 
     % Checking if all fitting algorithms are to be used
     algorithms_available = {'trust-region-reflective', 'levenberg-marquardt', 'interior-point'};
@@ -50,35 +55,38 @@ function [dH, dH_RMSE, theta_iso_array, theta_RMSE_array, Isotherm_struc_ref_2] 
     %% Predict theta
     theta_iso_array = ones(1, length(temperature_data));
     theta_RMSE_array = zeros(1, length(temperature_data));
+    theta_iso_array(~has_data) = NaN;
+    theta_RMSE_array(~has_data) = NaN;
 
     fitting_quantity = 'theta';
     T_array = temperature_data;
     for i = 1:length(temperature_data)
         current_T = temperature_data(i);
-        if current_T == T_ref
+        if ~has_data(i) || current_T == T_ref
             continue
         end
-        current_pressure = rmmissing(pressure_data(:, i));
-        current_loading = rmmissing(loading_data(:, i));
+        current_pressure = pressure_data(valid(:,i), i);
+        current_loading = loading_data(valid(:,i), i);
         [final_fit, final_RMSE, ~, ~] = fit_diff_algo(fitting_algo_mode, fitting_algorithm_array, fitting_quantity);
         theta_iso_array(i) = final_fit;
         theta_RMSE_array(i) = final_RMSE;
     end
 
     %% Predict dH
-    fitting_quantity = 'dH';
-    % T_array = temperature_data;
-    [final_fit, final_RMSE, ~, ~] = fit_diff_algo(fitting_algo_mode, fitting_algorithm_array, fitting_quantity);
-    dH = final_fit;
-    dH_RMSE = final_RMSE;
-    %
+    % At the reference temperature theta is one for every possible dH.
+    if any(T_array(has_data) ~= T_ref)
+        [dH, dH_RMSE] = fit_diff_algo(fitting_algo_mode, fitting_algorithm_array, 'dH');
+    else
+        warning('AIM:InsufficientTemperatures', ...
+            'Heat of adsorption requires data at two or more distinct temperatures.')
+        dH = NaN;
+        dH_RMSE = NaN;
+    end
     
     %% Fitting the isotherm parameters again using reference temperature function using normalized pressure and loadings
-    norm_pressure = reshape(pressure_data.*theta_iso_array, [], 1);
-    norm_loadings = reshape(loading_data, [], 1);    
-    
-    norm_pressure = rmmissing(norm_pressure);
-    norm_loadings = rmmissing(norm_loadings);
+    norm_pressure = pressure_data .* theta_iso_array;
+    norm_pressure = norm_pressure(valid);
+    norm_loadings = loading_data(valid);
 
     % Using the best isotherm model from reference temperature fitting results
     isotherm_model_ref = Isotherm_struc_ref.name;
@@ -89,10 +97,15 @@ function [dH, dH_RMSE, theta_iso_array, theta_RMSE_array, Isotherm_struc_ref_2] 
     Isotherm_struc_ref_2.dH_RMSE = dH_RMSE;
     Isotherm_struc_ref_2.T_ref = T_ref;
     
-    % Get Covarience and dH standard error
-    [~, std_error] = get_cov(dH);
-    std_error = full(std_error);
-    Isotherm_struc_ref_2.dH_std_error = std_error;
+    %% Confidence limits for the fitted isotherms and heat of adsorption
+    % The model bounds follow the selected column. Heat and theta use column one.
+    idx = strcmpi(iso_models_available, isotherm_model_ref);
+    num_params = numel(Isotherm_struc_ref_2.fitted_params);
+    lb = [lb_matrix(1:num_params, idx); dH_lb; theta_lb];
+    ub = [ub_matrix(1:num_params, idx); dH_ub; theta_ub];
+    [Isotherm_struc_ref_2, theta_pred] = calculate_heatfit_uncertainty( ...
+        Isotherm_struc_ref_2, Isotherm_struc_ref, pressure_data, loading_data, ...
+        T_array, ID_T_ref, theta_iso_array, lb, ub);
 
     % Appending the RMSE and r2 values for all isotherm model only when user selects auto isotherm model 
     if strcmpi(isotherm_model, 'Auto')
@@ -102,6 +115,7 @@ function [dH, dH_RMSE, theta_iso_array, theta_RMSE_array, Isotherm_struc_ref_2] 
     %% Plotting
     if plot_diffT_curves
         % Extracting data from isotherm options structure
+        norm_pressure_data = Isotherm_struc_ref_2.ci_predictor;
         isotherm_fun_ref = Isotherm_struc_ref_2.fun;
         params_ref = Isotherm_struc_ref_2.fitted_params;
         predicted_loadings = zeros(size(pressure_data, 1), size(temperature_data, 2));
@@ -109,9 +123,7 @@ function [dH, dH_RMSE, theta_iso_array, theta_RMSE_array, Isotherm_struc_ref_2] 
         % params_ref = Isotherm_struc_ref.fitted_params;
     
         colors = ["blue", "green", "red"];
-    
-        norm_pressure_data = pressure_data .* exp(-1.0 .* dH/8.3144 .* (1./T_array - 1/T_ref));
-        
+
         for k=1:length(T_array)      
             predicted_loadings(:, k) = isotherm_fun_ref(params_ref, norm_pressure_data(:, k)); 
             figure(1)
@@ -122,11 +134,11 @@ function [dH, dH_RMSE, theta_iso_array, theta_RMSE_array, Isotherm_struc_ref_2] 
         hold off
     end
 
-    if plot_theta_cuvre
+    if plot_theta_cuvre && isfinite(dH)
         figure(2)
         scatter(T_array, theta_iso_array);
         hold on
-        plot(T_array, exp(-1.0 .* dH/8.3144 .* (1./T_array - 1/T_ref))); 
+        plot(T_array, theta_pred);
         hold off
     end
     %
@@ -160,7 +172,7 @@ function [dH, dH_RMSE, theta_iso_array, theta_RMSE_array, Isotherm_struc_ref_2] 
         % Residual function handle
         fit_function = @(x)theta_residual_func(x, isotherm_fun_ref, params_ref, current_pressure, current_loading);
         try
-            [fitted_theta_current_algo, resnorm, residual, exitflag] = lsqnonlin(fit_function, theta_guess, theta_lb, theta_ub, current_options);
+            [fitted_theta_current_algo, resnorm, ~, exitflag] = lsqnonlin(fit_function, theta_guess, theta_lb, theta_ub, current_options);
         
             if exitflag == 0
                 error("Maximum Iterations for algorithm %s reached! Terminating the solution...", ...
@@ -173,7 +185,7 @@ function [dH, dH_RMSE, theta_iso_array, theta_RMSE_array, Isotherm_struc_ref_2] 
             % Root Mean Squared Error
             % RMSE = sqrt(mean(residual));   % Think about this definition more, in the denominator there should be a number      
             residual_value = resnorm; 
-            RMSE = sqrt(residual_value/length(T_array));
+            RMSE = sqrt(residual_value/nnz(has_data));
 
         catch ME1
             disp(ME1.message);
@@ -189,9 +201,9 @@ function [dH, dH_RMSE, theta_iso_array, theta_RMSE_array, Isotherm_struc_ref_2] 
     function [fitted_dH_current_algo, resnorm, exitflag, RMSE] = fit_dH(current_options, current_algo)
         
         % Residual function handle
-        fit_function = @(x)dH_residual_func(x, T_ref, T_array, theta_iso_array);
+        fit_function = @(x)dH_residual_func(x, T_ref, T_array(has_data), theta_iso_array(has_data));
         try
-            [fitted_dH_current_algo, resnorm, residual, exitflag] = lsqnonlin(fit_function, dH_guess, dH_lb, dH_ub, current_options);
+            [fitted_dH_current_algo, resnorm, ~, exitflag] = lsqnonlin(fit_function, dH_guess, dH_lb, dH_ub, current_options);
         
             if exitflag == 0
                 error("Maximum Iterations for algorithm %s reached! Terminating the solution...", ...
@@ -204,7 +216,7 @@ function [dH, dH_RMSE, theta_iso_array, theta_RMSE_array, Isotherm_struc_ref_2] 
             % Root Mean Squared Error
             % residual_value = sum(residual); 
             residual_value = resnorm; 
-            RMSE = sqrt(residual_value/length(T_array));   % Think about this definition more, in the denominator there should be a number      
+            RMSE = sqrt(residual_value/nnz(has_data));
             
 
         catch ME1
@@ -265,30 +277,6 @@ function [dH, dH_RMSE, theta_iso_array, theta_RMSE_array, Isotherm_struc_ref_2] 
             final_fit = fitted_quantity_current_algo;
             exitflag_best = exitflag;
             best_algorithm = current_algo;
-        end
-    end
-    %% Function for estimating covarience matrix and standard error
-    function [cov_mat, std_error] = get_cov(fitted_parameters)
-        
-        % Residual function handle
-        fit_function = @(x)dH_residual_func(x, T_ref, T_array, theta_iso_array);
-        
-        options = optimset('Display', 'off', 'Diagnostics', 'off', 'MaxIter', 100000,...
-                                'TolFun', 1e-12, 'TolX', 1e-12,...
-                                'MaxFunEvals', 10000);
-        try
-            % Just a single run of lsqnonlin to get Jacobian
-            [~,resnorm, ~,~,~,~,J] = lsqnonlin(fit_function, fitted_parameters, [], [], options);
-        
-            % Mean Squared Error
-            MSE = resnorm/(length(T_array));
-            
-            % Covarience matrix
-            cov_mat = MSE .* inv(J'*J);
-            std_error = sqrt(diag(cov_mat));
-        catch
-            cov_mat = NaN * ones(1, 1);
-            std_error = NaN * ones(1, 1);
         end
     end
 end
