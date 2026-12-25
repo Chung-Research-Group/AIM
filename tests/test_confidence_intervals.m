@@ -108,6 +108,103 @@ function testInvalidDerivatives(testCase)
     verifyEqual(testCase, isfinite(ci.upper), [true;true;false]);
 end
 
+function testSingleTemperatureFitGuards(testCase)
+    P = [1;2];
+    q = 3 .* P ./ (1+P);
+    fit = verifyWarning(testCase, @() Isotherm_fitting('SS-Langmuir', P, q, [3;1], ...
+        [0;0], [10;10], 'Uniform', 'false', '1', {'SS-Langmuir'}, 1, 0), ...
+        'AIM:InsufficientDegreesOfFreedom');
+    verifyEqual(testCase, fit.fitted_params, [3 1], 'AbsTol', 1e-10);
+    verifyTrue(testCase, isnan(fit.RMSE));
+    verifyTrue(testCase, all(isnan(fit.CI_lower)));
+
+    verifyError(testCase, @() Isotherm_fitting('SS-Langmuir', [0;P], [0;q], [3;1], ...
+        [0;0], [10;10], 'Biased', 'false', '1', {'SS-Langmuir'}, 1, 0), 'AIM:InvalidWeights');
+end
+
+function testAutoFitPrefersModelWithResidualDegreesOfFreedom(testCase)
+    P = (1:3)';
+    q = 3 .* P ./ (1+P);
+    fit = Isotherm_fitting('auto', P, q, [3 3;1 1;1 0], zeros(3,2), 10.*ones(3,2), ...
+        'Uniform', 'false', '1', {'Sips','SS-Langmuir'}, 1, 0);
+    verifyTrue(testCase, isnan(fit.RMSE_all(1)));
+    verifyEqual(testCase, fit.name, 'SS-Langmuir');
+    verifyTrue(testCase, isfinite(fit.RMSE));
+end
+
+function testLangmuirPressureUnits(testCase)
+    % The original central difference crossed a pole near 5 bar.
+    [P, q] = calf20_data(testCase);
+    guess = [2.816954; 7.651471e-4; 3.208099; 4.084298e-6];
+    widths = zeros(numel(P), 2);
+    units = [1, 1e5];
+
+    for k = 1:2
+        scale = units(k);
+        pressure = P ./ scale;
+        initial_guess = guess .* [1; scale; 1; scale];
+        fit = Isotherm_fitting('DS-Langmuir', pressure, q, initial_guess, ...
+            zeros(4,1), [100; scale; 100; scale], 'Uniform', 'false', '1', ...
+            {'DS-Langmuir'}, 1, 0);
+
+        % Independent check using complex-step derivatives and an SVD.
+        G = isotherm_gradient(fit.fun, fit.fitted_params, pressure);
+        residual = q - fit.fun(fit.fitted_params, pressure);
+        cov_mat = sum(residual.^2) / (numel(q)-4) .* (pinv(G) * pinv(G)');
+        expected_se = sqrt(sum((G * cov_mat) .* G, 2));
+        widths(:,k) = (fit.CI_upper - fit.CI_lower) ./ 2;
+        verifyEqual(testCase, fit.confidence_level, 0.95);
+        verifyEqual(testCase, fit.RMSE, norm(residual) / sqrt(78), 'AbsTol', 1e-10);
+        verifyEqual(testCase, widths(:,k), 1.95996398454 .* expected_se, 'AbsTol', 1e-9);
+    end
+
+    % Separate optimizations can converge to slightly different parameters.
+    verifyEqual(testCase, widths(:,1), widths(:,2), 'AbsTol', 2e-6);
+    verifyEqual(testCase, widths(P == 5e5,1), 0.02618353, 'AbsTol', 1e-6);
+end
+
+function testAutoFitUsesSelectedModelDerivatives(testCase)
+    % The selected model uses relative pressure for its analytical gradient.
+    P = linspace(0.05, 0.9, 30)' .* 100;
+    x = P ./ 100;
+    q = 4 .* exp(-(log(1 ./ x) ./ 2).^1.5) + 0.002 .* sin(P);
+    models = {'SS-Langmuir', 'Dubinin-Astakhov'};
+    fit = Isotherm_fitting('auto', P, q, [4 4;0.01 2;0 1.5], ...
+        [0 0;0 1e-5;0 0], [100 100;1 10;0 5], 'Uniform', 'false', 'auto', models, 100, 0);
+
+    verifyEqual(testCase, fit.name, 'Dubinin-Astakhov');
+    verifyEqual(testCase, fit.RMSE, min(fit.RMSE_all));
+    verifyEqual(testCase, fit.ci_predictor, x);
+    G = isotherm_gradient(fit.fun, fit.fitted_params, x);
+    verifyEqual(testCase, fit.covariance, fit.RMSE^2 .* (pinv(G) * pinv(G)'), 'RelTol', 1e-10);
+end
+
+function testTemkinBandsAtHighPressure(testCase)
+    filename = fullfile(testCase.TestData.data_dir, ...
+        'Section-8.4-BreakLab NonIsothermal Case Study', 'HeatFit Isotherm Fitting', 'H2_25C.txt');
+    data = readmatrix(filename, 'NumHeaderLines', 4);
+    P = data(:,1);
+    q = data(:,2);
+    [~,idx] = min(abs(q - max(q)/2));
+    fit = Isotherm_fitting('Temkin', P, q, [1.2*max(q);1/P(idx);0], ...
+        [0;0;-10], [30*max(q);Inf;10], 'Biased', 'false', '1', {'Temkin'}, 1, 0);
+
+    % In Pa the solver's finite differences used to change widths by 17%.
+    w = mean(q)./q;
+    G = isotherm_gradient(fit.fun, fit.fitted_params, P);
+    [U,~,~] = svd(w.*G, 'econ');
+    expected_se = fit.RMSE .* vecnorm(U,2,2) ./ w;
+    verifyEqual(testCase, fit.prediction_se, expected_se, 'RelTol', 1e-8);
+end
+
+function [P, q] = calf20_data(testCase)
+    filename = fullfile(testCase.TestData.data_dir, 'Section-8.1-Isofit Case Study', ...
+                        'CALF_20_CO2_298K.csv');
+    data = readmatrix(filename, 'NumHeaderLines', 4);
+    P = data(:,1);
+    q = data(:,2);
+end
+
 function testIsothermCovarianceReconstructionUsesStoredStandardErrors(testCase)
     pressure = linspace(0.1, 2.0, 20)';
     model = @(params, x) params(1) + params(2) .* x;
