@@ -1,0 +1,99 @@
+# Changelog
+
+This changelog records notable changes to AIM (Adsorption Integrated Modules)
+since [1.0.0], the reference release for the [original AIM paper].
+The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
+
+AIM follows [Semantic Versioning](https://semver.org/) (`MAJOR.MINOR.PATCH`).
+Its public interface covers documented MATLAB functions, input file formats,
+saved simulation configurations and exported data formats.
+
+- **Major** releases introduce incompatible changes to that interface.
+- **Minor** releases add backward-compatible functionality.
+- **Patch** releases provide backward-compatible fixes.
+
+Numerical corrections can change results even in a patch release. The
+**Fixed** entries identify affected calculations and link to validation
+results when available.
+
+## [Unreleased]
+
+Run AIM from source to use these changes. The bundled Windows installer
+has not changed since [1.0.0].
+
+### Added
+
+- **IsoFit** shows a 95% pointwise confidence band for the fitted mean loading
+  at each measured pressure. Older fits still display their curves. Refit
+  the data to see the band.
+- **HeatFit** shows 95% pointwise confidence bands for the fitted isotherms
+  and the isosteric heat of adsorption. On the isotherm plot, vertical limits
+  show uncertainty in loading for a Clausius–Clapeyron fit. Horizontal limits
+  show uncertainty in pressure for a virial fit.
+- Eight [comparison plots] show the simulated outlet compositions and
+  temperatures before and after the **BreakLab** energy balance correction,
+  alongside the measurements from Section 8.4 of the [original AIM paper].
+- Contributors can run `buildtool check` and `buildtool test` from MATLAB.
+  [Pull request checks] run the numerical tests on Linux and Windows with
+  MATLAB R2025b and build the documentation.
+
+### Changed
+
+- **IsoFit** calculates standard errors at the selected solution, including
+  in Auto and MultiStart runs. It uses analytical derivatives for all 13
+  models and a scaled QR factorisation of the weighted Jacobian, saving
+  an extra solver run.
+- **HeatFit** accounts for measurements shared across the four stages of a
+  Clausius–Clapeyron fit. Uncertainty in the reference isotherm and pressure
+  multipliers now contributes to the uncertainty in both the heat estimate
+  and the pooled isotherm. If a fitted value reaches a parameter bound,
+  HeatFit warns and skips the confidence limits for that fit.
+- **MixPred and BreakLab** use the same IAST solver and convergence criteria.
+  If the solver fails, AIM identifies the pressure point where it stopped.
+- The [user guide] now includes the equations, file formats and video
+  tutorials for all four modules.
+
+### Fixed
+
+- **IsoFit and HeatFit** warn and omit the band when the Jacobian is rank
+  deficient or too few observations remain to estimate the residual variance.
+  The fitted curve remains available.
+- **HeatFit** requires measurements at two or more distinct temperatures to
+  estimate heat. With just one temperature, the Clausius–Clapeyron workflow
+  keeps the loading fit.
+- **HeatFit** skips empty temperature columns in the legend and keeps each
+  label with its curve. In both fitting modules, **Reset** clears the curve
+  and its band together.
+- **MixPred and BreakLab** handle zero partial pressures without including
+  absent components in the IAST iteration. The Toth grand potential retains
+  accuracy near saturation, and AIM reports pressures outside the BET domain.
+- **BreakLab** corrects pressure–temperature coupling, the thermal Péclet
+  number and the Danckwerts inlet condition in the nonisothermal IAST and
+  EDSL energy balances. Varying flow alone no longer creates a temperature
+  gradient in an initially uniform bed. The [comparison plots] for the eight
+  IAST cases in Section 8.4 show a maximum change of 0.502 °C in simulated
+  outlet temperature. The time for the outlet CO₂ mole fraction to reach
+  half its feed value shifted by at most 0.43 s.
+- **BreakLab** avoids division by zero in the WENO flux calculation for
+  nearly equal adjacent values and corrects the outlet Jacobian row for
+  the first component.
+- The Section 8.4 case `10cm3_1bar_25C_40` now runs for 1,600 seconds.
+  The previous configuration stopped at 300 seconds.
+
+## [1.0.0] — 2025-11-14
+
+The first stable release corresponds to the methods, features and case
+studies described by Hassan et al. in *Computer Physics Communications*
+**319** (2026), [109944][original AIM paper].
+
+Use the [1.0.0 source code] and [1.0.0 case study files] as the reference
+when comparing later AIM results with Sections 8.1–8.4 of the paper.
+
+[Unreleased]: https://github.com/Chung-Research-Group/AIM/compare/v1.0.0...main
+[1.0.0]: https://github.com/Chung-Research-Group/AIM/releases/tag/v1.0.0
+[1.0.0 source code]: https://github.com/Chung-Research-Group/AIM/tree/v1.0.0/src
+[1.0.0 case study files]: https://github.com/Chung-Research-Group/AIM/tree/v1.0.0/manuscript_data
+[original AIM paper]: https://doi.org/10.1016/j.cpc.2025.109944
+[comparison plots]: tests/BreakLab_Section_8.4_Reproduced_Updated_Energy_Balance/
+[Pull request checks]: .github/CI.md
+[user guide]: https://aim-adsorption.readthedocs.io/en/latest/
