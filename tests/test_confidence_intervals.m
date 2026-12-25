@@ -1,5 +1,5 @@
 function tests = test_confidence_intervals
-%TEST_CONFIDENCE_INTERVALS Tests for delta-method uncertainty propagation.
+%TEST_CONFIDENCE_INTERVALS Tests for the fitted isotherms and confidence bands.
     tests = functiontests(localfunctions);
 end
 
@@ -8,6 +8,7 @@ function setupOnce(testCase)
     src_dir = fullfile(repo_root, 'src');
     addpath(src_dir);
     testCase.TestData.src_dir = src_dir;
+    testCase.TestData.data_dir = fullfile(repo_root, 'manuscript_data');
 end
 
 function teardownOnce(testCase)
@@ -52,6 +53,59 @@ function testInvalidCovarianceReturnsUnavailableBand(testCase)
     verifyTrue(testCase, all(isnan(ci.lower), 'all'));
     verifyTrue(testCase, all(isnan(ci.upper), 'all'));
     verifyEqual(testCase, ci.estimate, [2; 4]);
+end
+
+function testWeightedFitUncertainty(testCase)
+    % Weighted residuals must give standard errors in the original units.
+    x = linspace(0.1, 2, 20)';
+    G = [ones(size(x)), x];
+    weights = 1 ./ (1 + x);
+    J = -weights .* G;
+    residual = weights .* (0.01 .* sin(x));
+    resnorm = sum(residual.^2);
+
+    result = calculate_fit_uncertainty(sparse(J), resnorm, weights);
+    cov_mat = (resnorm / 18) .* (pinv(J) * pinv(J)');
+    prediction_se = sqrt(sum((G * cov_mat) .* G, 2));
+
+    verifyEqual(testCase, result.degrees_of_freedom, 18);
+    verifyEqual(testCase, result.jacobian_rank, 2);
+    verifyEqual(testCase, result.covariance, cov_mat, 'AbsTol', 1e-14);
+    verifyEqual(testCase, result.std_error, sqrt(diag(cov_mat)), 'AbsTol', 1e-13);
+    verifyEqual(testCase, result.prediction_se, prediction_se, 'AbsTol', 1e-13);
+end
+
+function testUnavailableUncertainty(testCase)
+    J = ones(5,2);
+    verifyWarning(testCase, @() calculate_fit_uncertainty(J, 1, ones(5,1)), ...
+                  'AIM:RankDeficientFit');
+
+    no_dof = verifyWarning(testCase, @() calculate_fit_uncertainty(eye(2), 1, ones(2,1)), ...
+                           'AIM:InsufficientDegreesOfFreedom');
+    zero_weight = calculate_fit_uncertainty(J, 1, zeros(5,1));
+    verifyTrue(testCase, all(isnan(no_dof.std_error)));
+    verifyTrue(testCase, all(isnan(zero_weight.prediction_se)));
+end
+
+function testInvalidDerivatives(testCase)
+    % Equal exponents put Do-Do exactly at the branch switch.
+    P = (0.1:0.1:0.9)';
+    G = isotherm_derivatives('Do-Do', [6 0.15 4 70 4 4], P);
+    fit = verifyWarning(testCase, @() calculate_fit_uncertainty(-G, 1, ones(size(P))), ...
+                        'AIM:InvalidJacobian');
+    verifyTrue(testCase, all(isnan(fit.covariance), 'all'));
+    verifyTrue(testCase, all(isnan(fit.prediction_se)));
+
+    % A singular pressure slope on the prediction grid affects only that row.
+    P = [0.5; 0.75; 1];
+    opt = isotherm_fit_opt('Dubinin-Astakhov', 1);
+    params = [3 2 0.5];
+    [G, slope] = isotherm_derivatives(opt.name, params, P);
+    model = @(p,x) opt.fun(p(1:3), x .* exp(-p(4)));
+    ci = verifyWarning(testCase, @() delta_method_ci(model, [params 0], eye(4), P, [], [G -slope]), ...
+                       'AIM:InvalidPredictionGradient');
+    verifyEqual(testCase, isfinite(ci.lower), [true;true;false]);
+    verifyEqual(testCase, isfinite(ci.upper), [true;true;false]);
 end
 
 function testIsothermCovarianceReconstructionUsesStoredStandardErrors(testCase)
