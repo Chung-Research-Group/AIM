@@ -197,12 +197,172 @@ function testTemkinBandsAtHighPressure(testCase)
     verifyEqual(testCase, fit.prediction_se, expected_se, 'RelTol', 1e-8);
 end
 
+function testClausiusClapeyronBands(testCase)
+    T = [273, 298, 323];
+    [P, q] = heatfit_data(testCase, T);
+    [dH, ~, theta, ~, fit] = Isotherm_fitting_diffT('SS-Langmuir', P, q, T, 2, ...
+        [6;0.0002;-35000;1], [0;0;-1e5;0], [100;1;1e4;1000], '1', 'Uniform', ...
+        false, false, {'SS-Langmuir'}, 0);
+
+    % The point fit still uses empirical theta, even when the plotted theta differs.
+    residual = q - fit.fun(fit.fitted_params, P .* theta);
+    verifyEqual(testCase, fit.RMSE, norm(residual, 'fro') / sqrt(numel(q)-2), 'AbsTol', 1e-10);
+    verifyEqual(testCase, dH, -40311.9935, 'AbsTol', 0.1);
+    verifyEqual(testCase, (fit.dH_upper-fit.dH_lower)/2000, 10.18430, 'AbsTol', 1e-4);
+    check_langmuir_covariance(testCase, fit, P, q, T, 2);
+end
+
+function testTwoTemperatureHeatWithMissingRows(testCase)
+    % A single empirical multiplier can be fitted exactly even with noisy loadings.
+    T = [298 323 333];
+    P = repmat(linspace(0.1, 4, 24)', 1, 3);
+    x = P .* exp(20000 / 8.3144 .* (1./T - 1/298));
+    q = 3 .* x ./ (1+x) .* (1 + 0.01 .* sin(5 .* P));
+    P(4,1) = NaN;
+    q(7,2) = NaN;
+    q(:,3) = NaN;
+    [~, rmse, theta, ~, fit] = Isotherm_fitting_diffT('SS-Langmuir', P, q, T, 1, ...
+        [3;1;-18000;1], [0;0;-1e5;0], [100;100;0;1000], '1', 'Biased', ...
+        false, false, {'SS-Langmuir'}, 0);
+    verifyTrue(testCase, isnan(theta(3)));
+    verifyLessThan(testCase, rmse, 1e-7);
+    verifyGreaterThan(testCase, fit.dH_std_error, 1);
+    check_langmuir_covariance(testCase, fit, P, q, T, 1);
+end
+
+function check_langmuir_covariance(testCase, fit, P, q, T, ref)
+    % Independent dense SVD calculation. Perturb each normalized observation
+    % in turn, retaining the effect of the same data on all four fits.
+    valid = isfinite(P) & isfinite(q);
+    [~, series] = find(valid);
+    N = nnz(valid);
+    a = (1 ./ T - 1 / T(ref)) ./ 8.3144;
+    theta = exp(-fit.dH .* a);
+    x = P .* theta;
+    x = x(valid);
+    m = fit.fitted_params(1);
+    b = fit.fitted_params(2);
+    G = [b .* x ./ (1+b.*x), m .* x ./ (1+b.*x).^2];
+    predicted = m .* G(:,1);
+    S = eye(N);
+    if strcmp(fit.weight_assignment, 'Biased')
+        S = diag(predicted);
+    end
+    rows = series == ref;
+    I = eye(N);
+    Dr = pinv(S(rows,rows) \ G(rows,:)) * I(rows,:);
+    U = zeros(N, numel(T));
+    Dt = zeros(numel(T), N);
+    for k = find(any(valid, 1) & T ~= T(ref))
+        rows = series == k;
+        U(rows,k) = m .* b .* P(valid(:,k),k) ./ (1+b.*x(rows)).^2;
+        Dt(k,:) = pinv(U(rows,k)) * (S(rows,:) - G(rows,:) * Dr);
+    end
+    slope = -a(:) .* theta(:);
+    slope(~any(valid, 1)) = 0;
+    D = [pinv(S \ G) * (S \ (S - U*Dt)); pinv(slope) * Dt];
+    B = [G, U*slope];
+    Z = [S \ B, D'];
+    Z = Z ./ vecnorm(Z);
+    projection = eye(N) - Z * pinv(Z);
+    dof = round(trace(projection));
+    noise = projection * (S \ (q(valid) - predicted));
+    cov_mat = (noise' * noise / dof) .* (D * D');
+    se = sqrt(sum((B * cov_mat) .* B, 2));
+
+    verifyEqual(testCase, fit.degrees_of_freedom, dof);
+    verifyEqual(testCase, fit.joint_covariance, cov_mat, 'RelTol', 1e-7, 'AbsTol', 1e-14);
+    verifyEqual(testCase, fit.covariance, fit.joint_covariance(1:2,1:2));
+    verifyEqual(testCase, fit.std_error, sqrt(diag(fit.covariance)));
+    verifyEqual(testCase, fit.dH_std_error, sqrt(cov_mat(3,3)), 'RelTol', 1e-8);
+    verifyGreaterThan(testCase, norm(cov_mat(1:2,3)), 0);
+    verifyEqual(testCase, fit.prediction_se(valid), se, 'AbsTol', 1e-9);
+    verifyEqual(testCase, fit.CI_lower(valid), predicted - 1.95996398454 .* se, 'AbsTol', 1e-9);
+    verifyEqual(testCase, fit.CI_upper(valid), predicted + 1.95996398454 .* se, 'AbsTol', 1e-9);
+    verifyTrue(testCase, all(isnan(fit.CI_lower(~valid)) & isnan(fit.CI_upper(~valid))));
+end
+
+function testHeatFitRankDeficientReference(testCase)
+    % Only the reference has repeated pressure. The pooled Jacobian has rank two.
+    T = [273 298 323];
+    P = repmat((1:6)' ./ 3, 1, 3);
+    P(:,2) = 1;
+    q = 3 .* P ./ (1+P);
+    run_fit = @() Isotherm_fitting_diffT('SS-Langmuir', P, q, T, 2, ...
+        [3;1;0;1], [0;0;-1e5;0], [100;100;1e4;1000], '1', 'Uniform', ...
+        false, false, {'SS-Langmuir'}, 0);
+    [dH, ~, ~, ~, fit] = verifyWarning(testCase, run_fit, {'AIM:RankDeficientFit','AIM:RankDeficientFit'});
+    verifyEqual(testCase, fit.jacobian_rank, 2);
+    verifyTrue(testCase, isfinite(dH));
+    verifyEqual(testCase, fit.fun(fit.fitted_params, fit.ci_predictor), q, 'AbsTol', 1e-10);
+    verifyTrue(testCase, all(isnan(fit.joint_covariance), 'all'));
+    verifyTrue(testCase, all(isnan(fit.CI_lower) & isnan(fit.CI_upper), 'all'));
+    verifyTrue(testCase, all(isnan([fit.dH_std_error fit.dH_lower fit.dH_upper])));
+end
+
+function testHeatFitActiveBound(testCase)
+    T = [273 298 323];
+    P = repmat(linspace(0.1, 3, 15)', 1, 3);
+    x = P .* exp(20000 / 8.3144 .* (1./T - 1/298));
+    q = 3 .* x ./ (1+x);
+    run_fit = @() Isotherm_fitting_diffT('SS-Langmuir', P, q, T, 2, ...
+        [3;1;-4000;1], [0;0;-5000;0], [100;100;0;1000], '1', 'Uniform', ...
+        false, false, {'SS-Langmuir'}, 0);
+    [dH, ~, ~, ~, fit] = verifyWarning(testCase, run_fit, 'AIM:ActiveBound');
+    verifyEqual(testCase, dH, -5000, 'AbsTol', 0.005);
+    verifyTrue(testCase, all(isfinite(fit.fitted_params)));
+    verifyTrue(testCase, all(isnan(fit.covariance), 'all'));
+    verifyTrue(testCase, all(isnan(fit.std_error)) && isnan(fit.dH_std_error));
+    verifyTrue(testCase, all(isnan(fit.prediction_se), 'all'));
+end
+
+function testHeatFitStageChecks(testCase)
+    % The pooled fit starts with finite conditional errors. They should never
+    % be used as a fallback for an unavailable joint uncertainty.
+    T = [298 323];
+    P = repmat(linspace(0.1, 3, 16)', 1, 2);
+    q = 3 .* P ./ (1+P) + 0.01 .* sin(3 .* P);
+    lb = [0;0;-1e5;0];
+    ub = [100;100;1e4;1000];
+    fit = Isotherm_fitting('SS-Langmuir', P, q, [3;1], lb, ub, ...
+        'Uniform', 'false', '1', {'SS-Langmuir'}, 1, 0);
+    fit.dH = 0;
+    fit.T_ref = T(1);
+    verifyTrue(testCase, all(isfinite(fit.prediction_se)));
+    run = @(ref, upper) calculate_heatfit_uncertainty(fit, ref, P, q, T, 1, [1 1], lb, upper);
+    incomplete = verifyWarning(testCase, @() run(rmfield(fit,'jacobian_rank'), ub), 'AIM:InvalidStage');
+    verifyTrue(testCase, all(isnan(incomplete.CI_lower), 'all'));
+    verifyTrue(testCase, all(isnan(incomplete.joint_covariance), 'all'));
+
+    % An interval crossing a bound is flagged and kept at its computed width.
+    ub(3) = 1;
+    crosses = verifyWarning(testCase, @() run(fit, ub), 'AIM:HeatLimitCrossesBound');
+    verifyTrue(testCase, crosses.heat_limit_crosses_bound);
+    verifyGreaterThan(testCase, crosses.dH_upper, ub(3));
+    verifyEqual(testCase, crosses.dH_upper, -crosses.dH_lower);
+    verifyTrue(testCase, all(isfinite(crosses.prediction_se), 'all'));
+end
+
 function [P, q] = calf20_data(testCase)
     filename = fullfile(testCase.TestData.data_dir, 'Section-8.1-Isofit Case Study', ...
                         'CALF_20_CO2_298K.csv');
     data = readmatrix(filename, 'NumHeaderLines', 4);
     P = data(:,1);
     q = data(:,2);
+end
+
+function [P, q] = heatfit_data(testCase, T)
+    for k = 1:numel(T)
+        filename = fullfile(testCase.TestData.data_dir, 'Section-8.3-Heatfit Case Study', ...
+                            sprintf('CALF_20_CO2_%dK.csv', T(k)));
+        data = readmatrix(filename);
+        if k == 1
+            P = zeros(size(data,1), numel(T));
+            q = zeros(size(P));
+        end
+        P(:,k) = data(:,1);
+        q(:,k) = data(:,2);
+    end
 end
 
 function testIsothermCovarianceReconstructionUsesStoredStandardErrors(testCase)
