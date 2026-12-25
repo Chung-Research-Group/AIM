@@ -85,8 +85,12 @@
       <file>${PROJECT_ROOT}\src\Adsorption_step_IAST_Iso.m</file>
       <file>${PROJECT_ROOT}\src\Adsorption_step_IAST_Non_Iso.m</file>
       <file>${PROJECT_ROOT}\src\AIM_logo.png</file>
+      <file>${PROJECT_ROOT}\src\calculate_fit_uncertainty.m</file>
+      <file>${PROJECT_ROOT}\src\calculate_heatfit_uncertainty.m</file>
+      <file>${PROJECT_ROOT}\src\confidence_limits.m</file>
       <file>${PROJECT_ROOT}\src\data_saving_app.mlapp</file>
       <file>${PROJECT_ROOT}\src\Default_Input_Parameters.m</file>
+      <file>${PROJECT_ROOT}\src\delta_method_ci.m</file>
       <file>${PROJECT_ROOT}\src\EDSL_func.m</file>
       <file>${PROJECT_ROOT}\src\EDSL_func_mix_pred_app.m</file>
       <file>${PROJECT_ROOT}\src\get_intro_string.m</file>
@@ -99,10 +103,12 @@
       <file>${PROJECT_ROOT}\src\iso_params_parsing.m</file>
       <file>${PROJECT_ROOT}\src\Isotherm_fit_GUI.mlapp</file>
       <file>${PROJECT_ROOT}\src\Isotherm_fit_GUI_diffT.mlapp</file>
+      <file>${PROJECT_ROOT}\src\isotherm_derivatives.m</file>
       <file>${PROJECT_ROOT}\src\isotherm_fit_opt.m</file>
       <file>${PROJECT_ROOT}\src\Isotherm_fitting.m</file>
       <file>${PROJECT_ROOT}\src\Isotherm_fitting_diffT.m</file>
       <file>${PROJECT_ROOT}\src\Isotherm_functions.m</file>
+      <file>${PROJECT_ROOT}\src\isotherm_gradient.m</file>
       <file>${PROJECT_ROOT}\src\isotherm_plots.m</file>
       <file>${PROJECT_ROOT}\src\Jacobian.m</file>
       <file>${PROJECT_ROOT}\src\launch_button_arrrow.png</file>
