@@ -1,0 +1,6 @@
+# These files are stored with Windows line endings in the repository.
+# Keep trailing-space checks enabled without treating CR as a trailing space.
+AIM_Build.prj whitespace=cr-at-eol
+src/Isotherm_fitting.m whitespace=cr-at-eol
+src/Isotherm_fitting_diffT.m whitespace=cr-at-eol
+src/Virial_fitting.m whitespace=cr-at-eol
