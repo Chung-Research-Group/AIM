@@ -86,7 +86,7 @@ jobs:
           retention-days: 14
 
   code-analyzer:
-    name: MATLAB Code Analyzer (R2024a)
+    name: MATLAB Code Analyzer (R2025b)
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
@@ -95,10 +95,10 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Set up MATLAB R2024a
+      - name: Set up MATLAB R2025b
         uses: matlab-actions/setup-matlab@a0180c939fb1a28de13f44f7b778b912384ced1f # v3
         with:
-          release: R2024a
+          release: R2025b
           cache: true
 
       - name: Run Code Analyzer
@@ -110,7 +110,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.0
         with:
-          name: code-analyzer-r2024a
+          name: code-analyzer-r2025b
           path: |
             artifacts/code-issues.sarif
             artifacts/code-issues.mat
@@ -123,14 +123,14 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - name: R2024a / Linux
+          - name: R2025b / Linux
             os: ubuntu-latest
-            release: R2024a
-            artifact: r2024a-linux
-          - name: latest / Windows
+            release: R2025b
+            artifact: r2025b-linux
+          - name: R2025b / Windows
             os: windows-latest
-            release: latest
-            artifact: latest-windows
+            release: R2025b
+            artifact: r2025b-windows
     runs-on: ${{ matrix.os }}
     timeout-minutes: 60
     steps:

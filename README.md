@@ -61,7 +61,7 @@ buildtool check
 buildtool test
 ```
 
-Pull requests run repository hygiene checks, MATLAB Code Analyzer on R2024a/Linux, and numerical tests on both R2024a/Linux and the latest MATLAB release/Windows. Reports include static-analysis, JUnit, and coverage artifacts. See the [CI policy](.github/CI.md) for the merge gate and exact checks.
+Pull requests run repository hygiene checks, MATLAB Code Analyzer on Linux, and numerical tests on Linux and Windows. All MATLAB checks use R2025b. Reports include static-analysis, JUnit, and coverage artifacts. See the [CI policy](.github/CI.md) for the merge gate and exact checks.
 
 Documentation is built with Sphinx and Read the Docs:
 
