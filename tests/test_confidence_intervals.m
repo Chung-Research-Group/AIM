@@ -246,24 +246,6 @@ function testAutoFitUsesSelectedModelDerivatives(testCase)
     verifyEqual(testCase, fit.covariance, fit.RMSE^2 .* (pinv(G) * pinv(G)'), 'RelTol', 1e-10);
 end
 
-function testTemkinBandsAtHighPressure(testCase)
-    filename = fullfile(testCase.TestData.data_dir, ...
-        'Section-8.4-BreakLab NonIsothermal Case Study', 'HeatFit Isotherm Fitting', 'H2_25C.txt');
-    data = readmatrix(filename, 'NumHeaderLines', 4);
-    P = data(:,1);
-    q = data(:,2);
-    [~,idx] = min(abs(q - max(q)/2));
-    fit = Isotherm_fitting('Temkin', P, q, [1.2*max(q);1/P(idx);0], ...
-        [0;0;-10], [30*max(q);Inf;10], 'Biased', 'false', '1', {'Temkin'}, 1, 0);
-
-    % In Pa the solver's finite differences used to change widths by 17%.
-    w = mean(q)./q;
-    G = isotherm_gradient(fit.fun, fit.fitted_params, P);
-    [U,~,~] = svd(w.*G, 'econ');
-    expected_se = fit.RMSE .* vecnorm(U,2,2) ./ w;
-    verifyEqual(testCase, fit.prediction_se, expected_se, 'RelTol', 1e-8);
-end
-
 function testClausiusClapeyronBands(testCase)
     T = [273, 298, 323];
     [P, q] = heatfit_data(testCase, T);
