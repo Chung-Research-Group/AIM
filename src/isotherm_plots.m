@@ -18,148 +18,121 @@ function [] = isotherm_plots(ax, pressure_data, loading_data, T_flag, T_array, i
     fontsize = 18;
     fontweight = 'bold';
     fontname = 'Calibri';
-    alpha = 0.05;
-    legend_array = {};
+
+    if ~T_flag
+        pressure_data = pressure_data(:);
+        loading_data = loading_data(:);
+    elseif ~isequal(size(pressure_data), size(loading_data)) || size(pressure_data, 2) ~= numel(T_array)
+        error('The pressure/loading data must be specified for every temperature value.');
+    end
+
+    % Skip empty series but keep the original column indices for the fitted limits.
+    valid = isfinite(pressure_data) & isfinite(loading_data);
+    if T_flag && vir_flag
+        valid = valid & pressure_data > 0 & loading_data > 0;
+    end
+    series = find(any(valid, 1));
+    num_series = numel(series);
+    if isempty(isotherm_struc)
+        legend_array = cell(1, num_series);
+    else
+        legend_array = cell(1, 2*num_series);
+    end
 
     cla(ax, 'reset');
     colororder(ax, 'gem12');
     colors = ax.ColorOrder;
     hold(ax, 'on');
 
-    if ~T_flag
-        data_color = colors(1, :);
-        scatter(ax, pressure_data, loading_data, scatter_marker_size, data_color, ...
-            'filled', 'o', 'MarkerEdgeColor', 'k');
-        legend_array{end+1} = 'Data';
-    else
-        if ~((size(pressure_data, 2) == length(T_array)) && ...
-             (size(loading_data, 2) == length(T_array)))
-            error('The pressure/loading data must be specified for every temperature value.');
-        end
-
-        for temperature_idx = 1:length(T_array)
-            current_color = colors(mod(temperature_idx - 1, size(colors, 1)) + 1, :);
-            scatter(ax, pressure_data(:, temperature_idx), loading_data(:, temperature_idx), ...
-                scatter_marker_size, current_color, 'filled', 'o', 'MarkerEdgeColor', 'k');
-            legend_array{end+1} = temperature_label( ...
-                'Data', T_array(temperature_idx), unit_temperature);
+    for j = 1:num_series
+        k = series(j);
+        current_color = colors(mod(j-1, size(colors, 1)) + 1, :);
+        scatter(ax, pressure_data(:,k), loading_data(:,k), scatter_marker_size, ...
+            current_color, 'filled', 'o', 'MarkerEdgeColor', 'k');
+        if T_flag
+            legend_array{j} = temperature_label('Data', T_array(k), unit_temperature);
+        else
+            legend_array{j} = 'Data';
         end
     end
 
-    if ~isempty(isotherm_struc)
+    %% Fitted isotherms and confidence bands
+    if ~isempty(isotherm_struc) && num_series > 0
         isotherm_fun = isotherm_struc.fun;
-        isotherm_params = isotherm_struc.fitted_params;
-        p_sat_flag = isotherm_struc.p_sat;
-
+        params = isotherm_struc.fitted_params;
         if ~T_flag
-            valid = isfinite(pressure_data) & isfinite(loading_data);
-            pressure_fit = pressure_data(valid);
-            loading_fit = loading_data(valid);
-            [pressure_grid, sort_idx] = sort(pressure_fit(:));
-            loading_fit = loading_fit(sort_idx); %#ok<NASGU>
-
-            if p_sat_flag
-                model_fun = @(params, pressure) isotherm_fun(params, pressure ./ P_saturation);
-            else
-                model_fun = @(params, pressure) isotherm_fun(params, pressure);
+            predictor = pressure_data;
+            if isotherm_struc.p_sat
+                predictor = pressure_data ./ P_saturation;
             end
-
-            uncertainty = reconstruct_isotherm_covariance( ...
-                isotherm_struc, pressure_fit, loading_data(valid), P_saturation);
-            ci = delta_method_ci(model_fun, isotherm_params, ...
-                uncertainty.covariance, pressure_grid, alpha);
-
-            current_color = colors(1, :);
-            add_vertical_band(ax, pressure_grid, ci.lower, ci.upper, current_color);
-            q = plot(ax, pressure_grid, ci.estimate, 'Color', current_color, ...
-                'LineWidth', line_width);
-            q.DisplayName = 'Isotherm Fit';
-            legend_array{end+1} = 'Isotherm Fit';
-            if all(isfinite(ci.lower), 'all')
-                legend_array{end+1} = '95% pointwise CI';
-                add_ci_legend_proxy(ax, current_color);
+        elseif vir_flag
+            predictor = loading_data;
+            if isfield(isotherm_struc, 'num_a')
+                vir_num_a = isotherm_struc.num_a;
             end
-
-        elseif ~vir_flag
-            dH = isotherm_struc.dH;
-            T_ref = isotherm_struc.T_ref;
-            gas_constant = 8.3144;
-            norm_pressure_data = pressure_data .* ...
-                exp(-dH ./ gas_constant .* (1 ./ T_array - 1 ./ T_ref));
-
-            covariance_fit = reconstruct_isotherm_covariance( ...
-                isotherm_struc, norm_pressure_data, loading_data, 1.0);
-            parameter_covariance = covariance_fit.covariance;
-            dH_standard_error = NaN;
-            if isfield(isotherm_struc, 'dH_std_error')
-                dH_standard_error = isotherm_struc.dH_std_error;
-            end
-
-            for temperature_idx = 1:length(T_array)
-                valid = isfinite(pressure_data(:, temperature_idx)) & ...
-                        isfinite(loading_data(:, temperature_idx));
-                pressure_grid = sort(pressure_data(valid, temperature_idx));
-                current_temperature = T_array(temperature_idx);
-                current_color = colors(mod(temperature_idx - 1, size(colors, 1)) + 1, :);
-
-                if isfinite(dH_standard_error)
-                    combined_params = [isotherm_params(:).', dH];
-                    combined_covariance = blkdiag(parameter_covariance, dH_standard_error.^2);
-                    model_fun = @(params, pressure) isotherm_fun( ...
-                        params(1:end-1), pressure .* exp(-params(end) ./ gas_constant .* ...
-                        (1 ./ current_temperature - 1 ./ T_ref)));
-                else
-                    combined_params = isotherm_params(:).';
-                    combined_covariance = parameter_covariance;
-                    model_fun = @(params, pressure) isotherm_fun( ...
-                        params, pressure .* exp(-dH ./ gas_constant .* ...
-                        (1 ./ current_temperature - 1 ./ T_ref)));
-                end
-
-                ci = delta_method_ci(model_fun, combined_params, ...
-                    combined_covariance, pressure_grid, alpha);
-                add_vertical_band(ax, pressure_grid, ci.lower, ci.upper, current_color);
-                plot(ax, pressure_grid, ci.estimate, 'Color', current_color, ...
-                    'LineWidth', line_width);
-                legend_array{end+1} = temperature_label( ...
-                    'Isotherm Fit', current_temperature, unit_temperature);
-            end
-
-            if any(isfinite(parameter_covariance), 'all')
-                add_ci_legend_proxy(ax, colors(1, :));
-                legend_array{end+1} = '95% pointwise CI';
-            end
-
         else
-            virial_uncertainty = reconstruct_virial_covariance( ...
-                isotherm_struc, pressure_data, loading_data, T_array, vir_num_a);
+            R = 8.3144;
+            delta_T = 1 ./ T_array(:).' - 1 / isotherm_struc.T_ref;
+            theta = exp(-isotherm_struc.dH / R .* delta_T);
+            % Reference pressures are unchanged even when dH is unavailable.
+            theta(delta_T == 0) = 1;
+            predictor = pressure_data .* theta;
+        end
 
-            for temperature_idx = 1:length(T_array)
-                valid = isfinite(loading_data(:, temperature_idx)) & ...
-                        isfinite(pressure_data(:, temperature_idx)) & ...
-                        pressure_data(:, temperature_idx) > 0;
-                loading_grid = sort(loading_data(valid, temperature_idx));
-                current_temperature = T_array(temperature_idx);
-                current_color = colors(mod(temperature_idx - 1, size(colors, 1)) + 1, :);
-                model_fun = @(params, loading) isotherm_fun( ...
-                    params, loading, repmat(current_temperature, size(loading)), vir_num_a);
-                log_pressure_ci = delta_method_ci(model_fun, isotherm_params, ...
-                    virial_uncertainty.covariance, loading_grid, alpha);
+        % Older saved fits and different prediction grids have no matching
+        % limits. The fitted curve can still be displayed in both cases.
+        has_limits = isfield(isotherm_struc, 'ci_predictor') && ...
+                     isequaln(isotherm_struc.ci_predictor, predictor) && ...
+                     isfield(isotherm_struc, 'CI_lower') && isfield(isotherm_struc, 'CI_upper');
+        if T_flag && vir_flag
+            has_limits = has_limits && isfield(isotherm_struc, 'ci_temperature') && ...
+                         isequal(isotherm_struc.ci_temperature, T_array(:).');
+        end
 
-                pressure_estimate = exp(log_pressure_ci.estimate);
-                pressure_lower = exp(log_pressure_ci.lower);
-                pressure_upper = exp(log_pressure_ci.upper);
-                add_horizontal_band(ax, loading_grid, pressure_lower, pressure_upper, current_color);
-                plot(ax, pressure_estimate, loading_grid, 'Color', current_color, ...
-                    'LineWidth', line_width);
-                legend_array{end+1} = temperature_label( ...
-                    'Isotherm Fit', current_temperature, unit_temperature);
+        band_drawn = false;
+        for j = 1:num_series
+            k = series(j);
+            current_color = colors(mod(j-1, size(colors, 1)) + 1, :);
+            if T_flag && vir_flag
+                grid_data = loading_data(:,k);
+            else
+                grid_data = pressure_data(:,k);
             end
 
-            if any(isfinite(virial_uncertainty.covariance), 'all')
-                add_ci_legend_proxy(ax, colors(1, :));
-                legend_array{end+1} = '95% pointwise CI';
+            % Sort the fitted curve and the two limits in the same order.
+            rows = find(valid(:,k));
+            [grid_sorted, order] = sort(grid_data(rows));
+            rows = rows(order);
+            if T_flag && vir_flag
+                loading_fit = grid_sorted;
+                pressure_fit = exp(isotherm_fun(params, loading_fit, T_array(k), vir_num_a));
+            else
+                pressure_fit = grid_sorted;
+                loading_fit = isotherm_fun(params, predictor(rows,k));
             end
+
+            if has_limits
+                lower = isotherm_struc.CI_lower(rows,k);
+                upper = isotherm_struc.CI_upper(rows,k);
+                if T_flag && vir_flag
+                    drawn = add_horizontal_band(ax, grid_sorted, lower, upper, current_color);
+                else
+                    drawn = add_vertical_band(ax, grid_sorted, lower, upper, current_color);
+                end
+                band_drawn = band_drawn || drawn;
+            end
+
+            plot(ax, pressure_fit, loading_fit, 'Color', current_color, 'LineWidth', line_width);
+            if T_flag
+                legend_array{num_series+j} = temperature_label('Isotherm Fit', T_array(k), unit_temperature);
+            else
+                legend_array{num_series+j} = 'Isotherm Fit';
+            end
+        end
+
+        if band_drawn
+            add_ci_legend_proxy(ax, colors(1, :));
+            legend_array{end+1} = sprintf('%g%% Confidence Band', 100 * isotherm_struc.confidence_level);
         end
     end
 
@@ -179,6 +152,8 @@ function [] = isotherm_plots(ax, pressure_data, loading_data, T_flag, T_array, i
 
     if ~isempty(legend_array)
         legend(ax, legend_array, 'Location', 'best');
+    else
+        legend(ax, 'off');
     end
     grid(ax, 'on');
     ax.GridAlpha = 0.05;
@@ -188,32 +163,37 @@ function [] = isotherm_plots(ax, pressure_data, loading_data, T_flag, T_array, i
     hold(ax, 'off');
 end
 
-function add_vertical_band(ax, x, lower, upper, color)
+function drawn = add_vertical_band(ax, x, lower, upper, color)
     valid = isfinite(x) & isfinite(lower) & isfinite(upper);
     x = x(valid);
     lower = lower(valid);
     upper = upper(valid);
-    if numel(x) < 2
+    drawn = numel(x) >= 2;
+    if ~drawn
         return;
     end
-    fill(ax, [x; flipud(x)], [lower; flipud(upper)], color, ...
-        'FaceAlpha', 0.16, 'EdgeColor', 'none', 'HandleVisibility', 'off');
+    band = fill(ax, [x; flipud(x)], [lower; flipud(upper)], color, ...
+        'FaceAlpha', 0.25, 'EdgeColor', 'none');
+    % Hide only the legend entry so that Reset can clear the patch with cla.
+    band.Annotation.LegendInformation.IconDisplayStyle = 'off';
 end
 
-function add_horizontal_band(ax, y, lower_x, upper_x, color)
+function drawn = add_horizontal_band(ax, y, lower_x, upper_x, color)
     valid = isfinite(y) & isfinite(lower_x) & isfinite(upper_x) & lower_x > 0;
     y = y(valid);
     lower_x = lower_x(valid);
     upper_x = upper_x(valid);
-    if numel(y) < 2
+    drawn = numel(y) >= 2;
+    if ~drawn
         return;
     end
-    fill(ax, [lower_x; flipud(upper_x)], [y; flipud(y)], color, ...
-        'FaceAlpha', 0.16, 'EdgeColor', 'none', 'HandleVisibility', 'off');
+    band = fill(ax, [lower_x; flipud(upper_x)], [y; flipud(y)], color, ...
+        'FaceAlpha', 0.25, 'EdgeColor', 'none');
+    band.Annotation.LegendInformation.IconDisplayStyle = 'off';
 end
 
 function add_ci_legend_proxy(ax, color)
-    patch(ax, NaN, NaN, color, 'FaceAlpha', 0.16, 'EdgeColor', 'none');
+    patch(ax, NaN, NaN, color, 'FaceAlpha', 0.25, 'EdgeColor', 'none');
 end
 
 function label = temperature_label(prefix, temperature, unit_temperature)

@@ -1,4 +1,4 @@
-function [] = heat_plot(ax, pressure_data, loading_data, T_flag, T_array, isotherm_struc, ...
+function [] = heat_plot(ax, ~, loading_data, ~, T_array, isotherm_struc, ...
                              xlogscale_flag, ylogscale_flag, unit_loading)
 %HEAT_PLOT Plot heat of adsorption with a 95% pointwise confidence band.
 
@@ -7,16 +7,23 @@ function [] = heat_plot(ax, pressure_data, loading_data, T_flag, T_array, isothe
     fontsize = 18;
     fontweight = 'bold';
     fontname = 'Calibri';
-    gas_constant = 8.314;
-    alpha = 0.05;
 
-    if isempty(isotherm_struc)
+    % Clear the previous fit, including its legend, before checking the new heat.
+    cla(ax, 'reset');
+    if isempty(isotherm_struc) || ~isfield(isotherm_struc, 'dH') || ...
+            ~any(isfinite(isotherm_struc.dH(:))) || ...
+            (~isempty(T_array) && all(T_array == T_array(1)))
+        legend(ax, 'off');
         return;
     end
 
-    loading_vector = loading_data(:);
-    valid_loading = isfinite(loading_vector) & loading_vector ~= 0;
-    loading_vector = loading_vector(valid_loading);
+    %% Loadings corresponding to the fitted heat of adsorption
+    if isfield(isotherm_struc, 'dH_loading')
+        loading_vector = isotherm_struc.dH_loading;
+    else
+        loading_vector = loading_data(:);
+        loading_vector = loading_vector(isfinite(loading_vector) & loading_vector ~= 0);
+    end
 
     dH = isotherm_struc.dH(:);
     if isscalar(dH)
@@ -25,35 +32,19 @@ function [] = heat_plot(ax, pressure_data, loading_data, T_flag, T_array, isothe
         error('Inconsistent size of loading and heat of adsorption data.');
     end
 
-    cla(ax, 'reset');
     colororder(ax, 'gem12');
     color = ax.ColorOrder(1, :);
     hold(ax, 'on');
 
+    %% Confidence limits calculated during fitting
     ci_lower = NaN(size(dH));
     ci_upper = NaN(size(dH));
-
-    if isfield(isotherm_struc, 'name') && strcmpi(isotherm_struc.name, 'Virial')
-        num_a_params = infer_num_a_parameters( ...
-            isotherm_struc.fitted_params, loading_vector, dH, gas_constant);
-        uncertainty = reconstruct_virial_covariance( ...
-            isotherm_struc, pressure_data, loading_data, T_array, num_a_params);
-        heat_model = @(params, loading) gas_constant .* ...
-            polyval(flip(params(1:num_a_params)), loading);
-        heat_ci = delta_method_ci(heat_model, isotherm_struc.fitted_params, ...
-            uncertainty.covariance, loading_vector, alpha);
-        dH = heat_ci.estimate;
-        ci_lower = heat_ci.lower;
-        ci_upper = heat_ci.upper;
-
-    elseif isfield(isotherm_struc, 'dH_std_error') && ...
-            isfinite(isotherm_struc.dH_std_error)
-        standard_error = abs(isotherm_struc.dH_std_error);
-        critical_value = -sqrt(2) .* erfcinv(alpha);
-        ci_lower = dH - critical_value .* standard_error;
-        ci_upper = dH + critical_value .* standard_error;
+    if isfield(isotherm_struc, 'dH_lower') && isfield(isotherm_struc, 'dH_upper')
+        ci_lower(:) = isotherm_struc.dH_lower;
+        ci_upper(:) = isotherm_struc.dH_upper;
     end
 
+    % Convert signed enthalpy to -dH in kJ/mol, reversing the endpoints.
     [loading_sorted, sort_idx] = sort(loading_vector);
     plotted_heat = -dH(sort_idx) ./ 1e03;
     plotted_lower = -ci_upper(sort_idx) ./ 1e03;
@@ -61,22 +52,20 @@ function [] = heat_plot(ax, pressure_data, loading_data, T_flag, T_array, isothe
 
     valid_ci = isfinite(plotted_lower) & isfinite(plotted_upper);
     if nnz(valid_ci) >= 2
+        ci_label = sprintf('%g%% Confidence Band', 100 * isotherm_struc.confidence_level);
         fill(ax, ...
             [loading_sorted(valid_ci); flipud(loading_sorted(valid_ci))], ...
             [plotted_lower(valid_ci); flipud(plotted_upper(valid_ci))], ...
-            color, 'FaceAlpha', 0.16, 'EdgeColor', 'none');
+            color, 'FaceAlpha', 0.25, 'EdgeColor', 'none', 'DisplayName', ci_label);
     end
 
-    plot(ax, loading_sorted, plotted_heat, 'Color', color, 'LineWidth', line_width);
-    scatter(ax, loading_sorted, plotted_heat, scatter_marker_size, color, ...
+    % The line and markers show the same heat values and share one legend entry.
+    plot(ax, loading_sorted, plotted_heat, 'Color', color, 'LineWidth', line_width, ...
+        'DisplayName', 'Heat of adsorption');
+    markers = scatter(ax, loading_sorted, plotted_heat, scatter_marker_size, color, ...
         'filled', 'o', 'MarkerEdgeColor', 'k');
-
-    if nnz(valid_ci) >= 2
-        legend(ax, {'95% pointwise CI', 'Heat of adsorption', 'Calculated values'}, ...
-            'Location', 'best');
-    else
-        legend(ax, {'Heat of adsorption', 'Calculated values'}, 'Location', 'best');
-    end
+    markers.Annotation.LegendInformation.IconDisplayStyle = 'off';
+    legend(ax, 'Location', 'best');
 
     if xlogscale_flag
         xscale(ax, 'log');
@@ -104,20 +93,4 @@ function [] = heat_plot(ax, pressure_data, loading_data, T_flag, T_array, isothe
     ax.FontWeight = fontweight;
     ax.FontSize = fontsize;
     hold(ax, 'off');
-end
-
-function num_a_params = infer_num_a_parameters(params, loading, dH, gas_constant)
-% Select the smallest leading Virial polynomial that reproduces stored dH.
-    max_num_a = numel(params);
-    scale = max(norm(dH), 1);
-    tolerance = 1e-9 .* scale;
-    num_a_params = max_num_a;
-
-    for candidate = 1:max_num_a
-        prediction = gas_constant .* polyval(flip(params(1:candidate)), loading);
-        if norm(prediction(:) - dH(:)) <= tolerance
-            num_a_params = candidate;
-            return;
-        end
-    end
 end

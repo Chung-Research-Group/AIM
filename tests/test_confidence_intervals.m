@@ -163,6 +163,73 @@ function testLangmuirPressureUnits(testCase)
     verifyEqual(testCase, widths(P == 5e5,1), 0.02618353, 'AbsTol', 1e-6);
 end
 
+function testBiasedFitAndSortedBand(testCase)
+    % Include the pressure at which the previous lower trial divided by zero.
+    P = [2^18; 1e5; 5e5; 2e5; 8e4; 1e6; 6e5];
+    b = eps^(1/3) - 2^(-18);
+    q = 5 .* b .* P ./ (1 + b .* P) + 0.001 .* sin(P);
+    fit = Isotherm_fitting('SS-Langmuir', P, q, [5;b], [0;0], [100;1], ...
+        'Biased', 'false', '1', {'SS-Langmuir'}, 1, 0);
+    weights = mean(q) ./ q;
+    verifyEqual(testCase, fit.weight_assignment, 'Biased');
+    G = isotherm_gradient(fit.fun, fit.fitted_params, P);
+    J = -weights .* G;
+    residual = weights .* (q - fit.fun(fit.fitted_params, P));
+    cov_mat = sum(residual.^2) / (numel(q)-2) .* (pinv(J) * pinv(J)');
+    verifyEqual(testCase, fit.covariance, cov_mat, 'RelTol', 1e-7);
+
+    fig = figure('Visible', 'off');
+    cleanup = onCleanup(@() close(fig));
+    ax = axes(fig);
+    isotherm_plots(ax, P, q, false, [], fit, false, false, 'Pa', 'mol/kg', 'K');
+    band = visible_bands(ax);
+    verifyNumElements(testCase, band, 1);
+    [P_sorted, idx] = sort(P);
+    verifyEqual(testCase, band.XData(:), [P_sorted; flipud(P_sorted)]);
+    verifyEqual(testCase, band.YData(:), [fit.CI_lower(idx); flipud(fit.CI_upper(idx))]);
+
+    % A different prediction grid must not reuse limits for the old rows.
+    isotherm_plots(ax, 2.*P, q, false, [], fit, false, false, 'Pa', 'mol/kg', 'K');
+    verifyEmpty(testCase, visible_bands(ax));
+    verifyNumElements(testCase, findall(ax,'Type','line'), 1);
+end
+
+function testIsoFitResetClearsBand(testCase)
+    P = (1:10)';
+    q = 3 .* P ./ (1+P) + 0.01 .* sin(P);
+    fit = Isotherm_fitting('SS-Langmuir', P, q, [3;1], [0;0], [10;10], ...
+        'Uniform', 'false', '1', {'SS-Langmuir'}, 1, 0);
+
+    fig = uifigure('Visible', 'off');
+    cleanup = onCleanup(@() delete(fig));
+    ax = uiaxes(fig);
+    isotherm_plots(ax, P, q, false, [], fit, false, false, 'bar', 'mol/kg', 'K');
+    verifyEqual(testCase, ax.Legend.String(:).', {'Data', 'Isotherm Fit', '95% Confidence Band'});
+    verifyNumElements(testCase, visible_bands(ax), 1);
+    check_plot_reset(testCase, ax);
+end
+
+function testLegacyFitAndBoundary(testCase)
+    P = (1:6)';
+    q = 0.01 .* sin(P);
+    fit = struct('fun', @bounded_model, 'fitted_params', 0, 'p_sat', false);
+    fig = figure('Visible', 'off');
+    cleanup = onCleanup(@() close(fig));
+    ax = axes(fig);
+    isotherm_plots(ax, P, q, false, [], fit, false, false, 'Pa', 'mol/kg', 'K');
+    verifyEmpty(testCase, visible_bands(ax));
+    verifyNumElements(testCase, findall(ax, 'Type', 'line'), 1);
+    ci = delta_method_ci(fit.fun, 0, 0.0004, P);
+    verifyEqual(testCase, ci.standard_error, 0.02 .* P, 'AbsTol', 1e-12);
+end
+
+function loading = bounded_model(params, P)
+    if real(params(1)) < 0
+        error('Negative parameter outside model domain.')
+    end
+    loading = params(1) .* P;
+end
+
 function testAutoFitUsesSelectedModelDerivatives(testCase)
     % The selected model uses relative pressure for its analytical gradient.
     P = linspace(0.05, 0.9, 30)' .* 100;
@@ -210,6 +277,7 @@ function testClausiusClapeyronBands(testCase)
     verifyEqual(testCase, dH, -40311.9935, 'AbsTol', 0.1);
     verifyEqual(testCase, (fit.dH_upper-fit.dH_lower)/2000, 10.18430, 'AbsTol', 1e-4);
     check_langmuir_covariance(testCase, fit, P, q, T, 2);
+    check_heatfit_plots(testCase, P, q, T, fit, false);
 end
 
 function testTwoTemperatureHeatWithMissingRows(testCase)
@@ -343,6 +411,121 @@ function testHeatFitStageChecks(testCase)
     verifyTrue(testCase, all(isfinite(crosses.prediction_se), 'all'));
 end
 
+function testRepeatedTemperaturesKeepLoadingFit(testCase)
+    T = [298 298 298];
+    P = repmat(linspace(0.03,3,15)', 1, 3);
+    q = 3 .* P ./ (1+P) + 0.005 .* sin(P);
+    for initial_heat = [-12000 -38000]
+        run_fit = @() Isotherm_fitting_diffT('SS-Langmuir', P, q, T, 2, ...
+            [3;1;initial_heat;1], [0;0;-1e5;0], [100;100;1e4;1000], '1', 'Uniform', ...
+            false, false, {'SS-Langmuir'}, 0);
+        [dH, rmse, theta, ~, fit] = verifyWarning(testCase, run_fit, 'AIM:InsufficientTemperatures');
+        verifyTrue(testCase, all(isnan([dH rmse fit.dH fit.dH_std_error fit.dH_lower fit.dH_upper])));
+        verifyEqual(testCase, theta, ones(size(T)));
+        verifyEqual(testCase, fit.ci_predictor, P);
+        verifyTrue(testCase, all(isfinite(fit.CI_lower) & isfinite(fit.CI_upper), 'all'));
+        verifyEqual(testCase, fit.joint_covariance(1:2,1:2), fit.covariance);
+        verifyTrue(testCase, all(isnan(fit.joint_covariance(:,3))));
+    end
+
+    fig = figure('Visible', 'off');
+    cleanup = onCleanup(@() close(fig));
+    ax = axes(fig);
+    isotherm_plots(ax, P, q, true, T, fit, false, false, 'bar', 'mol/kg', 'K');
+    verifyNumElements(testCase, visible_bands(ax), numel(T));
+    curves = findall(ax, 'Type', 'line');
+    verifyTrue(testCase, all(isfinite(curves(1).YData)));
+
+    % A previous plot must disappear even if an older fit saved a finite guess.
+    fit.dH = -12000;
+    heat_plot(ax, P, q, true, T, fit, false, false, 'mol/kg');
+    verifyEmpty(testCase, ax.Children);
+    verifyEmpty(testCase, ax.Legend);
+end
+
+function testHeatFitLegendSkipsEmptyTemperature(testCase)
+    T = [273 298 323];
+    [P, q] = heatfit_data(testCase, T);
+    q(:,1) = NaN;
+    q(3,2) = NaN;
+    [~, ~, ~, ~, fit] = Isotherm_fitting_diffT('SS-Langmuir', P, q, T, 2, ...
+        [6;0.0002;-35000;1], [0;0;-1e5;0], [100;1;1e4;1000], '1', 'Uniform', ...
+        false, false, {'SS-Langmuir'}, 0);
+
+    fig = figure('Visible', 'off');
+    cleanup = onCleanup(@() close(fig));
+    ax = axes(fig);
+    labels = {'Data 298.0(K)', 'Data 323.0(K)'};
+    isotherm_plots(ax, P, q, true, T, [], false, false, 'Pa', 'mol/kg', 'K');
+    verifyEqual(testCase, ax.Legend.String(:).', labels);
+
+    isotherm_plots(ax, P, q, true, T, fit, false, false, 'Pa', 'mol/kg', 'K');
+    verifyEqual(testCase, ax.Legend.String(:).', [labels, ...
+        {'Isotherm Fit 298.0(K)', 'Isotherm Fit 323.0(K)', '95% Confidence Band'}]);
+    verifyNumElements(testCase, findall(ax, 'Type', 'scatter'), 2);
+    verifyNumElements(testCase, findall(ax, 'Type', 'line'), 2);
+    bands = visible_bands(ax);
+    verifyNumElements(testCase, bands, 2);
+    for k = 2:3
+        rows = find(isfinite(q(:,k)));
+        [~, order] = sort(P(rows,k));
+        rows = rows(order);
+        limits = [fit.CI_lower(rows,k); flipud(fit.CI_upper(rows,k))];
+        verifyTrue(testCase, any(arrayfun(@(p) isequal(p.YData(:), limits), bands)));
+    end
+
+    isotherm_plots(ax, P, NaN(size(q)), true, T, [], false, false, 'Pa', 'mol/kg', 'K');
+    verifyEmpty(testCase, ax.Children);
+    verifyEmpty(testCase, ax.Legend);
+end
+
+function testVirialLegendSkipsInvalidTemperature(testCase)
+    T = [273 298 323];
+    [P, q] = heatfit_data(testCase, T);
+    q(:,2) = 0;
+    [~, ~, fit] = Virial_fitting(P, q, T, [-5260.627;327.6345;23.526061], ...
+        -1e5.*ones(3,1), 1e5.*ones(3,1), 2, 'Uniform', 'false', false, 0);
+
+    fig = figure('Visible', 'off');
+    cleanup = onCleanup(@() close(fig));
+    ax = axes(fig);
+    isotherm_plots(ax, P, q, true, T, fit, false, false, 'Pa', 'mol/kg', 'K', 1, true, 2);
+    verifyEqual(testCase, ax.Legend.String(:).', {'Data 273.0(K)', 'Data 323.0(K)', ...
+        'Isotherm Fit 273.0(K)', 'Isotherm Fit 323.0(K)', '95% Confidence Band'});
+    verifyNumElements(testCase, findall(ax, 'Type', 'scatter'), 2);
+    verifyNumElements(testCase, findall(ax, 'Type', 'line'), 2);
+    verifyNumElements(testCase, visible_bands(ax), 2);
+end
+
+function testMissingTemperatureColumnCannotIdentifyHeat(testCase)
+    T = [298 323];
+    P = repmat((1:10)', 1, 2);
+    q = 3 .* P ./ (1+P);
+    q(:,2) = NaN;
+    [~, ~, theta, ~, fit] = verifyWarning(testCase, @() Isotherm_fitting_diffT( ...
+        'SS-Langmuir', P, q, T, 1, [3;1;-20000;1], [0;0;-1e5;0], [100;100;1e4;1000], ...
+        '1', 'Uniform', false, false, {'SS-Langmuir'}, 0), 'AIM:InsufficientTemperatures');
+    verifyEqual(testCase, theta, [1 NaN]);
+    verifyTrue(testCase, isnan(fit.dH));
+    verifyTrue(testCase, all(isfinite(fit.CI_lower(:,1))));
+    verifyTrue(testCase, all(isnan(fit.CI_lower(:,2))));
+
+    % Virial also excludes zero loadings before counting temperatures.
+    q(:,2) = 0;
+    [dH, dH_inf, fit] = verifyWarning(testCase, @() Virial_fitting(P, q, T, ...
+        [-500;100;2], -1e5.*ones(3,1), 1e5.*ones(3,1), 2, 'Uniform', 'false', false, 0), ...
+        {'AIM:RankDeficientFit', 'AIM:InsufficientTemperatures'});
+    verifyEqual(testCase, fit.jacobian_rank, 2);
+    verifyTrue(testCase, all(isfinite(fit.fitted_params)));
+    verifyTrue(testCase, all(isnan([dH; dH_inf; fit.dH; fit.dH_inf; fit.dH_inf_std_error])));
+    verifyTrue(testCase, all(isnan(fit.dH_lower) & isnan(fit.dH_upper)));
+    fig = figure('Visible', 'off');
+    cleanup = onCleanup(@() close(fig));
+    ax = axes(fig);
+    heat_plot(ax, P, q, true, T, fit, false, false, 'mol/kg');
+    verifyEmpty(testCase, ax.Children);
+end
+
 function testVirialWithoutHeatCoefficients(testCase)
     T = [298 323];
     P = repmat((1:8)', 1, 2);
@@ -400,6 +583,54 @@ function testVirialBandsAndMissingRows(testCase)
     margin = 1.95996398454 .* sqrt(sum((G_heat * cov_mat) .* G_heat, 2));
     verifyEqual(testCase, fit.dH_upper, fit.dH + margin, 'AbsTol', 1e-6);
     verifyEqual(testCase, fit.dH_lower, fit.dH - margin, 'AbsTol', 1e-6);
+    check_heatfit_plots(testCase, P, q, T, fit, true);
+end
+
+function check_heatfit_plots(testCase, P, q, T, fit, vir_flag)
+    fig = figure('Visible', 'off');
+    cleanup = onCleanup(@() close(fig));
+    ax = axes(fig);
+    isotherm_plots(ax, P, q, true, T, fit, false, false, 'Pa', 'mol/kg', 'K', 1, vir_flag, 2);
+    bands = visible_bands(ax);
+    verifyNumElements(testCase, bands, numel(T));
+    check_plot_reset(testCase, ax);
+    heat_plot(ax, P, q, true, T, fit, false, false, 'mol/kg');
+    verifyEqual(testCase, ax.Legend.String(:).', {'95% Confidence Band', 'Heat of adsorption'});
+    verifyNumElements(testCase, findall(ax, 'Type', 'scatter'), 1);
+    band = visible_bands(ax);
+    verifyNumElements(testCase, band, 1);
+    if vir_flag
+        [~, idx] = sort(fit.dH_loading);
+    else
+        idx = ones(numel(q),1);
+    end
+    limits = -[fit.dH_upper(idx); flipud(fit.dH_lower(idx))] ./ 1000;
+    verifyEqual(testCase, band.YData(:), limits(:), 'AbsTol', 1e-10);
+    check_plot_reset(testCase, ax);
+
+    % A heat curve without confidence limits still has markers and one label.
+    fit.dH_lower(:) = NaN;
+    fit.dH_upper(:) = NaN;
+    heat_plot(ax, P, q, true, T, fit, false, false, 'mol/kg');
+    verifyEqual(testCase, ax.Legend.String(:).', {'Heat of adsorption'});
+    verifyNumElements(testCase, findall(ax, 'Type', 'scatter'), 1);
+    verifyEmpty(testCase, visible_bands(ax));
+    check_plot_reset(testCase, ax);
+end
+
+function check_plot_reset(testCase, ax)
+    % Both apps call cla on Reset. Include hidden patches in the check.
+    cla(ax);
+    verifyEmpty(testCase, findall(ax, 'Type', 'patch'));
+    verifyEmpty(testCase, ax.Children);
+    if ~isempty(ax.Legend)
+        verifyEmpty(testCase, ax.Legend.String);
+    end
+end
+
+function bands = visible_bands(ax)
+    patches = findall(ax, 'Type', 'patch');
+    bands = patches(arrayfun(@(p) any(isfinite(p.XData(:))), patches));
 end
 
 function [P, q] = calf20_data(testCase)
@@ -422,71 +653,4 @@ function [P, q] = heatfit_data(testCase, T)
         P(:,k) = data(:,1);
         q(:,k) = data(:,2);
     end
-end
-
-function testIsothermCovarianceReconstructionUsesStoredStandardErrors(testCase)
-    pressure = linspace(0.1, 2.0, 20)';
-    model = @(params, x) params(1) + params(2) .* x;
-    params = [1.2, 0.8];
-    loading = model(params, pressure) + 0.01 .* sin((1:numel(pressure))');
-
-    design = [ones(size(pressure)), pressure];
-    residual = loading - model(params, pressure);
-    dof = numel(loading) - numel(params);
-    expected_covariance = (sum(residual.^2) ./ dof) .* pinv(design.' * design);
-
-    fit_struct = struct( ...
-        'fun', model, ...
-        'fitted_params', params, ...
-        'std_error', sqrt(diag(expected_covariance)), ...
-        'p_sat', false);
-
-    uncertainty = reconstruct_isotherm_covariance( ...
-        fit_struct, pressure, loading, 1.0);
-
-    verifyEqual(testCase, uncertainty.weighting, 'Uniform');
-    verifyTrue(testCase, uncertainty.identifiable);
-    verifyEqual(testCase, uncertainty.covariance, expected_covariance, ...
-        'RelTol', 5e-6, 'AbsTol', 1e-12);
-end
-
-function testVirialCovarianceReconstruction(testCase)
-    loading = linspace(0.1, 2.0, 12)';
-    temperatures = [280, 320];
-    params = [0.7, -0.15, 90.0];
-    num_a = 2;
-    virial_fun = @(candidate, q, T, number_a) ...
-        polyval(flip(candidate(1:number_a)), q) + candidate(3) ./ T;
-
-    pressure = NaN(numel(loading), numel(temperatures));
-    loading_matrix = repmat(loading, 1, numel(temperatures));
-    observed_log_pressure = [];
-    design = [];
-    for idx = 1:numel(temperatures)
-        log_pressure = virial_fun(params, loading, ...
-            repmat(temperatures(idx), size(loading)), num_a) + ...
-            0.002 .* cos((1:numel(loading))' + idx);
-        pressure(:, idx) = exp(log_pressure);
-        observed_log_pressure = [observed_log_pressure; log_pressure]; %#ok<AGROW>
-        design = [design; ones(size(loading)), loading, ...
-            repmat(1 ./ temperatures(idx), size(loading))]; %#ok<AGROW>
-    end
-
-    prediction = design * params(:);
-    residual = observed_log_pressure - prediction;
-    dof = numel(residual) - numel(params);
-    expected_covariance = (sum(residual.^2) ./ dof) .* pinv(design.' * design);
-
-    fit_struct = struct( ...
-        'fun', virial_fun, ...
-        'fitted_params', params, ...
-        'std_error', sqrt(diag(expected_covariance)));
-
-    uncertainty = reconstruct_virial_covariance( ...
-        fit_struct, pressure, loading_matrix, temperatures, num_a);
-
-    verifyEqual(testCase, uncertainty.weighting, 'Uniform');
-    verifyTrue(testCase, uncertainty.identifiable);
-    verifyEqual(testCase, uncertainty.covariance, expected_covariance, ...
-        'RelTol', 2e-5, 'AbsTol', 1e-11);
 end
