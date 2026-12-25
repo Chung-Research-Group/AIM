@@ -66,6 +66,8 @@ function [fit, theta_pred] = calculate_heatfit_uncertainty(fit, reference_fit, p
         warning('AIM:InvalidHeat', 'The fitted heat or predicted pressure multiplier is invalid.')
         return
     end
+    theta_iso_array = theta_iso_array(:).';
+    theta_iso_array(T_array == fit.T_ref) = 1;
     theta = theta_iso_array(other);
     values = [params(:); reference_fit.fitted_params(:); theta(:)];
     if ~isreal(values) || any(~isfinite(values))
@@ -77,61 +79,72 @@ function [fit, theta_pred] = calculate_heatfit_uncertainty(fit, reference_fit, p
         return
     end
 
-    %% Loading derivatives on the displayed pressure grid
+    if any(theta <= 0)
+        warning('AIM:InvalidStage', 'Fitted pressure multipliers must be positive.')
+        return
+    end
+
+    %% Reference and pooled fits use the individually fitted multipliers
     [~, series] = find(valid);
     series = series(:);
     N = numel(series);
     pressure = pressure_data(valid);
     loading = loading_data(valid);
-    x = fit.ci_predictor(valid);
-    loading_pred = fit.fun(params, x(:));
-    if ~isreal(loading_pred) || any(~isfinite(loading_pred))
-        warning('AIM:InvalidPrediction', 'The model gives nonfinite or complex loadings at the fitted heat.')
+    x_fit = pressure_data .* theta_iso_array;
+    x_fit = x_fit(valid);
+    x_pred = fit.ci_predictor(valid);
+    loading_pool = fit.fun(params, x_fit(:));
+    loading_pred = fit.fun(params, x_pred(:));
+    if ~isreal(loading_pool) || any(~isfinite(loading_pool)) || ...
+            ~isreal(loading_pred) || any(~isfinite(loading_pred))
+        warning('AIM:InvalidPrediction', 'The pooled fit or displayed curve gives nonfinite or complex loadings.')
         return
     end
-    [G, dqdlogP] = isotherm_derivatives(fit.name, params, x(:));
+    [G_ref, slope_ref] = isotherm_derivatives(fit.name, reference_fit.fitted_params, x_fit);
+    [G_pool, slope_pool] = isotherm_derivatives(fit.name, params, x_fit);
 
-    % Uniform errors have constant SD. For biased weights the assumed SD
-    % is proportional to the fitted loading at the linearization point.
+    % Use the same error scale for the Jacobians and residuals. For biased
+    % fits the weights are mean(loading) ./ loading. The mean cancels.
     scale = ones(N, 1);
     if strcmpi(fit.weight_assignment, 'Biased')
-        if any(loading <= 0) || any(loading_pred <= 0)
+        if any(loading <= 0) || any(loading_pool <= 0) || any(loading_pred <= 0)
             warning('AIM:InvalidWeights', 'Relative errors require positive measured and fitted loadings.')
             return
         end
-        scale = loading_pred;
+        scale = loading(:);
     end
-    residual = (loading(:) - loading_pred) ./ scale;
-    A = G ./ scale;
-    if ~isreal(A) || any(~isfinite(A), 'all') || any(~isfinite(residual))
-        warning('AIM:InvalidJacobian', 'The scaled loading derivatives or residuals are invalid.')
+    residual = (loading(:) - loading_pool) ./ scale;
+    if ~isreal(G_ref) || any(~isfinite(G_ref), 'all') || ...
+            ~isreal(G_pool) || any(~isfinite(G_pool), 'all') || any(~isfinite(residual))
+        warning('AIM:InvalidJacobian', 'The reference or pooled derivatives or residuals are invalid.')
         return
     end
 
     %% Reference parameters and pressure multipliers
     % Each column of D_ref corresponds to one normalized measurement error.
     ref = series == ID_T_ref;
-    L_ref = least_squares_map(A(ref, :));
+    L_ref = least_squares_map(G_ref(ref, :) ./ scale(ref));
     if isempty(L_ref)
         return
     end
     D_ref = zeros(num_params, N);
     D_ref(:, ref) = L_ref;
-    U = zeros(N, numel(T_array));
+    U_pool = zeros(N, numel(T_array));
     D_theta = zeros(numel(T_array), N);
     for k = find(other)
         rows = series == k;
-        u = dqdlogP(rows) ./ theta_pred(k);
+        u = slope_ref(rows) ./ theta_iso_array(k);
+        U_pool(rows, k) = slope_pool(rows) ./ theta_iso_array(k);
         length_u = norm(u);
-        if ~isreal(u) || ~isfinite(length_u) || length_u == 0
+        if ~isreal(u) || ~isfinite(length_u) || length_u == 0 || ...
+                ~isreal(U_pool(rows, k)) || any(~isfinite(U_pool(rows, k)))
             warning('AIM:InvalidMultiplierDerivative', 'A pressure multiplier has zero or invalid loading sensitivity.')
             return
         end
-        U(rows, k) = u;
         % The multiplier fit is unweighted. It depends on the reference
         % parameters and on the measurements in its own temperature column.
         L_theta = (u.' / length_u) / length_u;
-        D_theta(k, :) = -(L_theta * G(rows, :)) * D_ref;
+        D_theta(k, :) = -(L_theta * G_ref(rows, :)) * D_ref;
         D_theta(k, rows) = L_theta .* scale(rows).';
     end
 
@@ -144,18 +157,17 @@ function [fit, theta_pred] = calculate_heatfit_uncertainty(fit, reference_fit, p
         return
     end
     D_heat = dtheta_dH(other) \ D_theta(other, :);
-    L = least_squares_map(A);
-    if isempty(L)
+    L_pool = least_squares_map(G_pool ./ scale);
+    if isempty(L_pool)
         return
     end
-    D_params = L - (L * (U ./ scale)) * D_theta;
+    D_params = L_pool - (L_pool * (U_pool ./ scale)) * D_theta;
     D = [D_params; D_heat];
-    gradient = [G, U * dtheta_dH];
 
     %% Estimate noise from residuals independent of the fitted quantities
-    % Project out both the curve derivatives and the parameter sensitivities.
-    % Their columns can overlap, so count only independent directions.
-    basis = [gradient ./ scale, D.'];
+    % Each fitted multiplier can change the pooled residual independently.
+    % Remove these directions and the joint parameter sensitivities once.
+    basis = [G_pool ./ scale, U_pool(:, other) ./ scale, D.'];
     lengths = vecnorm(basis);
     if any(~isfinite(lengths) | lengths == 0)
         warning('AIM:InvalidJacobian', 'The joint sensitivity has a zero or nonfinite column.')
@@ -187,7 +199,12 @@ function [fit, theta_pred] = calculate_heatfit_uncertainty(fit, reference_fit, p
         warning('AIM:HeatLimitCrossesBound', 'The heat interval crosses a fitted bound. Check the temperature range and bounds.')
     end
 
+    %% Displayed loadings use the heat-predicted multipliers
+    [G_pred, slope_pred] = isotherm_derivatives(fit.name, params, x_pred);
     delta = reshape(delta_T(series), [], 1);
+    dqdH = -slope_pred .* (delta ./ R);
+    dqdH(delta == 0) = 0;
+    gradient = [G_pred, dqdH];
     model_fun = @(p, P) fit.fun(p(1:end-1), P .* exp(-p(end) / R .* delta));
     ci = delta_method_ci(model_fun, [params(:); dH], covariance, pressure(:), [], gradient);
     fit.prediction_se(valid) = ci.standard_error;
@@ -199,12 +216,16 @@ function L = least_squares_map(A)
     % Scale columns before QR so capacity and affinity use comparable units.
     L = [];
     scale = vecnorm(A);
+    if any(~isfinite(scale))
+        warning('AIM:InvalidJacobian', 'The weighted loading derivatives are nonfinite.')
+        return
+    end
     scale(scale == 0) = 1;
     [Q, R] = qr(A ./ scale, 0);
     if rank(R) < size(A, 2)
-        warning('AIM:RankDeficientFit', 'The loading Jacobian at the fitted mean is rank deficient.')
+        warning('AIM:RankDeficientFit', 'The fitted loading Jacobian is rank deficient.')
     elseif rcond(R) < sqrt(eps)
-        warning('AIM:IllConditionedFit', 'The loading Jacobian at the fitted mean is poorly conditioned.')
+        warning('AIM:IllConditionedFit', 'The fitted loading Jacobian is poorly conditioned.')
     else
         L = (R \ Q.') ./ scale.';
     end

@@ -275,8 +275,11 @@ function testClausiusClapeyronBands(testCase)
     residual = q - fit.fun(fit.fitted_params, P .* theta);
     verifyEqual(testCase, fit.RMSE, norm(residual, 'fro') / sqrt(numel(q)-2), 'AbsTol', 1e-10);
     verifyEqual(testCase, dH, -40311.9935, 'AbsTol', 0.1);
-    verifyEqual(testCase, (fit.dH_upper-fit.dH_lower)/2000, 10.18430, 'AbsTol', 1e-4);
-    check_langmuir_covariance(testCase, fit, P, q, T, 2);
+    ref = Isotherm_fitting('SS-Langmuir', P(:,2), q(:,2), [6;0.0002], [0;0], ...
+        [100;1], 'Uniform', 'false', 'auto', {'SS-Langmuir'}, 1, 0);
+    verifyGreaterThan(testCase, norm(fit.fitted_params - ref.fitted_params), 0.01);
+    verifyGreaterThan(testCase, norm(fit.ci_predictor - P .* theta, 'fro'), 1);
+    check_langmuir_covariance(testCase, fit, P, q, T, 2, ref.fitted_params, theta);
     check_heatfit_plots(testCase, P, q, T, fit, false);
 end
 
@@ -295,46 +298,47 @@ function testTwoTemperatureHeatWithMissingRows(testCase)
     verifyTrue(testCase, isnan(theta(3)));
     verifyLessThan(testCase, rmse, 1e-7);
     verifyGreaterThan(testCase, fit.dH_std_error, 1);
-    check_langmuir_covariance(testCase, fit, P, q, T, 1);
+    rows = isfinite(P(:,1)) & isfinite(q(:,1));
+    ref = Isotherm_fitting('SS-Langmuir', P(rows,1), q(rows,1), [3;1], [0;0], ...
+        [100;100], 'Biased', 'false', 'auto', {'SS-Langmuir'}, 1, 0);
+    check_langmuir_covariance(testCase, fit, P, q, T, 1, ref.fitted_params, theta);
 end
 
-function check_langmuir_covariance(testCase, fit, P, q, T, ref)
+function check_langmuir_covariance(testCase, fit, P, q, T, ref, ref_params, theta)
     % Independent dense SVD calculation. Perturb each normalized observation
     % in turn, retaining the effect of the same data on all four fits.
     valid = isfinite(P) & isfinite(q);
     [~, series] = find(valid);
     N = nnz(valid);
     a = (1 ./ T - 1 / T(ref)) ./ 8.3144;
-    theta = exp(-fit.dH .* a);
-    x = P .* theta;
-    x = x(valid);
-    m = fit.fitted_params(1);
-    b = fit.fitted_params(2);
-    G = [b .* x ./ (1+b.*x), m .* x ./ (1+b.*x).^2];
-    predicted = m .* G(:,1);
+    theta_cc = exp(-fit.dH .* a);
+    verifyEqual(testCase, fit.ci_predictor, P .* theta_cc, 'RelTol', 1e-12);
+    other = any(valid, 1) & T ~= T(ref);
+    [~, Gr, Ur] = langmuir_derivatives(ref_params, P, theta, valid);
+    [pooled, Gp, Up] = langmuir_derivatives(fit.fitted_params, P, theta, valid);
+    [predicted, G, U] = langmuir_derivatives(fit.fitted_params, P, theta_cc, valid);
     S = eye(N);
+    W = eye(N);
     if strcmp(fit.weight_assignment, 'Biased')
-        S = diag(predicted);
+        S = diag(q(valid));
+        W = diag(1 ./ q(valid));
     end
     rows = series == ref;
-    I = eye(N);
-    Dr = pinv(S(rows,rows) \ G(rows,:)) * I(rows,:);
-    U = zeros(N, numel(T));
+    Dr = pinv(W(rows,rows) * Gr(rows,:)) * W(rows,:) * S;
     Dt = zeros(numel(T), N);
-    for k = find(any(valid, 1) & T ~= T(ref))
+    for k = find(other)
         rows = series == k;
-        U(rows,k) = m .* b .* P(valid(:,k),k) ./ (1+b.*x(rows)).^2;
-        Dt(k,:) = pinv(U(rows,k)) * (S(rows,:) - G(rows,:) * Dr);
+        Dt(k,:) = pinv(Ur(rows,k)) * (S(rows,:) - Gr(rows,:) * Dr);
     end
-    slope = -a(:) .* theta(:);
-    slope(~any(valid, 1)) = 0;
-    D = [pinv(S \ G) * (S \ (S - U*Dt)); pinv(slope) * Dt];
+    slope = -a(:) .* theta_cc(:);
+    slope(~other) = 0;
+    D = [pinv(W * Gp) * W * (S - Up*Dt); pinv(slope) * Dt];
     B = [G, U*slope];
-    Z = [S \ B, D'];
+    Z = [S \ [Gp, Up(:,other)], D'];
     Z = Z ./ vecnorm(Z);
     projection = eye(N) - Z * pinv(Z);
     dof = round(trace(projection));
-    noise = projection * (S \ (q(valid) - predicted));
+    noise = projection * (S \ (q(valid) - pooled));
     cov_mat = (noise' * noise / dof) .* (D * D');
     se = sqrt(sum((B * cov_mat) .* B, 2));
 
@@ -343,11 +347,45 @@ function check_langmuir_covariance(testCase, fit, P, q, T, ref)
     verifyEqual(testCase, fit.covariance, fit.joint_covariance(1:2,1:2));
     verifyEqual(testCase, fit.std_error, sqrt(diag(fit.covariance)));
     verifyEqual(testCase, fit.dH_std_error, sqrt(cov_mat(3,3)), 'RelTol', 1e-8);
+    verifyEqual(testCase, [fit.dH_lower fit.dH_upper], ...
+        fit.dH + [-1 1] .* 1.95996398454 .* sqrt(cov_mat(3,3)), 'AbsTol', 1e-5);
     verifyGreaterThan(testCase, norm(cov_mat(1:2,3)), 0);
     verifyEqual(testCase, fit.prediction_se(valid), se, 'AbsTol', 1e-9);
     verifyEqual(testCase, fit.CI_lower(valid), predicted - 1.95996398454 .* se, 'AbsTol', 1e-9);
     verifyEqual(testCase, fit.CI_upper(valid), predicted + 1.95996398454 .* se, 'AbsTol', 1e-9);
     verifyTrue(testCase, all(isnan(fit.CI_lower(~valid)) & isnan(fit.CI_upper(~valid))));
+end
+
+function [q, G, U] = langmuir_derivatives(params, P, theta, valid)
+    % Closed-form loading, parameter derivatives and multiplier derivatives.
+    m = params(1);
+    b = params(2);
+    x = P .* theta;
+    x = x(valid);
+    q = m .* b .* x ./ (1+b.*x);
+    G = [b .* x ./ (1+b.*x), m .* x ./ (1+b.*x).^2];
+    [~, series] = find(valid);
+    U = zeros(nnz(valid), numel(theta));
+    for k = find(any(valid, 1))
+        rows = series == k;
+        U(rows,k) = m .* b .* P(valid(:,k),k) ./ (1+b.*x(rows)).^2;
+    end
+end
+
+function testHeatFitUsesPooledResiduals(testCase)
+    % These shifts fit the loadings exactly but cannot all come from one heat.
+    T = [273 298 323];
+    P = repmat(linspace(0.1, 4, 20)', 1, 3);
+    x = P .* [2 1 0.3];
+    q = 3 .* x ./ (1+x);
+    [~, ~, theta, ~, fit] = Isotherm_fitting_diffT('SS-Langmuir', P, q, T, 2, ...
+        [3;1;-18000;1], [0;0;-1e5;0], [100;100;0;1000], '1', 'Uniform', ...
+        false, false, {'SS-Langmuir'}, 0);
+    displayed = fit.fun(fit.fitted_params, fit.ci_predictor);
+    verifyEqual(testCase, theta, [2 1 0.3], 'AbsTol', 1e-6);
+    verifyGreaterThan(testCase, norm(displayed - q, 'fro'), 0.1);
+    verifyEqual(testCase, (fit.CI_lower + fit.CI_upper) ./ 2, displayed, 'AbsTol', 1e-12);
+    verifyLessThan(testCase, max(fit.prediction_se, [], 'all'), 1e-6);
 end
 
 function testHeatFitRankDeficientReference(testCase)
