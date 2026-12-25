@@ -343,6 +343,65 @@ function testHeatFitStageChecks(testCase)
     verifyTrue(testCase, all(isfinite(crosses.prediction_se), 'all'));
 end
 
+function testVirialWithoutHeatCoefficients(testCase)
+    T = [298 323];
+    P = repmat((1:8)', 1, 2);
+    q = 3 .* P ./ (1+P);
+    [dH, dH_inf, fit] = verifyWarning(testCase, @() Virial_fitting(P, q, T, ...
+        [1;2], -1e5.*ones(2,1), 1e5.*ones(2,1), 0, 'Uniform', 'false', false, 0), ...
+        'AIM:NoHeatCoefficients');
+    verifyTrue(testCase, all(isnan([dH; dH_inf; fit.dH_inf_std_error])));
+    verifyTrue(testCase, all(isfinite(fit.CI_lower) & isfinite(fit.CI_upper), 'all'));
+end
+
+function testVirialHeatNeedsIdentifiableCoefficients(testCase)
+    T = [273 323];
+    q = ones(6,2);
+    P = q .* exp(-500 ./ T + 2);
+    % Constant loading makes the first two columns of the Jacobian equal.
+    [dH, dH_inf, fit] = verifyWarning(testCase, @() Virial_fitting(P, q, T, ...
+        [-500;0;2], -1e5.*ones(3,1), 1e5.*ones(3,1), 2, 'Uniform', 'false', false, 0), ...
+        'AIM:RankDeficientFit');
+    verifyEqual(testCase, fit.jacobian_rank, 2);
+    verifyTrue(testCase, all(isnan([dH; dH_inf])));
+
+    % Two temperatures can determine two coefficients but leave no variance estimate.
+    [dH, dH_inf, fit] = verifyWarning(testCase, @() Virial_fitting(P(1,:), q(1,:), T, ...
+        [-500;2], -1e5.*ones(2,1), 1e5.*ones(2,1), 1, 'Uniform', 'false', false, 0), ...
+        'AIM:InsufficientDegreesOfFreedom');
+    verifyTrue(testCase, all(isfinite([dH; dH_inf])));
+    verifyTrue(testCase, all(isnan([fit.RMSE; fit.dH_lower; fit.dH_upper])));
+end
+
+function testVirialBandsAndMissingRows(testCase)
+    T = [273, 298, 323];
+    [P, q] = heatfit_data(testCase, T);
+    P(1,1) = NaN;
+    q(2,2) = 0;
+    q(3,3) = NaN;
+    valid = isfinite(P) & isfinite(q) & q > 0;
+    [~, ~, fit] = Virial_fitting(P, q, T, [-5260.627;327.6345;23.526061], ...
+        -1e5.*ones(3,1), 1e5.*ones(3,1), 2, 'Uniform', 'false', false, 0);
+
+    temperatures = repmat(T, size(P,1), 1);
+    x = q(valid);
+    t = temperatures(valid);
+    G = [1./t, x./t, ones(size(x))];
+    log_pressure = log(x) + G * fit.fitted_params(:);
+    residual = log(P(valid)) - log_pressure;
+    cov_mat = sum(residual.^2) / (numel(x)-3) .* (pinv(G) * pinv(G)');
+    margin = 1.95996398454 .* sqrt(sum((G * cov_mat) .* G, 2));
+    verifyEqual(testCase, fit.CI_lower(valid), exp(log_pressure-margin), 'RelTol', 1e-9);
+    verifyEqual(testCase, fit.CI_upper(valid), exp(log_pressure+margin), 'RelTol', 1e-9);
+    verifyTrue(testCase, all(isnan(fit.CI_lower(~valid))));
+    verifyEqual(testCase, fit.dH_loading, x);
+
+    G_heat = 8.314 .* [ones(size(x)), x, zeros(size(x))];
+    margin = 1.95996398454 .* sqrt(sum((G_heat * cov_mat) .* G_heat, 2));
+    verifyEqual(testCase, fit.dH_upper, fit.dH + margin, 'AbsTol', 1e-6);
+    verifyEqual(testCase, fit.dH_lower, fit.dH - margin, 'AbsTol', 1e-6);
+end
+
 function [P, q] = calf20_data(testCase)
     filename = fullfile(testCase.TestData.data_dir, 'Section-8.1-Isofit Case Study', ...
                         'CALF_20_CO2_298K.csv');
