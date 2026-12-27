@@ -40,6 +40,9 @@ breakthrough simulation in one reproducible workflow.
       Simulate nonisothermal, non-isobaric fixed-bed breakthrough for as many
       as five components.
 
+:doc:`Browse the annotated module previews <modules>` to see where to enter
+data, run each example and inspect the results.
+
 Start here
 ----------
 

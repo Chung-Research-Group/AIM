@@ -32,9 +32,10 @@
 
     <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
-    <link rel="stylesheet" type="text/css" href="_static/aim.css?v=d2d31c14" />
+    <link rel="stylesheet" type="text/css" href="_static/aim.css?v=bfeae38e" />
 
   <!-- So that users can add custom icons -->
+  <script src="_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
   <!-- Pre-loaded scripts that we'll load fully later -->
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf" />
@@ -49,7 +50,7 @@
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
     <link rel="next" title="HeatFit" href="heatfit.html" />
-    <link rel="prev" title="Module workflow" href="modules.html" />
+    <link rel="prev" title="Module previews" href="modules.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="" />
@@ -157,7 +158,7 @@
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="modules.html">
-    Module workflow
+    Module previews
   </a>
 </li>
 
@@ -294,7 +295,7 @@
 
 
       <dialog id="pst-primary-sidebar-modal"></dialog>
-      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
 
 
 
@@ -332,7 +333,7 @@
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="modules.html">
-    Module workflow
+    Module previews
   </a>
 </li>
 
@@ -423,15 +424,6 @@
 
   </div>
 
-    <div class="sidebar-primary-items__start sidebar-primary__section">
-        <div class="sidebar-primary-item">
-<nav class="bd-docs-nav bd-links"
-     aria-label="Section Navigation">
-  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
-  <div class="bd-toc-item navbar-nav"></div>
-</nav></div>
-    </div>
-
 
   <div class="sidebar-primary-items__end sidebar-primary__section">
       <div class="sidebar-primary-item">
@@ -486,11 +478,43 @@
 
   <section id="isofit">
 <h1>IsoFit<a class="headerlink" href="#isofit" title="Link to this heading">#</a></h1>
-<p><strong>IsoFit</strong> is the module for isotherm model fitting to single temperature isotherm data. <strong>IsoFit</strong> GUI is shown below:</p>
-<a class="reference internal image-reference" href="_images/IsoFit.png"><img alt="IsoFit" class="align-center" src="_images/IsoFit.png" style="width: 1000px;" />
+<p><strong>IsoFit</strong> fits a pure-component isotherm at one temperature. Select
+<strong>Try example</strong> to load 35 measurements of CO₂ uptake on MOF-801 at 298 K.</p>
+<div class="sd-tab-set docutils">
+<input checked="checked" id="sd-tab-item-0" name="sd-tab-set-0" type="radio">
+<label class="sd-tab-label" for="sd-tab-item-0">
+Isotherm</label><div class="sd-tab-content docutils">
+<a class="reference internal image-reference" href="_images/IsoFit.png"><img alt="IsoFit with data, model and solver controls on the left, a dual-site Langmuir curve and four parameter estimates on the right." src="_images/IsoFit.png" style="width: 100%;" />
 </a>
-<hr class="docutils" />
-<p>Watch how to use <strong>IsoFit</strong> <a class="reference internal" href="tutorials.html#isofit-label"><span class="std std-ref">here</span></a></p>
+<p>Choose <strong>DS-Langmuir</strong>, set <strong>Algorithm</strong> to <strong>Trust-region-reflective</strong>
+and select <strong>Fit Isotherm</strong>. Turn on <strong>Log X</strong> to spread out the
+low-pressure points. <strong>95% Confidence Band</strong> shows the pointwise
+uncertainty in the fitted mean uptake. In this example the band is
+narrow enough to be hard to see behind the curve.</p>
+</div>
+<input id="sd-tab-item-1" name="sd-tab-set-0" type="radio">
+<label class="sd-tab-label" for="sd-tab-item-1">
+Residuals</label><div class="sd-tab-content docutils">
+<a class="reference internal image-reference" href="_images/IsoFit_residual.png"><img alt="Residuals against pressure on a logarithmic axis, with the zero line and the Statistics table below." src="_images/IsoFit_residual.png" style="width: 100%;" />
+</a>
+<p>Open <strong>Residual</strong> and select <strong>Log X</strong>. Points above the dashed
+line show where the model underestimates uptake. Points below it
+show where the model overestimates uptake. Open <strong>Statistics</strong> to
+check the RMSE, degrees of freedom and solver exit flag.</p>
+</div>
+<input id="sd-tab-item-2" name="sd-tab-set-0" type="radio">
+<label class="sd-tab-label" for="sd-tab-item-2">
+Bounds</label><div class="sd-tab-content docutils">
+<a class="reference internal image-reference" href="_images/IsoFit_settings.png"><img alt="Dual-site Langmuir editor showing the equation, parameter units, initial guesses and lower and upper bounds for both sites." class="align-center" src="_images/IsoFit_settings.png" style="width: 820px;" />
+</a>
+<p>Select <strong>Edit initial guesses and bounds</strong>. Enter each starting value
+within its bounds and select <strong>Apply</strong>. Select <strong>Fit Isotherm</strong> again
+to use the new settings.</p>
+</div>
+</div>
+<p><strong>Parameters</strong> lists the estimates, standard errors and units. Select
+<strong>Export parameters</strong> to save the fit as a <code class="docutils literal notranslate"><span class="pre">.bliso</span></code> file. See the
+<a class="reference internal" href="tutorials.html#isofit-label"><span class="std std-ref">IsoFit video tutorial</span></a> for the original interface.</p>
 <section id="isotherm-models">
 <h2>Isotherm Models<a class="headerlink" href="#isotherm-models" title="Link to this heading">#</a></h2>
 <p><strong>IsoFit</strong> supports the following isotherm models:</p>
@@ -516,15 +540,15 @@
 <td><p><span class="math notranslate nohighlight">\(q_{sat},\ b,\ n\)</span></p></td>
 </tr>
 <tr class="row-odd"><td><p>Dual-site Langmuir-Freundlich</p></td>
-<td><p><span class="math notranslate nohighlight">\(q = \frac{q_{sat, 1} b P^{n_{1}}}{1 + b_{1} P^{n_{1}}} + \frac{q_{sat,2} b_{2} P^{n_{2}}}{1 + b_{2} P^{n_{2}}}\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(q = \frac{q_{sat,1} b_{1} P^{n_{1}}}{1 + b_{1} P^{n_{1}}} + \frac{q_{sat,2} b_{2} P^{n_{2}}}{1 + b_{2} P^{n_{2}}}\)</span></p></td>
 <td><p><span class="math notranslate nohighlight">\(q_{sat,1},\ b_{1},\ n_{1},\ q_{sat,2},\ b_{2},\ n_{2}\)</span></p></td>
 </tr>
 <tr class="row-even"><td><p>Quadratic</p></td>
-<td><p><span class="math notranslate nohighlight">\(q = q_{sat}\left(\frac{b P + c P^{2}}{1 + b P + c P^{2}}\right)\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(q = q_{sat}\left(\frac{b P + 2c P^{2}}{1 + b P + c P^{2}}\right)\)</span></p></td>
 <td><p><span class="math notranslate nohighlight">\(q_{sat},\ b,\ c\)</span></p></td>
 </tr>
 <tr class="row-odd"><td><p>Temkin</p></td>
-<td><p><span class="math notranslate nohighlight">\(q = q_{sat}\left(\frac{b P}{1 + b P}\right) + q_{sat}\theta\left(\frac{b P}{1 + b P}\right)\left(\frac{b P}{1 + b P}-1\right)\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(u = \frac{bP}{1+bP},\quad q = q_{sat}\left[u + \theta u^2(u-1)\right]\)</span></p></td>
 <td><p><span class="math notranslate nohighlight">\(q_{sat},\ b,\ \theta\)</span></p></td>
 </tr>
 <tr class="row-even"><td><p>BET</p></td>
@@ -541,49 +565,69 @@
 </tr>
 <tr class="row-odd"><td><p>Structural-Transition-Adsorption</p></td>
 <td><p><span class="math notranslate nohighlight">\(y(P)=\left(\frac{1+b_{NP}P_{tr}}{1+b_{NP}P}\right)^{q_{NP,sat}} \left(\frac{1+b_{LP}P}{1+b_{LP}P_{tr}}\right)^{q_{LP,sat}}, \\ \sigma(P)=\frac{y^{s}}{1+y^{s}}, \\ q^{*}=(1-\sigma)\left(\frac{q_{NP,sat}b_{NP}P}{1+b_{NP}P}\right)+(\sigma)\left(\frac{q_{LP,sat}b_{LP}P}{1+b_{LP}P}\right)\)</span></p></td>
-<td><p><span class="math notranslate nohighlight">\(q_{NP,sat},\ b_{NP},\ q_{LP,sat},\ b_{LP},\ P_{tr},\ s\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(q_{NP,sat},\ b_{NP},\ q_{LP,sat},\ b_{LP},\ s,\ P_{tr}\)</span></p></td>
 </tr>
-<tr class="row-even"><td><p>Dubinin-Astakhov</p></td>
-<td><p><span class="math notranslate nohighlight">\(x = \frac{P}{P_{0}},\ q = q_{sat} \exp\left(-\frac{1}{K}\times\ln(\frac{1}{x})\right)^{n}\)</span></p></td>
+<tr class="row-even"><td><p>Dubinin–Astakhov</p></td>
+<td><p><span class="math notranslate nohighlight">\(x = P/P_0,\quad q = q_{sat} \exp\left[-\left(\frac{\ln(1/x)}{K}\right)^n\right]\)</span></p></td>
 <td><p><span class="math notranslate nohighlight">\(q_{sat},\ K,\ n\)</span></p></td>
 </tr>
 <tr class="row-odd"><td><p>Klotz</p></td>
-<td><p><span class="math notranslate nohighlight">\(x = \frac{P}{P_{0}},\ s = Kx,\\ q = q_{sat} \frac{Cs\{1-(1+n)s^{n}+ns^{n+1}\}}{(1-s)\{1+(C-1)s-Cs^{n+1}\}}\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(x = P/P_0,\quad q = q_{sat} L(Kx,C,n)\)</span></p></td>
 <td><p><span class="math notranslate nohighlight">\(q_{sat},\ K,\ C,\ n\)</span></p></td>
 </tr>
-<tr class="row-even"><td><p>Do-Do</p></td>
-<td><p><span class="math notranslate nohighlight">\(x = \frac{P}{P_{0}},\\ q = q_{sat}\left(f \frac{K_{1}x\{1-(1+\beta)x^{\beta}+\beta x^{\beta + 1}\}}{(1-x)\{1+(K_{1}-1)x - K_{1}x^{\beta + 1}\}} \\ + (1-f) \frac{K_{2}x^{\alpha}}{1 + K_{2}x^{\alpha}}\right)\)</span></p></td>
+<tr class="row-even"><td><p>Do–Do</p></td>
+<td><p><span class="math notranslate nohighlight">\(x = P/P_0,\quad q = q_{sat}\left[f L(x,K_1,\beta) + (1-f)\frac{K_2 x^\alpha}{1+K_2 x^\alpha}\right]\)</span></p></td>
 <td><p><span class="math notranslate nohighlight">\(q_{sat},\ f,\ K_{1},\ K_{2},\ \alpha,\ \beta\)</span></p></td>
 </tr>
 </tbody>
 </table>
 </div>
+<p>Klotz and Do–Do share the layer term</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}L(z,C,n) =
+\begin{cases}
+  \dfrac{Cz[1-(1+n)z^n+n z^{n+1}]}{(1-z)[1+(C-1)z-Cz^{n+1}]} &amp; z \ne 1,\\[6pt]
+  \dfrac{Cn(n+1)}{2(1+Cn)} &amp; z = 1.
+\end{cases}\end{split}\]</div>
+<p>IsoFit uses the limit at <span class="math notranslate nohighlight">\(z=1\)</span> to avoid division by zero. For Klotz
+this occurs at <span class="math notranslate nohighlight">\(Kx=1\)</span>. For Do–Do it occurs at saturation, <span class="math notranslate nohighlight">\(x=1\)</span>.
+The Do–Do expression applies when <span class="math notranslate nohighlight">\(\beta \geq \alpha\)</span>. The fitter
+returns zero loading when <span class="math notranslate nohighlight">\(\beta &lt; \alpha\)</span>.</p>
 </section>
 <hr class="docutils" />
 <section id="isotherm-fitting">
 <h2>Isotherm Fitting<a class="headerlink" href="#isotherm-fitting" title="Link to this heading">#</a></h2>
-<p>In <strong>IsoFit</strong>, isotherm fitting is done using non-linear
-regression by minimizing the sum of squared error <span class="math notranslate nohighlight">\((SSE)\)</span> function:</p>
+<p>For <span class="math notranslate nohighlight">\(N\)</span> measured pressure and uptake pairs <span class="math notranslate nohighlight">\((P_i,q_i)\)</span>, IsoFit
+estimates the <span class="math notranslate nohighlight">\(M\)</span> parameters <span class="math notranslate nohighlight">\(\mathbf a\)</span> of the selected model
+<span class="math notranslate nohighlight">\(f\)</span> by minimizing the sum of squared residuals.</p>
 <div class="math notranslate nohighlight">
-\[SSE = \min_{a_{k}} \sum_{i}^N \left(q_{i, exp}^{*} - f(P_{i}; \{a_{k}\}_{1}^{M})\right)^{2}\]</div>
-<p>where <span class="math notranslate nohighlight">\(N\)</span> and <span class="math notranslate nohighlight">\(q_{i,exp}^{*}\)</span> represents the total number of data points and the experimental gas uptake for the given data point <span class="math notranslate nohighlight">\(i\)</span>, respectively.
-<span class="math notranslate nohighlight">\(f(P_{i}; \{a_{k}\}_{1}^{M})\)</span> is the isotherm model
-where, <span class="math notranslate nohighlight">\(P_{i}\)</span> is the pressure value for the given data point <span class="math notranslate nohighlight">\(i\)</span>, <span class="math notranslate nohighlight">\(a_{k}\)</span> is the set of parameters
-and <span class="math notranslate nohighlight">\(M\)</span> is the total number of parameters for the given isotherm model.</p>
-<p>In IsoFit, regression is performed using MATLAB’s built-in nonlinear least-squares solver <strong>lsqnonlin</strong>. The user can control the regression process by specifying custom initial guesses, as well as lower and upper bounds.
-Additionally, <strong>IsoFit</strong> offers a multistart option, which generates 1000 random initial guess within the specified bounds. The fitting process is then performed sequentially for each initial guess and the best fitting result is selected.
-The multistart approach is useful for fitting problems with multiple parameter solutions. In such cases, fitting using multistart option can identify the global minimum corresponding to the best parameter estimates.
-The multistart option is available for all isotherm models except <strong>Auto</strong> mode. In <strong>Auto</strong> mode, <strong>IsoFit</strong> performs isotherm fitting using all the available isotherm models and then selects the best model.
-Using multistart option for <strong>Auto</strong> mode can be computationally expensive, leading to excessive running times.</p>
-<p>Root mean square error <span class="math notranslate nohighlight">\((RMSE)\)</span> is used in the program to evaluate the goodness of fit.</p>
+\[SSE = \min_{\mathbf a} \sum_{i=1}^N
+\left[w_i\left(q_i-f(P_i;\mathbf a)\right)\right]^2\]</div>
+<p><strong>Uniform</strong> weighting sets <span class="math notranslate nohighlight">\(w_i=1\)</span>. <strong>Biased</strong> weighting sets
+<span class="math notranslate nohighlight">\(w_i=\bar q/q_i\)</span>, where <span class="math notranslate nohighlight">\(\bar q\)</span> is the mean measured uptake.
+This gives smaller uptakes more influence and requires nonzero uptakes
+and a nonzero mean.</p>
+<p>IsoFit fits the model with MATLAB’s <strong>lsqnonlin</strong> solver. Use <strong>Edit initial
+guesses and bounds</strong> to set the starting values and parameter limits.
+When you select a single isotherm model, <strong>Use MultiStart</strong> tries 1,000
+starting points and keeps the best solution found. This option requires
+Global Optimization Toolbox.</p>
+<p>Selecting <strong>Auto</strong> under <strong>Isotherm model</strong> disables <strong>MultiStart</strong>.
+The redesigned workspace considers all 13 models when the pressure scale
+is known and <span class="math notranslate nohighlight">\(0 \leq P/P_0 \leq 1\)</span> for every observation. Otherwise,
+it considers the other ten models. <strong>Model Comparison</strong> marks
+Dubinin–Astakhov, Klotz and Do–Do as <strong>Skipped</strong> and gives the reason.
+See <a class="reference internal" href="input-output.html"><span class="doc">Input and output data files</span></a> for the pressure settings.</p>
+<p>IsoFit reports the root mean square error when <span class="math notranslate nohighlight">\(N &gt; M\)</span>.</p>
 <div class="math notranslate nohighlight">
 \[RMSE = \sqrt{\frac{SSE}{N-M}}\]</div>
-<p>If the user chooses the <strong>Auto</strong> mode, <strong>IsoFit</strong> reports the best isotherm model with the lowest RMSE values.
-If two or more models have the same value of SSE, then IsoFit will choose the model with a smaller number of parameters because of lower value of RMSE.</p>
-<p><strong>IsoFit</strong> also reports coefficient of determination, <span class="math notranslate nohighlight">\(r^{2}\)</span>, value defined as:</p>
+<p><strong>Auto</strong> prefers the lowest RMSE among converged fits with <span class="math notranslate nohighlight">\(N &gt; M\)</span>.
+For the same positive SSE, a model with fewer parameters has a lower RMSE.</p>
+<p>IsoFit uses the same SSE in the coefficient of determination.</p>
 <div class="math notranslate nohighlight">
-\[r^{2} = 1 - \frac{SSE}{\sum_i (q_{i,exp} - \overline{q_{exp}})^2}\]</div>
-<p>where <span class="math notranslate nohighlight">\(\overline{q_{exp}}\)</span> is the mean experimental gas uptake.</p>
+\[r^2 = 1 - \frac{SSE}{\sum_{i=1}^{N}(q_i-\bar q)^2}\]</div>
+<p>The denominator uses unweighted uptake values for both weighting options.
+If all measured uptakes are equal, <span class="math notranslate nohighlight">\(r^2\)</span> is unavailable.</p>
 </section>
 </section>
 
@@ -603,7 +647,7 @@ If two or more models have the same value of SSE, then IsoFit will choose the mo
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title">Module workflow</p>
+        <p class="prev-next-title">Module previews</p>
       </div>
     </a>
     <a class="right-next"

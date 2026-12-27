@@ -32,9 +32,10 @@
 
     <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
-    <link rel="stylesheet" type="text/css" href="_static/aim.css?v=d2d31c14" />
+    <link rel="stylesheet" type="text/css" href="_static/aim.css?v=bfeae38e" />
 
   <!-- So that users can add custom icons -->
+  <script src="_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
   <!-- Pre-loaded scripts that we'll load fully later -->
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf" />
@@ -156,7 +157,7 @@
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="modules.html">
-    Module workflow
+    Module previews
   </a>
 </li>
 
@@ -293,7 +294,7 @@
 
 
       <dialog id="pst-primary-sidebar-modal"></dialog>
-      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
 
 
 
@@ -331,7 +332,7 @@
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="modules.html">
-    Module workflow
+    Module previews
   </a>
 </li>
 
@@ -422,15 +423,6 @@
 
   </div>
 
-    <div class="sidebar-primary-items__start sidebar-primary__section">
-        <div class="sidebar-primary-item">
-<nav class="bd-docs-nav bd-links"
-     aria-label="Section Navigation">
-  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
-  <div class="bd-toc-item navbar-nav"></div>
-</nav></div>
-    </div>
-
 
   <div class="sidebar-primary-items__end sidebar-primary__section">
       <div class="sidebar-primary-item">
@@ -495,18 +487,35 @@
 <li><p>Run it and follow the installation prompts.</p></li>
 <li><p>Install the matching MATLAB Runtime if prompted.</p></li>
 </ol>
-<p>The compiled application does not require a MATLAB license. The supplied
-installer is Windows-only.</p>
+<p>The compiled application runs on Windows without a MATLAB license. The
+version 1.0 installer has the original interface. To follow the annotated
+<a class="reference internal" href="modules.html"><span class="doc">module previews</span></a>, run the current MATLAB source.</p>
 </section>
 <section id="run-from-source">
-<h2>Run from source<a class="headerlink" href="#run-from-source" title="Link to this heading">#</a></h2>
+<span id="id1"></span><h2>Run from source<a class="headerlink" href="#run-from-source" title="Link to this heading">#</a></h2>
 <p>Source use requires MATLAB R2024a or newer.</p>
 <div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">git clone https://github.com/Chung-Research-Group/AIM.git</span>
 <span class="go">cd AIM</span>
 </pre></div>
 </div>
-<p>Open <code class="docutils literal notranslate"><span class="pre">AIM_Build.prj</span></code> in MATLAB, then run <code class="docutils literal notranslate"><span class="pre">src/Main_app.mlapp</span></code>. Keep the
-project file at the repository root so that project paths resolve correctly.</p>
+<p>In MATLAB, set <strong>Current Folder</strong> to the repository root (the folder that
+contains <code class="docutils literal notranslate"><span class="pre">src</span></code>). Run these commands in the Command Window.</p>
+<div class="highlight-matlab notranslate"><div class="highlight"><pre><span></span><span class="nb">addpath</span><span class="p">(</span><span class="s">'src'</span><span class="p">)</span>
+<span class="n">Main_app</span>
+</pre></div>
+</div>
+<figure class="align-center" id="id2">
+<a class="reference internal image-reference" href="_images/AIM_launcher.png"><img alt="AIM launcher with four module buttons above Recent files on the left and Examples on the right." src="_images/AIM_launcher.png" style="width: 940px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Select a module to open its workspace. To start with sample data, choose
+a case under <strong>Examples</strong> and select <strong>Open</strong>. AIM loads the inputs and
+waits for you to run the calculation.</span><a class="headerlink" href="#id2" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<p>Select the AIM logo in a workspace to return to the launcher. <strong>Recent files</strong>
+lists the inputs you opened during the current MATLAB session. Closing the
+launcher leaves the module windows open.</p>
 </section>
 <section id="build-a-standalone-application">
 <h2>Build a standalone application<a class="headerlink" href="#build-a-standalone-application" title="Link to this heading">#</a></h2>
