@@ -1,5 +1,5 @@
-function aim_pin(grid, panel)
-%AIM_PIN Reserve enough space for every row, including multiline equations.
+function pin(grid, panel)
+%PIN Reserve enough space for every row, including multiline equations.
     if nargin < 2
         panel = grid;
     end

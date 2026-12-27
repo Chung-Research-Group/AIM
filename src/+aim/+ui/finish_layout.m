@@ -1,5 +1,5 @@
-function aim_finish_layout(fig, ui)
-%AIM_FINISH_LAYOUT Keep the model and primary controls visible on resize.
+function finish_layout(fig, ui)
+%FINISH_LAYOUT Keep the model and primary controls visible on resize.
     set(findobj(fig, '-property','FontName'), 'FontName', ui.font);
     fig.AutoResizeChildren = 'off';
     panel = [];

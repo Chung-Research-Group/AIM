@@ -1,5 +1,5 @@
-function [rows,sections] = breaklab_settings(s)
-%BREAKLAB_SETTINGS Map each scalar editor row to its existing solver input.
+function [rows,sections] = settings(s)
+%SETTINGS Map each scalar editor row to its existing solver input.
     sections = {'Feed gas','Gas components','Adsorption isotherms','Mass transfer', ...
         'Column geometry','Adsorbent properties','Thermal properties', ...
         'Initial conditions','Numerical settings'};

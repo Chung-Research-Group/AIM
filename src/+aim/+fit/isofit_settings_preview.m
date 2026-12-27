@@ -58,9 +58,9 @@ function fig = isofit_settings_preview(ui, models, defaults, overrides, apply, r
             values = defaults{i};
         end
         if isfield(ui,'Reference')
-            [names,units,meanings,equation.Text,height] = heatfit_parameters(selector.Value,ui);
+            [names,units,meanings,equation.Text,height] = aim.fit.heatfit_parameters(selector.Value,ui);
         else
-            [names, units, meanings, equation.Text, height] = isofit_parameters(selector.Value, ...
+            [names, units, meanings, equation.Text, height] = aim.fit.isofit_parameters(selector.Value, ...
                 ui.PressureUnit.Value, ui.LoadingUnit.Value);
         end
         layout.RowHeight{2} = height;

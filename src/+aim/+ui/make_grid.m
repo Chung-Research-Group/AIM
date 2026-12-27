@@ -1,5 +1,5 @@
-function grid = aim_grid(parent, heights, widths)
-%AIM_GRID A white layout for related controls inside an AIM workspace.
+function grid = make_grid(parent, heights, widths)
+%MAKE_GRID A white layout for related controls inside an AIM workspace.
     if nargin < 3
         widths = {'1x'};
     end

@@ -1,5 +1,5 @@
-function fig = aim_save_results(app, module, variables, names, selected)
-%AIM_SAVE_RESULTS Choose what to save without changing the displayed plot.
+function fig = save_results(app, module, variables, names, selected)
+%SAVE_RESULTS Choose what to save without changing the displayed plot.
     parent = app.UIFigure;
     style = parent.WindowStyle;
     state = parent.WindowState;
@@ -10,7 +10,7 @@ function fig = aim_save_results(app, module, variables, names, selected)
         fig.Theme = 'light';
     end
     movegui(fig,'center');
-    grid = aim_grid(fig,{34,32,32,22,'1x',46,34});
+    grid = aim.ui.make_grid(fig,{34,32,32,22,'1x',46,34});
     grid.Padding = [16 12 16 12];
     if ui.Stale.Visible
         uilabel(grid,'Text',ui.Stale.Text,'FontWeight','bold','FontColor',ui.amber, ...
@@ -25,11 +25,11 @@ function fig = aim_save_results(app, module, variables, names, selected)
         formats{end+1} = 'AIM mixture (.blmix)';
         extensions{end+1} = '.blmix';
     end
-    row = aim_grid(grid,{'1x'},{105,'1x'});
+    row = aim.ui.make_grid(grid,{'1x'},{105,'1x'});
     uilabel(row,'Text','File format');
     format = uidropdown(row,'Items',formats,'ItemsData',extensions, ...
         'Tag','FileFormat','ValueChangedFcn',@options);
-    row = aim_grid(grid,{'1x'},{105,'1x'});
+    row = aim.ui.make_grid(grid,{'1x'},{105,'1x'});
     uilabel(row,'Text','Contents');
     contents = uidropdown(row,'Items',variables,'Value',selected, ...
         'Tag','Contents','ValueChangedFcn',@options);
@@ -37,7 +37,7 @@ function fig = aim_save_results(app, module, variables, names, selected)
     gases = uilistbox(grid,'Items',names,'Multiselect','on','Value',names, ...
         'Tag','Components','ValueChangedFcn',@update_save);
     note = uilabel(grid,'Text','','WordWrap','on','FontColor',ui.muted);
-    row = aim_grid(grid,{'1x'},{'1x',94,120});
+    row = aim.ui.make_grid(grid,{'1x'},{'1x',94,120});
     cancel = uibutton(row,'Text','Cancel','ButtonPushedFcn',@close_dialog);
     cancel.Layout.Column = 2;
     save = uibutton(row,'Text','Save as...','BackgroundColor',ui.blue,'FontColor',[1 1 1], ...
@@ -89,7 +89,7 @@ function fig = aim_save_results(app, module, variables, names, selected)
         elseif ui.Stale.Visible
             name = [name '_previous'];
         end
-        cleanup = aim_file_dialog(fig); %#ok<NASGU>
+        cleanup = aim.ui.file_dialog(fig); %#ok<NASGU>
         [file,folder] = uiputfile({['*' extension],formats{format.ValueIndex}}, ...
             'Save results',fullfile(app.WorkDir,[name extension]));
         clear cleanup
@@ -113,6 +113,6 @@ function fig = aim_save_results(app, module, variables, names, selected)
 
     function close_dialog(~,~)
         delete(fig);
-        aim_restore_window(parent,style,state);
+        aim.ui.restore_window(parent,style,state);
     end
 end

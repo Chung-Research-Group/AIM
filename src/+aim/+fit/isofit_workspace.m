@@ -1,6 +1,6 @@
 function ui = isofit_workspace(fig, models)
 %ISOFIT_WORKSPACE Create the controls for the single-temperature preview.
-    ui = aim_workspace(fig, 'IsoFit', 'Fit Isotherm');
+    ui = aim.ui.workspace(fig, 'IsoFit', 'Fit Isotherm');
     ui.Export.Text = 'Export parameters...';
     ui.Export.Tooltip = 'Save the fitted isotherm as a .bliso file.';
     ui.Reset.Tooltip = 'Clear the data, fit, plots and custom settings. Keep the workspace folder.';
@@ -24,7 +24,7 @@ function ui = isofit_workspace(fig, models)
 
     %% Isotherm model
     ui.ModelPanel = uipanel(left, 'BorderType', 'none', 'AutoResizeChildren', 'off');
-    ui.Pinned = aim_grid(ui.ModelPanel, {23, 30, 60, 30});
+    ui.Pinned = aim.ui.make_grid(ui.ModelPanel, {23, 30, 60, 30});
     heading(ui.Pinned, 'Isotherm model', ui.ink);
     ui.Model = uidropdown(ui.Pinned, 'Items', [{'Auto'}, models], 'Value', 'SS-Langmuir');
     ui.Equation = uilabel(ui.Pinned, 'Text', '', 'FontSize', 13, ...
@@ -110,7 +110,7 @@ function ui = isofit_workspace(fig, models)
     ui.ComparisonNote = uilabel(panel, 'Text', '', 'WordWrap', 'on', 'FontColor', ui.muted);
     ui.Scores = uitable(panel, 'ColumnName', {'Model', 'RMSE', 'R²', 'Status'}, ...
         'ColumnWidth', {'1x',145,145,174}, 'ColumnSortable', true, 'RowName', {});
-    aim_finish_layout(fig, ui);
+    aim.ui.finish_layout(fig, ui);
 end
 
 function heading(parent, name, color)

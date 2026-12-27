@@ -28,7 +28,7 @@ function [names,units,meanings,formula,height] = heatfit_parameters(model,ui)
             meanings = {'Enthalpy';'Pressure multiplier'};
             formula = {scale};
         otherwise
-            [names,units,meanings,formula] = isofit_parameters(model,ui.PressureUnit.Value,ui.LoadingUnit.Value);
+            [names,units,meanings,formula] = aim.fit.isofit_parameters(model,ui.PressureUnit.Value,ui.LoadingUnit.Value);
             formula = [strrep(formula(:),'P','\tilde{P}'); {scale}];
     end
     height = 60 + 42*(numel(formula)-1);

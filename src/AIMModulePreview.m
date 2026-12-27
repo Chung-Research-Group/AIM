@@ -17,14 +17,14 @@ classdef AIMModulePreview < matlab.apps.AppBase
     methods
         function app = AIMModulePreview(module, action)
             app.UIFigure = uifigure('Visible','off','Position',[100 100 1146 753]);
-            ui = aim_workspace(app.UIFigure, module, action);
+            ui = aim.ui.workspace(app.UIFigure, module, action);
             ui.Views = uitabgroup(ui.Main);
-            bottom = aim_grid(ui.Main, {24,'1x'});
+            bottom = aim.ui.make_grid(ui.Main, {24,'1x'});
             bottom.Padding = [8 6 8 6];
             ui.Summary = uilabel(bottom,'Text','Results','FontWeight','bold','FontSize',14);
             ui.Results = uitabgroup(bottom);
             ui.MessageTab = uitab(ui.Results,'Title','Messages');
-            ui.Messages = uitextarea(aim_grid(ui.MessageTab,{'1x'}),'Editable','off');
+            ui.Messages = uitextarea(aim.ui.make_grid(ui.MessageTab,{'1x'}),'Editable','off');
             ui.Workspace.ButtonPushedFcn = @(~,~) app.choose_workspace();
             ui.Reset.ButtonPushedFcn = @(~,~) app.reset_request();
             ui.Run.ButtonPushedFcn = @(~,~) app.run();
@@ -51,7 +51,7 @@ classdef AIMModulePreview < matlab.apps.AppBase
 
     methods (Access = protected)
         function show(app, visible)
-            aim_finish_layout(app.UIFigure, app.UI);
+            aim.ui.finish_layout(app.UIFigure, app.UI);
             movegui(app.UIFigure,'center');
             registerApp(app, app.UIFigure);
             app.UIFigure.UserData = app;
@@ -60,12 +60,12 @@ classdef AIMModulePreview < matlab.apps.AppBase
 
         function panel = tab(~, group, title, heights)
             tab = uitab(group,'Title',title);
-            panel = aim_grid(tab,heights);
+            panel = aim.ui.make_grid(tab,heights);
             panel.Padding = [6 4 6 4];
         end
 
         function field = input(~, parent, label, type, varargin)
-            row = aim_grid(parent,{'1x'},{119,'1x'});
+            row = aim.ui.make_grid(parent,{'1x'},{119,'1x'});
             uilabel(row,'Text',label);
             switch type
                 case 'dropdown'
@@ -81,7 +81,7 @@ classdef AIMModulePreview < matlab.apps.AppBase
             panel = app.tab(app.UI.Views, title, {'1x',28});
             view.Tab = panel.Parent;
             view.Axes = uiaxes(panel);
-            row = aim_grid(panel,{'1x'},{62,62,'1x',79,108});
+            row = aim.ui.make_grid(panel,{'1x'},{62,62,'1x',79,108});
             view.X = uicheckbox(row,'Text','Log X');
             view.Y = uicheckbox(row,'Text','Log Y');
             view.Band = uicheckbox(row,'Text','95% Confidence Band','Visible',band, ...
@@ -131,7 +131,7 @@ classdef AIMModulePreview < matlab.apps.AppBase
         function clear_result(app)
             app.Result = [];
             app.ResultInputs = [];
-            aim_result_state(app.UI);
+            aim.ui.result_state(app.UI);
             app.UI.Export.Enable = 'off';
             app.UI.Summary.Text = 'Results';
         end
@@ -176,7 +176,7 @@ classdef AIMModulePreview < matlab.apps.AppBase
         end
 
         function files = open_files(app, filter, caption, multi)
-            cleanup = aim_file_dialog(app.UIFigure); %#ok<NASGU>
+            cleanup = aim.ui.file_dialog(app.UIFigure); %#ok<NASGU>
             [file,folder] = uigetfile(filter,caption,app.WorkDir,'MultiSelect',multi);
             clear cleanup
             files = {};
@@ -186,7 +186,7 @@ classdef AIMModulePreview < matlab.apps.AppBase
         end
 
         function path = save_path(app, filter, name)
-            cleanup = aim_file_dialog(app.UIFigure); %#ok<NASGU>
+            cleanup = aim.ui.file_dialog(app.UIFigure); %#ok<NASGU>
             [file,folder] = uiputfile(filter,'Export',fullfile(app.WorkDir,name));
             clear cleanup
             path = '';
@@ -242,7 +242,7 @@ classdef AIMModulePreview < matlab.apps.AppBase
         end
 
         function choose_workspace(app)
-            cleanup = aim_file_dialog(app.UIFigure); %#ok<NASGU>
+            cleanup = aim.ui.file_dialog(app.UIFigure); %#ok<NASGU>
             folder = uigetdir(app.WorkDir,'Choose the folder for imports and exports');
             clear cleanup
             if ~isequal(folder,0)

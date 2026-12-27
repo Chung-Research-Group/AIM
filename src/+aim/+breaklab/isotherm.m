@@ -1,8 +1,8 @@
-function [data,indices,formula,height] = breaklab_isotherm(s,k)
-%BREAKLAB_ISOTHERM Use the same named coefficients in the editor and overview.
+function [data,indices,formula,height] = isotherm(s,k)
+%ISOTHERM Use the same named coefficients in the editor and overview.
     p = s.IsothermParams(:,k);
-    models = aim_isotherm_models();
-    [names,units,meaning,formula,height] = isofit_parameters(models{p(1)},'Pa','mol/kg');
+    models = aim.isotherm_models();
+    [names,units,meaning,formula,height] = aim.fit.isofit_parameters(models{p(1)},'Pa','mol/kg');
     indices = (2:numel(names)+1)';
     if s.CalcMode
         names = [names;{'dH';'T_ref'}];

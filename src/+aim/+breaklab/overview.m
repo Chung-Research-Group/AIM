@@ -1,7 +1,7 @@
-function data = breaklab_overview(s)
-%BREAKLAB_OVERVIEW Summarize the configuration in the order of the input sections.
-    [rows,sections] = breaklab_settings(s);
-    models = aim_isotherm_models();
+function data = overview(s)
+%OVERVIEW Summarize the configuration in the order of the input sections.
+    [rows,sections] = aim.breaklab.settings(s);
+    models = aim.isotherm_models();
     modes = {'Isothermal','Nonisothermal'};
     methods = {'Extended Langmuir','IAST'};
     data = cell(0,4);
@@ -25,7 +25,7 @@ function data = breaklab_overview(s)
                 for k = 1:s.CompNum-1
                     gas = s.CompNames{k+1};
                     add([gas ' model'],models{s.IsothermParams(1,k)},'');
-                    params = breaklab_isotherm(s,k);
+                    params = aim.breaklab.isotherm(s,k);
                     for j = 1:size(params,1)
                         add([gas ' ' params{j,1}],params{j,2},params{j,3});
                     end
@@ -54,7 +54,7 @@ function data = breaklab_overview(s)
             if isnan(value)
                 value = 'Missing';
             else
-                value = aim_result_text(value);
+                value = aim.ui.result_text(value);
             end
         end
         data(end+1,:) = {section,label,value,unit};

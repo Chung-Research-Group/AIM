@@ -22,7 +22,7 @@ function s = read_breaklab_config(filename)
         error('AIM:ComponentNames','Give each gas a unique, nonempty name.')
     end
     s.IsothermParams = reshape(s.IsothermParams,9,6);
-    if ~all(ismember(s.IsothermParams(1,1:n-1),1:numel(aim_isotherm_models())))
+    if ~all(ismember(s.IsothermParams(1,1:n-1),1:numel(aim.isotherm_models())))
         error('AIM:UnsupportedModel','Check the isotherm model number for each adsorbing component.')
     end
 end

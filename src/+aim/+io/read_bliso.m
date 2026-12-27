@@ -7,7 +7,7 @@ function [params,model] = read_bliso(filename)
         error('AIM:InvalidParameters','Choose a .bliso file exported by IsoFit or HeatFit.')
     end
     model = char(strip(extractAfter(lines(header),':')));
-    index = find(strcmp(aim_isotherm_models(),model),1);
+    index = find(strcmp(aim.isotherm_models(),model),1);
     if isempty(index)
         error('AIM:UnsupportedModel','%s is not supported by the mixture solvers.',model)
     end

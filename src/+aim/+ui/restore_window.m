@@ -1,5 +1,5 @@
-function aim_restore_window(fig, style, state)
-%AIM_RESTORE_WINDOW Return to the calling app after accepting or cancelling a dialog.
+function restore_window(fig, style, state)
+%RESTORE_WINDOW Return to the calling app after accepting or cancelling a dialog.
     if ~isgraphics(fig) || ~fig.Visible || fig.BeingDeleted
         return
     end

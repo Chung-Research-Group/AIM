@@ -1,7 +1,7 @@
-function text = aim_result_text(value)
-%AIM_RESULT_TEXT Format estimates and statistics for display only.
+function text = result_text(value)
+%RESULT_TEXT Format estimates and statistics for display only.
     if ~isscalar(value)
-        parts = arrayfun(@aim_result_text,value(:)','UniformOutput',false);
+        parts = arrayfun(@aim.ui.result_text,value(:)','UniformOutput',false);
         text = ['[' strjoin(parts,' ') ']'];
     elseif ~isfinite(value)
         text = 'Unavailable';

@@ -144,7 +144,7 @@ function [G, dqdlogP] = isotherm_derivatives(isotherm_model, params, pressure)
             K = params(2);
             C = params(3);
             n = params(4);
-            [layers, dC, dn, dx] = isotherm_layers(K.*P, C, n);
+            [layers, dC, dn, dx] = aim.fit.isotherm_layers(K.*P, C, n);
             G = [layers, m.*P.*dx, m.*dC, m.*dn];
             dqdlogP = K.*G(:,2);
 
@@ -161,7 +161,7 @@ function [G, dqdlogP] = isotherm_derivatives(isotherm_model, params, pressure)
                 dqdlogP = zeros(size(pressure));
                 return
             end
-            [first, dK, dbeta, dx] = isotherm_layers(P, K_f, beta);
+            [first, dK, dbeta, dx] = aim.fit.isotherm_layers(P, K_f, beta);
             den = 1 + K_mu.*P.^alpha;
             second = K_mu.*P.^alpha ./ den;
             G(:,1) = f.*first + (1-f).*second;

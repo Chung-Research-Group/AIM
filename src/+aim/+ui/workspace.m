@@ -1,5 +1,5 @@
-function ui = aim_workspace(fig, module, action)
-%AIM_WORKSPACE Common layout for the AIM interface previews.
+function ui = workspace(fig, module, action)
+%WORKSPACE Common layout for the AIM interface previews.
     ui.blue = [29 95 167] / 255;
     ui.ink = [32 43 56] / 255;
     ui.muted = [82 97 115] / 255;
@@ -12,7 +12,8 @@ function ui = aim_workspace(fig, module, action)
 
     fig.Name = ['AIM  |  ' module];
     fig.Tag = ['AIM.' module];
-    fig.Icon = fullfile(fileparts(mfilename('fullpath')), 'AIM_logo.png');
+    folders = aim.paths();
+    fig.Icon = folders.logo;
     fig.Color = background;
     if isprop(fig, 'Theme')
         fig.Theme = 'light';
@@ -35,7 +36,7 @@ function ui = aim_workspace(fig, module, action)
     uihyperlink(header,'Text','AIM','FontSize',21,'FontWeight','bold','FontColor',ui.blue, ...
         'Tooltip','Return to AIM','HyperlinkClickedFcn',@open_launcher);
     uilabel(header, 'Text', module, 'FontSize', 19, 'FontWeight', 'bold', 'FontColor', ui.ink);
-    info = aim_grid(header, {'1x',0});
+    info = aim.ui.make_grid(header, {'1x',0});
     info.RowSpacing = 0;
     ui.Folder = uilabel(info, 'Text', '', 'FontColor', ui.muted, 'HorizontalAlignment', 'right');
     ui.Stale = uilabel(info, 'Text','Inputs changed. Results and exports use the last successful run.', ...
@@ -45,7 +46,7 @@ function ui = aim_workspace(fig, module, action)
     info.RowHeight = {'1x'};
     ui.Workspace = uibutton(header, 'Text', 'Workspace...', 'BackgroundColor', paper);
     ui.Help = uibutton(header, 'Text', 'Help', 'BackgroundColor', paper);
-    ui.Help.ButtonPushedFcn = @(~,~) uialert(fig,aim_preview_help(module), ...
+    ui.Help.ButtonPushedFcn = @(~,~) uialert(fig,aim.ui.preview_help(module), ...
         ['Using ' module],'Interpreter','html','Icon','info');
     fitting = ismember(module, {'IsoFit','HeatFit'});
     left = uigridlayout(body, [2 1]);
@@ -58,7 +59,7 @@ function ui = aim_workspace(fig, module, action)
         left.RowHeight = {'1x', 90};
     else
         left.RowHeight = {0, '1x', 44};
-        ui.Pinned = aim_grid(left, {0});
+        ui.Pinned = aim.ui.make_grid(left, {0});
         ui.Pinned.Padding = [14 8 14 0];
     end
     ui.Inputs = uigridlayout(left, [1 1], 'Scrollable', 'on');
@@ -107,5 +108,5 @@ end
 function open_launcher(~,~)
     main = Main_app();
     fig = main.AIMUIFigure;
-    aim_restore_window(fig,fig.WindowStyle,fig.WindowState);
+    aim.ui.restore_window(fig,fig.WindowStyle,fig.WindowState);
 end

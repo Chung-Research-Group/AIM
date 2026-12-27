@@ -5,7 +5,7 @@ classdef HeatFitPreview < AIMModulePreview
     end
     properties (Access = private)
         Overrides
-        Models = aim_isotherm_models()
+        Models = aim.isotherm_models()
     end
 
     methods
@@ -38,7 +38,7 @@ classdef HeatFitPreview < AIMModulePreview
             summary = cell(count,4);
             for i = 1:count
                 % HeatFit uses measured pressures and does not require a common P0.
-                [input{i},p,q,~,T,unit] = read_isofit_data(files{i},false);
+                [input{i},p,q,~,T,unit] = aim.io.read_isofit_data(files{i},false);
                 if ~isempty(unit) && ~ismember(lower(unit),{'k','kelvin'})
                     error('AIM:TemperatureUnit','Convert temperatures to kelvin before fitting.')
                 end
@@ -152,7 +152,7 @@ classdef HeatFitPreview < AIMModulePreview
                         state(strcmp(models,fit.name)) = "Selected";
                         response = [repmat({'Reference q'},9,1); {'ln P'}];
                         comparison = [models,response,num2cell(scores),cellstr(state)];
-                        ui.Scores.ColumnFormat = [{'char','char'},aim_result_formats(scores),{'char'}];
+                        ui.Scores.ColumnFormat = [{'char','char'},aim.ui.result_formats(scores),{'char'}];
                     else
                         fit = vir;
                     end
@@ -161,7 +161,7 @@ classdef HeatFitPreview < AIMModulePreview
                 ui.Scores.Data = comparison;
                 app.Result = fit;
                 app.ResultInputs = app.fit_inputs();
-                aim_result_state(ui);
+                aim.ui.result_state(ui);
                 ui.Details.Text = sprintf('%d series   |   %.2f s',numel(T),toc(started));
                 app.Dirty = true;
             catch err
@@ -173,7 +173,7 @@ classdef HeatFitPreview < AIMModulePreview
             if isempty(app.Result)
                 error('AIM:NoCurrentFit','Estimate heat before exporting.')
             end
-            write_bliso(filename,app.Result);
+            aim.io.write_bliso(filename,app.Result);
             app.status('Parameters exported.',app.UI.green);
         end
 
@@ -198,7 +198,7 @@ classdef HeatFitPreview < AIMModulePreview
             left.RowSpacing = 4;
             left.Padding = [14 4 14 4];
             uilabel(left,'Text','Data','FontWeight','bold','FontSize',15);
-            row = aim_grid(left,{'1x'},{'1x','1x'});
+            row = aim.ui.make_grid(left,{'1x'},{'1x','1x'});
             ui.Import = uibutton(row,'Text','Import files...','ButtonPushedFcn',@(~,~) app.import_files(false));
             ui.Example = uibutton(row,'Text','Try example','ButtonPushedFcn',@(~,~) app.import_files(true));
             ui.PressureUnit = app.input(left,'Pressure unit','text');
@@ -206,7 +206,7 @@ classdef HeatFitPreview < AIMModulePreview
             ui.Reference = app.input(left,'Reference (K)','dropdown');
 
             ui.ModelPanel = uipanel(left,'BorderType','none','AutoResizeChildren','off');
-            ui.Pinned = aim_grid(ui.ModelPanel,{23,30,30,90,30});
+            ui.Pinned = aim.ui.make_grid(ui.ModelPanel,{23,30,30,90,30});
             ui.Pinned.RowSpacing = 4;
             ui.Title = uilabel(ui.Pinned,'Text','Heat estimation model','FontSize',15,'FontWeight','bold');
             ui.Method = uidropdown(ui.Pinned,'Items',{'Clausius-Clapeyron','Virial','Auto'});
@@ -258,7 +258,7 @@ classdef HeatFitPreview < AIMModulePreview
 
         function import_files(app, example)
             if example
-                item = aim_examples('HeatFit');
+                item = aim.examples('HeatFit');
                 files = item.Files;
             else
                 files = app.open_files({'*.csv;*.txt;*.dat;*.xlsx;*.aif','Isotherm data'}, ...
@@ -268,7 +268,7 @@ classdef HeatFitPreview < AIMModulePreview
                 try
                     app.load_data(files);
                     if ~example
-                        aim_recent_files('HeatFit',files);
+                        aim.recent_files('HeatFit',files);
                     end
                 catch err
                     app.report(err);
@@ -338,8 +338,8 @@ classdef HeatFitPreview < AIMModulePreview
             style = fig.WindowStyle;
             state = fig.WindowState;
             items = [app.Models,{'Heat and multiplier','Virial'}];
-            app.SettingsFigure = isofit_settings_preview(app.UI,items,app.defaults(),app.Overrides, ...
-                @(values) app.apply(values),@() aim_restore_window(fig,style,state),app.selected_model());
+            app.SettingsFigure = aim.fit.isofit_settings_preview(app.UI,items,app.defaults(),app.Overrides, ...
+                @(values) app.apply(values),@() aim.ui.restore_window(fig,style,state),app.selected_model());
         end
 
         function apply(app, values)
@@ -367,11 +367,11 @@ classdef HeatFitPreview < AIMModulePreview
                 ui.Equation.Text = {'Compare nine isotherms and Virial.', 'Fit to see the selected equation.'};
                 height = 46;
             else
-                [~,~,~,ui.Equation.Text,height] = heatfit_parameters(model,ui);
+                [~,~,~,ui.Equation.Text,height] = aim.fit.heatfit_parameters(model,ui);
                 ui.Equation.Interpreter = 'latex';
             end
             ui.Pinned.RowHeight{4} = height;
-            aim_pin(ui.Pinned,ui.ModelPanel);
+            aim.ui.pin(ui.Pinned,ui.ModelPanel);
         end
 
         function inputs = fit_inputs(app)
@@ -427,7 +427,7 @@ classdef HeatFitPreview < AIMModulePreview
                 return
             end
             [P,q,T] = app.measurements();
-            stale = aim_result_state(ui,app.ResultInputs,app.fit_inputs());
+            stale = aim.ui.result_state(ui,app.ResultInputs,app.fit_inputs());
             if ~stale && auto && ~isempty(app.Result)
                 app.show_equation(app.Result.name);
             end
@@ -471,7 +471,7 @@ classdef HeatFitPreview < AIMModulePreview
             heat_plot(ui.Heat.Axes,P,q,true,T,fit,false,false,ui.LoadingUnit.Value);
             app.display_plot(ui.Iso);
             app.display_plot(ui.Heat);
-            [names,units] = heatfit_parameters(fit.name,ui);
+            [names,units] = aim.fit.heatfit_parameters(fit.name,ui);
             if virial
                 names{end+1} = 'ΔH at zero uptake';
                 heat = fit.dH_inf;
@@ -489,15 +489,15 @@ classdef HeatFitPreview < AIMModulePreview
             end
             units{end+1} = 'kJ/mol';
             values = [fit.fitted_params(:),fit.std_error(:);heat/1000,heat_se/1000];
-            formatted = arrayfun(@aim_result_text,values,'UniformOutput',false);
+            formatted = arrayfun(@aim.ui.result_text,values,'UniformOutput',false);
             ui.Parameters.Data = [names(:),formatted,units(:)];
-            ui.Statistics.Data = {'Response',response;'RMSE',aim_result_text(fit.RMSE); ...
-                'R²',aim_result_text(fit.r2);'Temperatures (K)',aim_result_text(T);'Exit flag',fit.EF};
+            ui.Statistics.Data = {'Response',response;'RMSE',aim.ui.result_text(fit.RMSE); ...
+                'R²',aim.ui.result_text(fit.r2);'Temperatures (K)',aim.ui.result_text(T);'Exit flag',fit.EF};
             if ~virial
                 ui.Statistics.Data = [ui.Statistics.Data; ...
-                    {'Reference temperature (K)',aim_result_text(fit.T_ref); ...
-                     'Fitted multipliers',aim_result_text(theta); ...
-                     'Predicted multipliers',aim_result_text(predicted)}];
+                    {'Reference temperature (K)',aim.ui.result_text(fit.T_ref); ...
+                     'Fitted multipliers',aim.ui.result_text(theta); ...
+                     'Predicted multipliers',aim.ui.result_text(predicted)}];
             end
             ax = ui.Residual.Axes;
             cla(ax,'reset');
@@ -520,7 +520,7 @@ classdef HeatFitPreview < AIMModulePreview
             grid(ax,'on');
             app.display_plot(ui.Residual);
             ui.Summary.Text = sprintf('%s   |   %s RMSE  %s   |   R²  %s', ...
-                fit.name,response,aim_result_text(fit.RMSE),aim_result_text(fit.r2));
+                fit.name,response,aim.ui.result_text(fit.RMSE),aim.ui.result_text(fit.r2));
             ui.Views.SelectedTab = ui.Iso.Tab;
             ui.Results.SelectedTab = ui.Parameters.Parent.Parent;
             ui.Export.Enable = 'on';

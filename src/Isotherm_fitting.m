@@ -20,7 +20,7 @@ function isotherm_struc = Isotherm_fitting(isotherm_model, pressure_data, loadin
     if nargin < 11
         P_saturation = [];
     end
-    pressure_issue = check_isofit_pressure(pressure_data, P_saturation);
+    pressure_issue = aim.fit.check_isofit_pressure(pressure_data, P_saturation);
     if nargin < 12
         use_multi = 0;
     end

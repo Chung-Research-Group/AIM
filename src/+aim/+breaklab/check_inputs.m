@@ -1,6 +1,6 @@
-function issues = check_breaklab_inputs(s)
-%CHECK_BREAKLAB_INPUTS Identify the section, field and component to revisit.
-    rows = breaklab_settings(s);
+function issues = check_inputs(s)
+%CHECK_INPUTS Identify the section, field and component to revisit.
+    rows = aim.breaklab.settings(s);
     issues = cell(0,4);
     for k = 1:size(rows,1)
         section = rows{k,1};
@@ -41,7 +41,7 @@ function issues = check_breaklab_inputs(s)
     if any(~isfinite(s.MTC) | s.MTC<0)
         add('Mass transfer','Mass transfer','Enter a nonnegative coefficient for each adsorbate.',0);
     end
-    models = aim_isotherm_models();
+    models = aim.isotherm_models();
     for k = 1:s.CompNum-1
         p = s.IsothermParams(:,k);
         name = s.CompNames{k+1};

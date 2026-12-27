@@ -8,6 +8,7 @@ function aim_launcher(app)
     fig.SizeChangedFcn = @resize;
     movegui(fig,'center');
 
+    folders = aim.paths();
     buttons = [app.IsoFitButton,app.HeatFitButton,app.MixPredButton,app.BreakLabButton];
     descriptions = {'Fit a pure-component isotherm<br>at one temperature.', ...
         'Estimate isosteric heat from<br>isotherms at several temperatures.', ...
@@ -16,7 +17,7 @@ function aim_launcher(app)
     for k = 1:numel(buttons)
         button = buttons(k);
         name = button.Text;
-        button.Icon = fullfile(fileparts(mfilename('fullpath')),'icons',[name '.svg']);
+        button.Icon = fullfile(folders.icons,[name '.svg']);
         button.HorizontalAlignment = 'left';
         button.FontWeight = 'normal';
         button.Interpreter = 'html';
@@ -26,13 +27,13 @@ function aim_launcher(app)
         button.ButtonPushedFcn = @(~,~) open_module(fig,name,{});
     end
 
-    examples = aim_examples();
+    examples = aim.examples();
     app.ExampleDropDown.Items = strcat({examples.Module},{'  |  '},{examples.Name});
     app.OpenExampleButton.ButtonPushedFcn = @(~,~) open_example(fig,app.ExampleDropDown,examples);
     app.OpenExampleButton.Tooltip = 'Load the example inputs without running a calculation';
     app.CitationLink.HyperlinkClickedFcn = @(~,~) cite_aim(fig);
     app.VersionLabel.Tooltip = ['MATLAB ' version];
-    app.ClearLink.HyperlinkClickedFcn = @(~,~) aim_recent_files('clear');
+    app.ClearLink.HyperlinkClickedFcn = @(~,~) aim.recent_files('clear');
     app.ClearLink.Tooltip = 'Clear this session''s list. Files on disk are unaffected.';
     app.RecentDropDown.ValueChangedFcn = @(source,~) show_paths(source);
     app.OpenRecentButton.ButtonPushedFcn = @(~,~) open_recent(fig,app.RecentDropDown);
@@ -49,7 +50,7 @@ function resize(fig,~)
 end
 
 function refresh_recent(app)
-    entries = aim_recent_files();
+    entries = aim.recent_files();
     available = ~isempty(entries);
     app.ClearLink.Visible = available;
     app.RecentDropDown.Enable = available;
@@ -68,15 +69,15 @@ function refresh_recent(app)
 end
 
 function show_paths(menu)
-    entries = aim_recent_files();
+    entries = aim.recent_files();
     menu.Tooltip = strjoin(entries(menu.ValueIndex).Files,newline);
 end
 
 function open_recent(fig,menu)
-    entries = aim_recent_files();
+    entries = aim.recent_files();
     item = entries(menu.ValueIndex);
     if open_module(fig,item.Module,item.Files)
-        aim_recent_files(item.Module,item.Files);
+        aim.recent_files(item.Module,item.Files);
     end
 end
 
@@ -111,7 +112,7 @@ function loaded = open_module(parent,name,files)
             module = windows(1).UserData;
         end
         fig = module.UIFigure;
-        aim_restore_window(fig,fig.WindowStyle,fig.WindowState);
+        aim.ui.restore_window(fig,fig.WindowStyle,fig.WindowState);
         if isempty(files)
             return
         end
@@ -137,7 +138,7 @@ function loaded = open_module(parent,name,files)
                 module.add_files(files,true);
             case 'BreakLab'
                 module.load_config(files{1});
-                examples = aim_examples('BreakLab');
+                examples = aim.examples('BreakLab');
                 for k = 1:numel(examples)
                     if isequal(files,examples(k).Files)
                         module.UI.Example.ValueIndex = k;

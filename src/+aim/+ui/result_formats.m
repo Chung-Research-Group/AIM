@@ -1,5 +1,5 @@
-function formats = aim_result_formats(values)
-%AIM_RESULT_FORMATS Keep sortable and exportable table values numeric.
+function formats = result_formats(values)
+%RESULT_FORMATS Keep sortable and exportable table values numeric.
     formats = repmat({'short'},1,size(values,2));
     for k = 1:size(values,2)
         % Use four decimal places in scientific notation for small signals.

@@ -1,5 +1,5 @@
-function aim_write_table(file, data, headers)
-%AIM_WRITE_TABLE Use the same numeric export formats in MixPred and BreakLab.
+function write_table(file, data, headers)
+%WRITE_TABLE Use the same numeric export formats in MixPred and BreakLab.
     [~,~,ext] = fileparts(file);
     % A uitable returns its column names as a column vector.
     headers = reshape(headers,1,[]);

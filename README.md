@@ -69,6 +69,11 @@ Reproducibility inputs used in the associated publication are in [`manuscript_da
 
 ## Development and validation
 
+Add only `src` to the MATLAB path. Shared helpers live under [`src/+aim`](src/+aim/).
+Call them by their full names, for example `aim.examples('IsoFit')` or
+`aim.io.read_bliso(filename)`. The `ui`, `io`, `fit` and `breaklab` namespaces
+group interface controls, file handling, fitting and simulation helpers.
+
 The supported development baseline is MATLAB R2024a or newer. From the repository root, run:
 
 ```matlab

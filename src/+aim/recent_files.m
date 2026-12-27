@@ -1,5 +1,5 @@
-function entries = aim_recent_files(module, files)
-%AIM_RECENT_FILES Keep up to eight input selections in this MATLAB session.
+function entries = recent_files(module, files)
+%RECENT_FILES Keep up to eight input selections in this MATLAB session.
 %   Keep a multi-file selection together, in the order chosen by the user.
     key = 'AIMRecentFiles';
     entries = getappdata(groot,key);

@@ -63,7 +63,7 @@ classdef MixPredPreview < AIMModulePreview
             params = [params, zeros(9,numel(files))];
             data = [data; cell(numel(files),5)];
             for k = 1:numel(files)
-                [p,model] = read_bliso(files{k});
+                [p,model] = aim.io.read_bliso(files{k});
                 [~,name,ext] = fileparts(files{k});
                 if any(strcmpi(name,data(1:count+k-1,1)))
                     error('AIM:DuplicateComponent','Rename the existing %s component before adding it again.',name)
@@ -121,12 +121,12 @@ classdef MixPredPreview < AIMModulePreview
                 ui.Series.Enable = true;
                 ui.Values.ColumnName = [{'Pressure (Pa)'},strcat(result.names,' (mol/kg)'),strcat('x_',result.names)];
                 ui.Values.Data = [pressure,q,result.fractions];
-                ui.Values.ColumnFormat = aim_result_formats(ui.Values.Data);
+                ui.Values.ColumnFormat = aim.ui.result_formats(ui.Values.Data);
                 app.Result = result;
                 app.ResultInputs = app.mixture_inputs();
-                aim_result_state(ui);
+                aim.ui.result_state(ui);
                 ui.Summary.Text = sprintf('%s   |   %d components   |   %s to %s Pa', ...
-                    ui.Method.Value,n,aim_result_text(pressure(1)),aim_result_text(pressure(end)));
+                    ui.Method.Value,n,aim.ui.result_text(pressure(1)),aim.ui.result_text(pressure(end)));
                 ui.Details.Text = sprintf('%d points   |   %.2f s',numel(pressure),toc(started));
                 ui.Views.SelectedTab = ui.Uptake.Tab;
                 ui.Results.SelectedTab = ui.Values.Parent.Parent;
@@ -169,14 +169,14 @@ classdef MixPredPreview < AIMModulePreview
                     data = [data,r.fractions(:,take)];
                     headers = [headers,strcat('x_',names)];
                 end
-                aim_write_table(filename,data,headers);
+                aim.io.write_table(filename,data,headers);
             end
             app.status('Mixture results saved.',app.UI.green);
         end
 
         function export_request(app)
             items = {'Uptake and adsorbed fractions','Mixture uptake','Adsorbed mole fractions'};
-            app.SaveFigure = aim_save_results(app,'MixPred',items,app.Result.names,items{1});
+            app.SaveFigure = aim.ui.save_results(app,'MixPred',items,app.Result.names,items{1});
         end
     end
 
@@ -208,10 +208,10 @@ classdef MixPredPreview < AIMModulePreview
             left = ui.Inputs;
             left.RowHeight = {23,30,29,22,25,27,27,27,27,23,23,53};
             uilabel(left,'Text','Data','FontSize',15,'FontWeight','bold');
-            row = aim_grid(left,{'1x'},{'1x','1x'});
+            row = aim.ui.make_grid(left,{'1x'},{'1x','1x'});
             ui.Import = uibutton(row,'Text','Add isotherms...','ButtonPushedFcn',@(~,~) app.import_files(false));
             ui.Example = uibutton(row,'Text','Try example','ButtonPushedFcn',@(~,~) app.import_files(true));
-            row = aim_grid(left,{'1x'},{'1x','1x'});
+            row = aim.ui.make_grid(left,{'1x'},{'1x','1x'});
             ui.Remove = uibutton(row,'Text','Remove selected','ButtonPushedFcn',@(~,~) app.remove());
             ui.Normalize = uibutton(row,'Text','Normalize','ButtonPushedFcn',@(~,~) app.normalize());
             ui.Total = uilabel(left,'Text','','FontWeight','bold');
@@ -245,7 +245,7 @@ classdef MixPredPreview < AIMModulePreview
 
         function import_files(app, example)
             if example
-                item = aim_examples('MixPred');
+                item = aim.examples('MixPred');
                 files = item.Files;
             else
                 files = app.open_files({'*.bliso','AIM isotherms'},'Add component isotherms','on');
@@ -254,7 +254,7 @@ classdef MixPredPreview < AIMModulePreview
                 try
                     app.add_files(files);
                     if ~example
-                        aim_recent_files('MixPred',files);
+                        aim.recent_files('MixPred',files);
                     end
                 catch err
                     app.report(err);
@@ -335,15 +335,15 @@ classdef MixPredPreview < AIMModulePreview
             else
                 k = ui.Selected.ValueIndex;
                 model = ui.Components.Data{k,2};
-                [names,units,~,formula,height] = isofit_parameters(model,'Pa','mol/kg');
+                [names,units,~,formula,height] = aim.fit.isofit_parameters(model,'Pa','mol/kg');
                 ui.Equation.Text = formula;
                 ui.Equation.Interpreter = 'latex';
                 ui.Pinned.RowHeight{4} = height;
                 n = numel(names);
-                estimates = arrayfun(@aim_result_text,app.Parameters(2:n+1,k),'UniformOutput',false);
+                estimates = arrayfun(@aim.ui.result_text,app.Parameters(2:n+1,k),'UniformOutput',false);
                 ui.Inspect.Data = [repmat({ui.Selected.Value},n,1),names,estimates,units];
             end
-            aim_pin(ui.Pinned);
+            aim.ui.pin(ui.Pinned);
         end
 
         function inputs = mixture_inputs(app)
@@ -354,7 +354,7 @@ classdef MixPredPreview < AIMModulePreview
 
         function changed(app)
             ui = app.UI;
-            aim_result_state(ui,app.ResultInputs,app.mixture_inputs());
+            aim.ui.result_state(ui,app.ResultInputs,app.mixture_inputs());
             ui.Run.Enable = false;
             app.Dirty = true;
             n = size(app.Parameters,2);

@@ -1,5 +1,5 @@
-function message = aim_preview_help(module)
-%AIM_PREVIEW_HELP Show the workflow and documentation for the active module.
+function message = preview_help(module)
+%PREVIEW_HELP Show the workflow and documentation for the active module.
     results = 'After edits, results and exports keep using the last successful run.';
     switch module
         case 'IsoFit'

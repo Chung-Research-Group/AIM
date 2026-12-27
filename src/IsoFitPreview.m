@@ -35,7 +35,7 @@ classdef IsoFitPreview < matlab.apps.AppBase
                 visible = 'on';
             end
             app.UIFigure = uifigure('Visible', 'off', 'Position', [100 100 1146 753]);
-            app.UI = isofit_workspace(app.UIFigure, app.Models);
+            app.UI = aim.fit.isofit_workspace(app.UIFigure, app.Models);
             app.connect_controls();
             app.set_workspace(pwd);
             app.reset();
@@ -60,7 +60,7 @@ classdef IsoFitPreview < matlab.apps.AppBase
 
         function load_data(app, filename)
             % Validate the entire file before replacing the current session.
-            [data, pressure, loading, p0] = read_isofit_data(filename);
+            [data, pressure, loading, p0] = aim.io.read_isofit_data(filename);
             relative = is_relative_unit(pressure);
             if relative && ~isempty(p0) && p0 ~= 1
                 error('AIM:ConflictingPressureBasis', ...
@@ -135,7 +135,7 @@ classdef IsoFitPreview < matlab.apps.AppBase
                 app.show_fit(fit,toc(start_time));
                 app.Result = fit;
                 app.ResultInputs = app.fit_inputs();
-                aim_result_state(ui);
+                aim.ui.result_state(ui);
             catch err
                 app.report_error('Fit failed. Check the model and bounds in Messages.', err);
             end
@@ -147,7 +147,7 @@ classdef IsoFitPreview < matlab.apps.AppBase
             if isempty(app.Result)
                 error('AIM:NoCurrentFit', 'Run Fit Isotherm before exporting parameters.')
             end
-            write_bliso(filename, app.Result);
+            aim.io.write_bliso(filename, app.Result);
             app.UnsavedFit = false;
             app.status('Parameters exported.', app.UI.green);
         end
@@ -238,9 +238,9 @@ classdef IsoFitPreview < matlab.apps.AppBase
             parent = app.UIFigure;
             state = parent.WindowState;
             style = parent.WindowStyle;
-            app.SettingsFigure = isofit_settings_preview(app.UI, app.Models, ...
+            app.SettingsFigure = aim.fit.isofit_settings_preview(app.UI, app.Models, ...
                 app.default_parameters(), app.Overrides, @(values) app.apply_bounds(values), ...
-                @() aim_restore_window(parent, style, state));
+                @() aim.ui.restore_window(parent, style, state));
         end
 
         function apply_bounds(app, values)
@@ -319,7 +319,7 @@ classdef IsoFitPreview < matlab.apps.AppBase
         function inputs_changed(app)
             ui = app.UI;
             app.model_options();
-            stale = aim_result_state(ui,app.ResultInputs,app.fit_inputs());
+            stale = aim.ui.result_state(ui,app.ResultInputs,app.fit_inputs());
             data = ui.Data.Data;
             ready = ~isempty(data);
             ui.Data.ColumnName = {axis_name('Pressure',ui.PressureUnit.Value), ...
@@ -363,7 +363,7 @@ classdef IsoFitPreview < matlab.apps.AppBase
 
         function issue = pressure_status(app,pressure)
             ui = app.UI;
-            [issue,range] = check_isofit_pressure(pressure,ui.P0.Value);
+            [issue,range] = aim.fit.check_isofit_pressure(pressure,ui.P0.Value);
             if isempty(range)
                 ui.RelativeRange.Text = 'P/P₀ range unavailable';
                 ui.RelativeRange.Tooltip = '';
@@ -430,14 +430,14 @@ classdef IsoFitPreview < matlab.apps.AppBase
                 ui.Equation.Text = {'Compare up to 13 models.', 'Fit to see the selected equation.'};
                 height = 46;
             else
-                [~,~,~,formula,height] = isofit_parameters(model, '', '');
+                [~,~,~,formula,height] = aim.fit.isofit_parameters(model, '', '');
                 ui.Equation.Text = formula;
                 ui.Equation.Interpreter = 'latex';
             end
             % Reserve the full height even when the remaining inputs scroll.
             panel = ui.Pinned;
             panel.RowHeight{ui.Equation.Layout.Row} = height;
-            aim_pin(panel,ui.ModelPanel);
+            aim.ui.pin(panel,ui.ModelPanel);
         end
 
         function plot_data(app,fit)
@@ -509,21 +509,21 @@ classdef IsoFitPreview < matlab.apps.AppBase
             ui.ExportResiduals.Enable = 'on';
             app.display_options(fit);
 
-            [names,units] = isofit_parameters(fit.name, ui.PressureUnit.Value, ui.LoadingUnit.Value);
-            estimates = arrayfun(@aim_result_text, fit.fitted_params(:), 'UniformOutput', false);
-            errors = arrayfun(@aim_result_text, fit.std_error(:), 'UniformOutput', false);
+            [names,units] = aim.fit.isofit_parameters(fit.name, ui.PressureUnit.Value, ui.LoadingUnit.Value);
+            estimates = arrayfun(@aim.ui.result_text, fit.fitted_params(:), 'UniformOutput', false);
+            errors = arrayfun(@aim.ui.result_text, fit.std_error(:), 'UniformOutput', false);
             ui.Parameters.Data = [names estimates errors units];
             ui.Results.SelectedTab = ui.ParameterTab;
             ui.Summary.Text = sprintf('%s     |     RMSE  %s     |     R²  %s', ...
-                fit.name, aim_result_text(fit.RMSE), aim_result_text(fit.r2));
-            ui.Statistics.Data = {'Model', fit.name; 'RMSE', aim_result_text(fit.RMSE); ...
-                'R²', aim_result_text(fit.r2); 'Weighting', fit.weight_assignment; ...
+                fit.name, aim.ui.result_text(fit.RMSE), aim.ui.result_text(fit.r2));
+            ui.Statistics.Data = {'Model', fit.name; 'RMSE', aim.ui.result_text(fit.RMSE); ...
+                'R²', aim.ui.result_text(fit.r2); 'Weighting', fit.weight_assignment; ...
                 'Degrees of freedom', fit.degrees_of_freedom; ...
-                'Jacobian rank', aim_result_text(fit.jacobian_rank); 'Exit flag', fit.EF};
+                'Jacobian rank', aim.ui.result_text(fit.jacobian_rank); 'Exit flag', fit.EF};
             if fit.p_sat
                 ui.Statistics.Data = [ui.Statistics.Data; ...
                     {'Pressure data',fit.pressure_basis; 'Pressure unit',fit.pressure_unit; ...
-                     'P₀',aim_result_text(fit.P_saturation); 'P₀ source',fit.pressure_source}];
+                     'P₀',aim.ui.result_text(fit.P_saturation); 'P₀ source',fit.pressure_source}];
             end
 
             app.clear_comparison();
@@ -543,7 +543,7 @@ classdef IsoFitPreview < matlab.apps.AppBase
                 % Suppress the fitter's placeholder scores for failed trials.
                 scores = [fit.RMSE_all(:), fit.r2_all(:)];
                 scores(~converged,:) = NaN;
-                ui.Scores.ColumnFormat = [{'char'}, aim_result_formats(scores), {'char'}];
+                ui.Scores.ColumnFormat = [{'char'}, aim.ui.result_formats(scores), {'char'}];
                 ui.Scores.Data = [app.Models(:), num2cell(scores), cellstr(state)];
                 ui.ComparisonNote.Text = ['Selected ' fit.name ...
                     '. Auto prefers the lowest RMSE among converged fits with residual degrees of freedom.'];
@@ -587,7 +587,7 @@ classdef IsoFitPreview < matlab.apps.AppBase
         end
 
         function choose_workspace(app)
-            cleanup = aim_file_dialog(app.UIFigure); %#ok<NASGU>
+            cleanup = aim.ui.file_dialog(app.UIFigure); %#ok<NASGU>
             folder = uigetdir(app.WorkDir, 'Choose the folder for imports and exports');
             clear cleanup
             if ~isequal(folder, 0)
@@ -597,10 +597,10 @@ classdef IsoFitPreview < matlab.apps.AppBase
 
         function import_file(app, example)
             if example
-                item = aim_examples('IsoFit');
+                item = aim.examples('IsoFit');
                 filename = item.Files{1};
             else
-                cleanup = aim_file_dialog(app.UIFigure); %#ok<NASGU>
+                cleanup = aim.ui.file_dialog(app.UIFigure); %#ok<NASGU>
                 [file, folder] = uigetfile({'*.csv;*.txt;*.dat;*.xlsx;*.aif','Isotherm data'}, ...
                     'Import pressure and gas uptake', app.WorkDir);
                 clear cleanup
@@ -613,7 +613,7 @@ classdef IsoFitPreview < matlab.apps.AppBase
                 try
                     app.load_data(filename);
                     if ~example
-                        aim_recent_files('IsoFit',filename);
+                        aim.recent_files('IsoFit',filename);
                     end
                 catch err
                     app.report_error('Import failed. Check the file format in Messages.', err);
@@ -629,7 +629,7 @@ classdef IsoFitPreview < matlab.apps.AppBase
                 filters = {'*.png','PNG image';'*.pdf','PDF document';'*.jpg','JPEG image'};
                 name = [kind '.png'];
             end
-            cleanup = aim_file_dialog(app.UIFigure); %#ok<NASGU>
+            cleanup = aim.ui.file_dialog(app.UIFigure); %#ok<NASGU>
             [file, folder] = uiputfile(filters, 'Export', fullfile(app.WorkDir, name));
             clear cleanup
             if isequal(file, 0)
