@@ -6,26 +6,48 @@
 MixPred
 ===============================
 
-**MixPred** is the module for mixture isotherm prediction for the given pressure and composition.
-**MixPred** GUI is shown below:
+**MixPred** predicts the uptake and adsorbed mole fraction of each gas
+from its pure-component isotherm. Select **Try example** to load a feed
+with equal mole fractions of CH₄ and CO₂.
 
-.. image:: _static/MixPred.png
-   :width: 1000
-   :alt: MixPred
-   :align: center
+.. tab-set::
 
--------
+   .. tab-item:: Uptake
 
-The isotherm fitting results from **IsoFit** and **HeatFit** can be directly loaded into **MixPred** module,
-and the user can specify the desired pressure range and mixture composition to calculate the mixture loadings.
+      .. image:: _static/MixPred.png
+         :width: 100%
+         :alt: MixPred pressure grid and component selector beside the CH₄ and CO₂ uptake curves and the results at each pressure.
 
-Watch how to use **MixPred** :ref:`here <MixPred-label>`
+      Choose **IAST** and **Log (exponents)**. Set the start to 0, the end
+      to 6 and **Points** to 100. This gives 100 pressures from 1 to
+      1,000,000 Pa. Select **Predict**, then turn on **Log X** and **Log Y**
+      to see both curves. The ``x_`` columns in **Results** give the
+      adsorbed mole fractions.
 
-**MixPred** has two models for
-mixture adsorption loading prediction which are as follows:
+   .. tab-item:: Feed
 
-* Extended Dual-site Langmuir Model (EDSL)
-* Ideal Adsorbed Solution Theory (IAST)
+      .. image:: _static/MixPred_input.png
+         :width: 100%
+         :alt: The Data table shows CH₄ and CO₂ feed fractions of 0.5 each. Selecting the CH₄ row displays its isotherm parameters below.
+
+      For your own mixture, use **Add isotherms** to load one compatible
+      ``.bliso`` file per gas from :doc:`isofit` or :doc:`heatfit`. Edit
+      **Feed fraction** in **Data**. If the total differs from one, check
+      the **Preview** column and select **Normalize** to apply those values.
+
+   .. tab-item:: Save results
+
+      .. image:: _static/MixPred_save.png
+         :width: 480px
+         :align: center
+         :alt: Save MixPred results dialog with file format, contents and gas selection above Save as.
+
+      Select **Save results**, choose the gases and save uptake, adsorbed
+      fractions or both as CSV, Excel or tab-delimited text. Choose
+      **AIM mixture** (``.blmix``) to save pressure and uptake only.
+
+See the :ref:`MixPred video tutorial <MixPred-label>` for the original
+interface. The two prediction methods are described below.
 
 
 Extended Dual-site Langmuir Model (EDSL)

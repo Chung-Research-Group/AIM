@@ -27,6 +27,20 @@ AIM (Adsorption Integrated Modules) is an open-source suite of MATLAB graphical 
 
 All modules provide graphical data import, model or simulation selection, interactive plots, and export of results and figures.
 
+<details>
+<summary>View annotated screenshots of the four MATLAB workspaces</summary>
+
+These examples use AIM [running from source](#run-from-source) in MATLAB R2025b.
+The bundled Windows installer shows the original interface. Select a screenshot to enlarge it.
+
+| IsoFit | HeatFit |
+| --- | --- |
+| [![IsoFit controls, fitted CO₂ isotherm and parameter estimates](docs/source/_static/IsoFit.png)](docs/source/_static/IsoFit.png) | [![HeatFit Virial fit to CO₂ isotherms at three temperatures](docs/source/_static/HeatFit.png)](docs/source/_static/HeatFit.png) |
+| **MixPred** | **BreakLab** |
+| [![MixPred pressure grid and mixture uptake for CH₄ and CO₂](docs/source/_static/MixPred.png)](docs/source/_static/MixPred.png) | [![BreakLab controls, breakthrough curves and outlet results](docs/source/_static/BreakLab.png)](docs/source/_static/BreakLab.png) |
+
+</details>
+
 ## Get started
 
 ### Windows standalone application

@@ -6,23 +6,50 @@
 HeatFit
 ===============================
 
-**HeatFit** estimates the heat of adsorption from isotherms measured at
-two or more distinct temperatures. The screenshot shows the bundled
-installer. In the source workspace, the left panel contains **Data**,
-**Heat estimation model** and **Solver settings**. **Reset** and
-**Export parameters** appear below **Estimate Heat**.
+**HeatFit** estimates the isosteric heat of adsorption from isotherms at
+two or more distinct temperatures. To reproduce this Virial fit, select
+**Try example** to load CO₂ measurements at 273, 298 and 323 K.
 
-.. image:: _static/HeatFit.png
-   :width: 1000
-   :alt: HeatFit
-   :align: center
+.. tab-set::
 
--------
+   .. tab-item:: Virial fit
 
-Watch how to use **HeatFit** :ref:`here <HeatFit-label>`
+      .. image:: _static/HeatFit.png
+         :width: 100%
+         :alt: HeatFit with three a and three b coefficients selected. The Virial curves for 273, 298 and 323 K appear above the fitted coefficients and their standard errors.
 
-In **HeatFit**, isotherm fitting and prediction of the isosteric heat of adsorption can be carried out using either the Clausius-Clapeyron or Virial equations.
-Fitting method varies based on the chosen model.
+      Choose **Virial** under **Heat estimation model**. Set both
+      **a coefficients** and **b coefficients** to 3, then select
+      **Estimate Heat**. In **Isotherm**, turn on **Log X** to see the
+      low-pressure data. The Virial model fits pressure at each measured
+      uptake, so the 95% confidence band extends horizontally.
+
+   .. tab-item:: Heat
+
+      .. image:: _static/HeatFit_heat.png
+         :width: 100%
+         :alt: The Virial heat curve falls to about 25.64 kJ/mol near 1.6 mol/kg and then rises. The shaded confidence band widens at high uptake.
+
+      Open **Heat of adsorption** to see how the fitted heat varies with
+      uptake. The last row of **Parameters** gives ΔH at zero uptake
+      (−27.40 kJ/mol here). The plot shows −ΔH, so the curve starts near
+      +27.40 kJ/mol. The shading shows the 95% pointwise confidence band.
+
+   .. tab-item:: Bounds
+
+      .. image:: _static/HeatFit_settings.png
+         :width: 820px
+         :align: center
+         :alt: Virial coefficient editor with initial guesses and lower and upper bounds for a₀ through a₂ and b₀ through b₂.
+
+      Set the coefficient counts before opening **Edit initial guesses and
+      bounds**. Changing either count resets the Virial guesses and bounds.
+      The first three rows control the heat coefficients and the last three
+      control the offsets. Select **Apply**, then **Estimate Heat** to refit.
+
+Use **Export parameters** to save the fit as a ``.bliso`` file.
+See the :ref:`HeatFit video tutorial <HeatFit-label>` for the original
+interface.
 
 Clausius-Clapeyron Equation
 ---------------------------------------------

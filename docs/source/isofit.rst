@@ -6,19 +6,48 @@
 IsoFit
 ===============================
 
-**IsoFit** fits an isotherm to measurements at a single temperature.
-The screenshot shows the bundled installer. In the source workspace,
-the left panel contains **Data**, **Isotherm model** and **Solver settings**.
-**Reset** and **Export parameters** appear below **Fit Isotherm**.
+**IsoFit** fits a pure-component isotherm at one temperature. Select
+**Try example** to load 35 measurements of CO₂ uptake on MOF-801 at 298 K.
 
-.. image:: _static/IsoFit.png
-   :width: 1000
-   :alt: IsoFit
-   :align: center
+.. tab-set::
 
--------
+   .. tab-item:: Isotherm
 
-Watch how to use **IsoFit** :ref:`here <IsoFit-label>`
+      .. image:: _static/IsoFit.png
+         :width: 100%
+         :alt: IsoFit with data, model and solver controls on the left, a dual-site Langmuir curve and four parameter estimates on the right.
+
+      Choose **DS-Langmuir**, set **Algorithm** to **Trust-region-reflective**
+      and select **Fit Isotherm**. Turn on **Log X** to spread out the
+      low-pressure points. **95% Confidence Band** shows the pointwise
+      uncertainty in the fitted mean uptake. In this example the band is
+      narrow enough to be hard to see behind the curve.
+
+   .. tab-item:: Residuals
+
+      .. image:: _static/IsoFit_residual.png
+         :width: 100%
+         :alt: Residuals against pressure on a logarithmic axis, with the zero line and the Statistics table below.
+
+      Open **Residual** and select **Log X**. Points above the dashed
+      line show where the model underestimates uptake. Points below it
+      show where the model overestimates uptake. Open **Statistics** to
+      check the RMSE, degrees of freedom and solver exit flag.
+
+   .. tab-item:: Bounds
+
+      .. image:: _static/IsoFit_settings.png
+         :width: 820px
+         :align: center
+         :alt: Dual-site Langmuir editor showing the equation, parameter units, initial guesses and lower and upper bounds for both sites.
+
+      Select **Edit initial guesses and bounds**. Enter each starting value
+      within its bounds and select **Apply**. Select **Fit Isotherm** again
+      to use the new settings.
+
+**Parameters** lists the estimates, standard errors and units. Select
+**Export parameters** to save the fit as a ``.bliso`` file. See the
+:ref:`IsoFit video tutorial <IsoFit-label>` for the original interface.
 
 Isotherm Models
 -------------------------------

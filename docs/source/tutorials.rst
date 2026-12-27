@@ -1,9 +1,9 @@
 Video tutorials
 ===============
 
-These walkthroughs cover the complete graphical workflow for each AIM module.
-The videos are streamed from Dropbox; a direct link is provided below each
-player if embedded playback is blocked by the browser or network policy.
+These videos show the original interface. For the current MATLAB workspaces,
+see the :doc:`annotated module previews <modules>`. If a video does not play
+in your browser, use the Dropbox link below it.
 
 .. _IsoFit-label:
 
@@ -60,7 +60,7 @@ BreakLab tutorial
 -----------------
 
 Configure a fixed bed, supply component and adsorbent properties, run a
-breakthrough simulation, and inspect profiles and outlet curves. Review the
+breakthrough simulation, and inspect bed profiles and breakthrough curves. Review the
 units and required nonisothermal parameters in :doc:`breaklab` first.
 
 .. raw:: html

@@ -6,22 +6,52 @@
 BreakLab
 ===============================
 
-**BreakLab** is the module for isothermal/non-isothermal multicomponent fixed bed breakthrough simulation for up to 5 components (1 non-adsorbing, 4
-adsorbing components).
-**BreakLab** GUI is shown below:
+**BreakLab** simulates isothermal or nonisothermal breakthrough in a fixed
+bed with one carrier gas and up to four adsorbing gases. Choose **CO2 / CH4 / He**
+and select **Try example** to load the isothermal case shown here.
 
-.. image:: _static/BreakLab.png
-   :width: 1000
-   :alt: BreakLab_logo
-   :align: center
+.. tab-set::
 
--------
+   .. tab-item:: Breakthrough
 
-The isotherm fitting results from **IsoFit** and **HeatFit** for different components can be directly loaded into **BreakLab** module.
+      .. image:: _static/BreakLab.png
+         :width: 100%
+         :alt: Breakthrough curves showing normalized outlet mole fractions over 1,500 seconds. The Results table below shows the corresponding values for He, CO₂ and CH₄.
 
-Watch how to use **BreakLab** :ref:`here <BreakLab-label>`
+      Select **Run**. In **Breakthrough**, choose **Normalized mole fractions**
+      and **At the outlet**. CH₄ reaches the outlet before CO₂ in this case.
+      The **Results** table follows the plot. To inspect a profile along
+      the bed, switch to **Across the column** and move the time slider.
 
-The mathematical model implemented in BreakLab and the required properties and parameters for breakthrough simulation are summarized below.
+   .. tab-item:: Input
+
+      .. image:: _static/BreakLab_input.png
+         :width: 100%
+         :alt: BreakLab Input tab with Adsorption isotherms selected, CO₂ parameters on the right and the current settings in Overview.
+
+      Choose a row in **Input sections** to edit its settings on the right.
+      Under **Adsorption isotherms**, select a gas and use **Import .bliso**
+      to load a compatible fit from :doc:`isofit` or :doc:`heatfit`.
+      Set the duration under **Numerical settings**. Select **Validate inputs**
+      and check **Overview** or follow the issues listed in **Validation**.
+
+   .. tab-item:: Save results
+
+      .. image:: _static/BreakLab_save.png
+         :width: 480px
+         :align: center
+         :alt: Save BreakLab results dialog with normalized mole fractions selected for all three gases and CSV as the file format.
+
+      Select **Save results** and choose CSV, Excel or tab-delimited text.
+      Under **Contents**, choose **Displayed results table** to save just the
+      rows and units shown in **Results**. Choosing a variable such as
+      **Normalized mole fractions** saves all recorded times and column nodes
+      for the selected gases.
+
+If you stop a run after it has collected results, you can inspect and save
+the partial results. **Resume** is available when the inputs match the
+stopped run. See the :ref:`BreakLab video tutorial <BreakLab-label>` for
+the original interface.
 
 Mathematical Model
 ---------------------------------------------
