@@ -337,11 +337,7 @@ function opt = isotherm_fit_opt(isotherm_model, loading_data, Pressure)
         % n = round(params(4));
         n = params(4);
 
-        q = K.*P;
-    
-        num = m_sat.*C.*q .* (1 - (1+n).*q.^n + n.*q.^(n+1));
-        den = (1-q) .* (1 + (C-1).*q - C.*q.^(n+1));        
-        loading = num ./ den;
+        loading = m_sat .* isotherm_layers(K.*P, C, n);
     end
     
     % DD-Isotherm
@@ -363,10 +359,7 @@ function opt = isotherm_fit_opt(isotherm_model, loading_data, Pressure)
         if beta<alpha
             loading = zeros(size(P));
         else        
-            num = f .* (K_f.*P) .* (1 - (1+beta).*P.^beta + beta.*P.^(beta+1));
-            den = (1-P) .* (1 + (K_f-1).*P - K_f.*P.^(beta+1));
-    
-            first_term = num ./ den;
+            first_term = f .* isotherm_layers(P, K_f, beta);
             second_term = (1-f) .* (K_mu.*P.^alpha) ./ (1 + K_mu.*P.^alpha);
     
             loading = m_sat.*(first_term + second_term);

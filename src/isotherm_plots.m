@@ -4,7 +4,11 @@ function [] = isotherm_plots(ax, pressure_data, loading_data, T_flag, T_array, i
 %ISOTHERM_PLOTS Plot adsorption data, fitted curves, and 95% confidence bands.
 
     if nargin < 12 || isempty(P_saturation)
-        P_saturation = 1.0;
+        if isfield(isotherm_struc,'P_saturation')
+            P_saturation = isotherm_struc.P_saturation;
+        else
+            P_saturation = 1.0; % Legacy fits with relative pressure inputs.
+        end
     end
     if nargin < 13 || isempty(vir_flag)
         vir_flag = false;

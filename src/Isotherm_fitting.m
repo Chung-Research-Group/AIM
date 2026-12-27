@@ -1,6 +1,9 @@
 function isotherm_struc = Isotherm_fitting(isotherm_model, pressure_data, loading_data, guess_matrix, ...
                                            lb_matrix, ub_matrix, weight_assigment, plot_res,...
                                            algorithm_id, iso_models_available, P_saturation, use_multi)
+%ISOTHERM_FITTING Fit a single isotherm or compare candidates in Auto mode.
+%   Set P_saturation to the saturation pressure in the data units or pass 1
+%   for P/P0 data. Auto skips models requiring an unavailable pressure scale.
     %% Function Variables
     pressure_data = pressure_data(:);
     loading_data = loading_data(:);
@@ -9,9 +12,15 @@ function isotherm_struc = Isotherm_fitting(isotherm_model, pressure_data, loadin
         error('AIM:InvalidIsothermData', 'Provide matching, finite pressure and loading values.')
     end
 
-    if nargin < 11 || isempty(P_saturation)
-        P_saturation = 1.0;
+    if ~isreal(pressure_data) || any(pressure_data < 0)
+        error('AIM:InvalidPressure','Pressure must be real and nonnegative.')
     end
+
+    % A missing scale must not turn absolute pressures into relative pressures.
+    if nargin < 11
+        P_saturation = [];
+    end
+    pressure_issue = check_isofit_pressure(pressure_data, P_saturation);
     if nargin < 12
         use_multi = 0;
     end
@@ -31,19 +40,6 @@ function isotherm_struc = Isotherm_fitting(isotherm_model, pressure_data, loadin
             error("Please use the valid weight assignment method...")
     end
     
-    % Checking if isotherm fitting is recommended for all isotherm
-    % iso_models_available = {'SS-Langmuir', 'DS-Langmuir',...
-    %                         'SS-Langmuir-Freundlich', 'DS-Langmuir-Freundlich',...
-    %                          'Quadratic', 'Temkin', 'BET',...
-    %                          'Sips', 'Toth','Dubinin-Astakhov', 'Klotz', 'Do-Do'};
-    
-    % In case of auto mode only the following general isotherm model will
-    % be searched. S-Shaped isotherm can be chosen manually
-    % iso_models_available = {'SS-Langmuir', 'DS-Langmuir',...
-    %                             'SS-Langmuir-Freundlich', 'DS-Langmuir-Freundlich',...
-    %                             'Quadratic', 'Temkin', 'BET',...
-    %                             'Sips', 'Toth'};
-
     if strcmpi(isotherm_model, 'auto')
         isotherm_fitting_mode = 1;
         iso_model_array = iso_models_available;
@@ -73,12 +69,20 @@ function isotherm_struc = Isotherm_fitting(isotherm_model, pressure_data, loadin
     end
     %% Isotherm Fitting
     % Keep the residual sum of squares with the selected fit.
-    RMSE_diff_iso = zeros(1, numel(iso_model_array));
-    r2_diff_iso = zeros(1, numel(iso_model_array));
+    RMSE_diff_iso = NaN(1, numel(iso_model_array));
+    r2_diff_iso = NaN(1, numel(iso_model_array));
+    exitflag_diff_iso = NaN(1, numel(iso_model_array));
+    skipped = false(1, numel(iso_model_array));
+    best_fit = [];
 
     for i = 1:numel(iso_model_array)
         current_model = char(iso_model_array(i));
         isotherm_opt = isotherm_fit_opt(current_model, loading_data);
+        if isotherm_opt.p_sat && ~isempty(pressure_issue)
+            % Keep the original column indices for guesses and model comparison.
+            skipped(i) = true;
+            continue
+        end
         idx = find(strcmpi(iso_models_available, current_model));
         num_params = isotherm_opt.num_params;
         isotherm_opt.guess = guess_matrix(1:num_params, idx)';
@@ -88,15 +92,21 @@ function isotherm_struc = Isotherm_fitting(isotherm_model, pressure_data, loadin
         current_fit = fit_isotherm_diff_algo(isotherm_opt);
         RMSE_diff_iso(i) = current_fit.RMSE;
         r2_diff_iso(i) = current_fit.r2;
+        exitflag_diff_iso(i) = current_fit.exitflag;
 
         % Prefer a model with residual degrees of freedom in automatic mode.
-        if i == 1 || (current_fit.exitflag > 0 && ...
+        if isempty(best_fit) || (current_fit.exitflag > 0 && ...
                 (best_fit.exitflag < 0 || isnan(best_fit.RMSE) || current_fit.RMSE < best_fit.RMSE))
             best_fit = current_fit;
             best_opt = isotherm_opt;
         end
     end
 
+    if isempty(best_fit)
+        error('AIM:InvalidSaturationPressure', ...
+            '%s. Supply a positive saturation pressure in the data units, or pass 1 for P/P0 data.', ...
+            pressure_issue)
+    end
     if best_fit.exitflag < 0
         error(['Failed to fit the isotherm. Try another isotherm model or ' ...
                'use better initial guesses...!']);
@@ -125,6 +135,9 @@ function isotherm_struc = Isotherm_fitting(isotherm_model, pressure_data, loadin
     isotherm_struc.EF = best_fit.exitflag;
     isotherm_struc.T_flag = best_opt.T_flag;
     isotherm_struc.p_sat = best_opt.p_sat;
+    if best_opt.p_sat
+        isotherm_struc.P_saturation = P_saturation;
+    end
     isotherm_struc.weight_assignment = weight_assigment;
     isotherm_struc.ci_predictor = pressure_fit;
     [isotherm_struc.CI_lower, isotherm_struc.CI_upper, isotherm_struc.confidence_level] = ...
@@ -133,6 +146,11 @@ function isotherm_struc = Isotherm_fitting(isotherm_model, pressure_data, loadin
     if isotherm_fitting_mode
         isotherm_struc.RMSE_all = RMSE_diff_iso;
         isotherm_struc.r2_all = r2_diff_iso;
+        isotherm_struc.EF_all = exitflag_diff_iso;
+        isotherm_struc.skipped = skipped;
+        if any(skipped)
+            isotherm_struc.skip_reason = pressure_issue;
+        end
     end
     %
     %% Plotting

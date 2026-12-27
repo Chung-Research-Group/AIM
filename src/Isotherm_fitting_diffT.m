@@ -111,6 +111,7 @@ function [dH, dH_RMSE, theta_iso_array, theta_RMSE_array, Isotherm_struc_ref_2] 
     if strcmpi(isotherm_model, 'Auto')
         Isotherm_struc_ref_2.RMSE_all = Isotherm_struc_ref.RMSE_all;
         Isotherm_struc_ref_2.r2_all = Isotherm_struc_ref.r2_all;
+        Isotherm_struc_ref_2.EF_all = Isotherm_struc_ref.EF_all;
     end
     %% Plotting
     if plot_diffT_curves
