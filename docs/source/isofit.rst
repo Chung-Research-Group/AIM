@@ -6,7 +6,10 @@
 IsoFit
 ===============================
 
-**IsoFit** is the module for isotherm model fitting to single temperature isotherm data. **IsoFit** GUI is shown below:
+**IsoFit** fits an isotherm to measurements at a single temperature.
+The screenshot shows the bundled installer. In the source workspace,
+the left panel contains **Data**, **Isotherm model** and **Solver settings**.
+**Reset** and **Export parameters** appear below **Fit Isotherm**.
 
 .. image:: _static/IsoFit.png
    :width: 1000
@@ -39,13 +42,13 @@ Isotherm Models
      - :math:`q = \frac{q_{sat} b P^{n}}{1 + b P^{n}}`
      - :math:`q_{sat},\ b,\ n`
    * - Dual-site Langmuir-Freundlich
-     - :math:`q = \frac{q_{sat, 1} b P^{n_{1}}}{1 + b_{1} P^{n_{1}}} + \frac{q_{sat,2} b_{2} P^{n_{2}}}{1 + b_{2} P^{n_{2}}}`
+     - :math:`q = \frac{q_{sat,1} b_{1} P^{n_{1}}}{1 + b_{1} P^{n_{1}}} + \frac{q_{sat,2} b_{2} P^{n_{2}}}{1 + b_{2} P^{n_{2}}}`
      - :math:`q_{sat,1},\ b_{1},\ n_{1},\ q_{sat,2},\ b_{2},\ n_{2}`
    * - Quadratic
-     - :math:`q = q_{sat}\left(\frac{b P + c P^{2}}{1 + b P + c P^{2}}\right)`
+     - :math:`q = q_{sat}\left(\frac{b P + 2c P^{2}}{1 + b P + c P^{2}}\right)`
      - :math:`q_{sat},\ b,\ c`
    * - Temkin
-     - :math:`q = q_{sat}\left(\frac{b P}{1 + b P}\right) + q_{sat}\theta\left(\frac{b P}{1 + b P}\right)\left(\frac{b P}{1 + b P}-1\right)`
+     - :math:`u = \frac{bP}{1+bP},\quad q = q_{sat}\left[u + \theta u^2(u-1)\right]`
      - :math:`q_{sat},\ b,\ \theta`
    * - BET
      - :math:`q = \frac{q_{sat} b P}{(1 - c P)(1 - c P + b P)}`
@@ -58,50 +61,74 @@ Isotherm Models
      - :math:`q_{sat},\ b,\ n`
    * - Structural-Transition-Adsorption
      - :math:`y(P)=\left(\frac{1+b_{NP}P_{tr}}{1+b_{NP}P}\right)^{q_{NP,sat}} \left(\frac{1+b_{LP}P}{1+b_{LP}P_{tr}}\right)^{q_{LP,sat}}, \\ \sigma(P)=\frac{y^{s}}{1+y^{s}}, \\ q^{*}=(1-\sigma)\left(\frac{q_{NP,sat}b_{NP}P}{1+b_{NP}P}\right)+(\sigma)\left(\frac{q_{LP,sat}b_{LP}P}{1+b_{LP}P}\right)`
-     - :math:`q_{NP,sat},\ b_{NP},\ q_{LP,sat},\ b_{LP},\ P_{tr},\ s`
-   * - Dubinin-Astakhov
-     - :math:`x = \frac{P}{P_{0}},\ q = q_{sat} \exp\left(-\frac{1}{K}\times\ln(\frac{1}{x})\right)^{n}`
+     - :math:`q_{NP,sat},\ b_{NP},\ q_{LP,sat},\ b_{LP},\ s,\ P_{tr}`
+   * - Dubinin–Astakhov
+     - :math:`x = P/P_0,\quad q = q_{sat} \exp\left[-\left(\frac{\ln(1/x)}{K}\right)^n\right]`
      - :math:`q_{sat},\ K,\ n`
    * - Klotz
-     - :math:`x = \frac{P}{P_{0}},\ s = Kx,\\ q = q_{sat} \frac{Cs\{1-(1+n)s^{n}+ns^{n+1}\}}{(1-s)\{1+(C-1)s-Cs^{n+1}\}}`
+     - :math:`x = P/P_0,\quad q = q_{sat} L(Kx,C,n)`
      - :math:`q_{sat},\ K,\ C,\ n`
-   * - Do-Do
-     - :math:`x = \frac{P}{P_{0}},\\ q = q_{sat}\left(f \frac{K_{1}x\{1-(1+\beta)x^{\beta}+\beta x^{\beta + 1}\}}{(1-x)\{1+(K_{1}-1)x - K_{1}x^{\beta + 1}\}} \\ + (1-f) \frac{K_{2}x^{\alpha}}{1 + K_{2}x^{\alpha}}\right)`
+   * - Do–Do
+     - :math:`x = P/P_0,\quad q = q_{sat}\left[f L(x,K_1,\beta) + (1-f)\frac{K_2 x^\alpha}{1+K_2 x^\alpha}\right]`
      - :math:`q_{sat},\ f,\ K_{1},\ K_{2},\ \alpha,\ \beta`
+
+Klotz and Do–Do share the layer term
+
+.. math::
+  L(z,C,n) =
+  \begin{cases}
+    \dfrac{Cz[1-(1+n)z^n+n z^{n+1}]}{(1-z)[1+(C-1)z-Cz^{n+1}]} & z \ne 1,\\[6pt]
+    \dfrac{Cn(n+1)}{2(1+Cn)} & z = 1.
+  \end{cases}
+
+IsoFit uses the limit at :math:`z=1` to avoid division by zero. For Klotz
+this occurs at :math:`Kx=1`. For Do–Do it occurs at saturation, :math:`x=1`.
+The Do–Do expression applies when :math:`\beta \geq \alpha`. The fitter
+returns zero loading when :math:`\beta < \alpha`.
 
 ---------------------------------------
 
 Isotherm Fitting
 -------------------------------
 
-In **IsoFit**, isotherm fitting is done using non-linear
-regression by minimizing the sum of squared error :math:`(SSE)` function:
+For :math:`N` measured pressure and uptake pairs :math:`(P_i,q_i)`, IsoFit
+estimates the :math:`M` parameters :math:`\mathbf a` of the selected model
+:math:`f` by minimizing the sum of squared residuals.
 
 .. math::
-  SSE = \min_{a_{k}} \sum_{i}^N \left(q_{i, exp}^{*} - f(P_{i}; \{a_{k}\}_{1}^{M})\right)^{2}
+  SSE = \min_{\mathbf a} \sum_{i=1}^N
+  \left[w_i\left(q_i-f(P_i;\mathbf a)\right)\right]^2
 
-where :math:`N` and :math:`q_{i,exp}^{*}` represents the total number of data points and the experimental gas uptake for the given data point :math:`i`, respectively.
-:math:`f(P_{i}; \{a_{k}\}_{1}^{M})` is the isotherm model
-where, :math:`P_{i}` is the pressure value for the given data point :math:`i`, :math:`a_{k}` is the set of parameters
-and :math:`M` is the total number of parameters for the given isotherm model.
+**Uniform** weighting sets :math:`w_i=1`. **Biased** weighting sets
+:math:`w_i=\bar q/q_i`, where :math:`\bar q` is the mean measured uptake.
+This gives smaller uptakes more influence and requires nonzero uptakes
+and a nonzero mean.
 
-In IsoFit, regression is performed using MATLAB's built-in nonlinear least-squares solver **lsqnonlin**. The user can control the regression process by specifying custom initial guesses, as well as lower and upper bounds.
-Additionally, **IsoFit** offers a multistart option, which generates 1000 random initial guess within the specified bounds. The fitting process is then performed sequentially for each initial guess and the best fitting result is selected.
-The multistart approach is useful for fitting problems with multiple parameter solutions. In such cases, fitting using multistart option can identify the global minimum corresponding to the best parameter estimates.
-The multistart option is available for all isotherm models except **Auto** mode. In **Auto** mode, **IsoFit** performs isotherm fitting using all the available isotherm models and then selects the best model.
-Using multistart option for **Auto** mode can be computationally expensive, leading to excessive running times.
+IsoFit fits the model with MATLAB's **lsqnonlin** solver. Use **Edit initial
+guesses and bounds** to set the starting values and parameter limits.
+When you select a single isotherm model, **Use MultiStart** tries 1,000
+starting points and keeps the best solution found. This option requires
+Global Optimization Toolbox.
 
-Root mean square error :math:`(RMSE)` is used in the program to evaluate the goodness of fit.
+Selecting **Auto** under **Isotherm model** disables **MultiStart**.
+The redesigned workspace considers all 13 models when the pressure scale
+is known and :math:`0 \leq P/P_0 \leq 1` for every observation. Otherwise,
+it considers the other ten models. **Model Comparison** marks
+Dubinin–Astakhov, Klotz and Do–Do as **Skipped** and gives the reason.
+See :doc:`input-output` for the pressure settings.
+
+IsoFit reports the root mean square error when :math:`N > M`.
 
 .. math::
   RMSE = \sqrt{\frac{SSE}{N-M}}
 
-If the user chooses the **Auto** mode, **IsoFit** reports the best isotherm model with the lowest RMSE values.
-If two or more models have the same value of SSE, then IsoFit will choose the model with a smaller number of parameters because of lower value of RMSE.
+**Auto** prefers the lowest RMSE among converged fits with :math:`N > M`.
+For the same positive SSE, a model with fewer parameters has a lower RMSE.
 
-**IsoFit** also reports coefficient of determination, :math:`r^{2}`, value defined as:
+IsoFit uses the same SSE in the coefficient of determination.
 
 .. math::
-  r^{2} = 1 - \frac{SSE}{\sum_i (q_{i,exp} - \overline{q_{exp}})^2}
+  r^2 = 1 - \frac{SSE}{\sum_{i=1}^{N}(q_i-\bar q)^2}
 
-where :math:`\overline{q_{exp}}` is the mean experimental gas uptake.
+The denominator uses unweighted uptake values for both weighting options.
+If all measured uptakes are equal, :math:`r^2` is unavailable.

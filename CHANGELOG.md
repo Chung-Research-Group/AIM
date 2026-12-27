@@ -23,6 +23,26 @@ has not changed since [1.0.0].
 
 ### Added
 
+- The AIM launcher opens each workspace in one click. Load an example,
+  reopen recent input files from this session or access the documentation,
+  tutorials and paper citation. Closing the launcher leaves open modules running.
+- [Source previews](README.md#run-from-source) for all four modules place
+  setup, results and export controls in one window. Run the previews from
+  MATLAB with the examples included in the repository.
+- All four previews retain the displayed results after edits and
+  warn when results and exports refer to earlier inputs.
+- **MixPred** and **BreakLab** previews let you choose the results and gases
+  to save in CSV, TXT or XLSX. MixPred also retains `.blmix` export.
+- **IsoFit** and **HeatFit** previews show model equations, residuals,
+  parameter estimates, standard errors and model comparisons. HeatFit also
+  shows how the pressure multiplier varies with temperature.
+- The **MixPred** preview shows the proposed feed fractions before
+  normalization and the actual pressure range for logarithmic grids.
+- The **BreakLab** preview opens and saves JSON configurations, links input
+  checks to the relevant sections and displays outlet and column profiles.
+- **BreakLab** can display and export partial results when you stop a run
+  or the solver returns early. Use **Resume** after a manual stop to
+  continue in the same window with the original inputs.
 - **IsoFit** shows a 95% pointwise confidence band for the fitted mean loading
   at each measured pressure. Older fits still display their curves. Refit
   the data to see the band.
@@ -39,6 +59,13 @@ has not changed since [1.0.0].
 
 ### Changed
 
+- The four workspaces show results to four or five decimal places and use
+  scientific notation for small values. Exports use the full-precision data.
+- **IsoFit** now requires a saturation pressure or an explicit relative
+  pressure basis for Dubinin–Astakhov, Klotz and Do–Do. Auto skips those
+  three models when the pressure scale is missing or out of range.
+  Scripts using `Isotherm_fitting` with normalized data should pass 1 as
+  the saturation pressure.
 - **IsoFit** calculates standard errors at the selected solution, including
   in Auto and MultiStart runs. It uses analytical derivatives for all 13
   models and a scaled QR factorisation of the weighted Jacobian, saving
@@ -55,6 +82,10 @@ has not changed since [1.0.0].
 
 ### Fixed
 
+- **IsoFit** evaluates the Klotz and Do–Do layer equations and their
+  derivatives at their finite limits, including Do–Do at saturation.
+- AIF imports keep scientific notation such as `1e-04` in one column.
+  Previously, the exponent could be read as the next measurement.
 - **IsoFit and HeatFit** warn and omit the band when the Jacobian is rank
   deficient or too few observations remain to estimate the residual variance.
   The fitted curve remains available.

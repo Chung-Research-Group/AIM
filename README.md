@@ -46,7 +46,22 @@ git clone https://github.com/Chung-Research-Group/AIM.git
 cd AIM
 ```
 
-Open `AIM_Build.prj` in MATLAB, then run `Main_app.mlapp` from the `src` directory. Building a redistributable standalone application additionally requires MATLAB Compiler; see [the build guide](build/README.md).
+From the repository root in MATLAB, start the AIM launcher with
+
+```matlab
+addpath('src')
+Main_app
+```
+
+Select **IsoFit**, **HeatFit**, **MixPred** or **BreakLab** to open its
+workspace. Select the AIM logo to return to the launcher. Closing the
+launcher leaves your workspaces open.
+**Examples** loads inputs for a module. **Recent files** reopens an input
+selection from the current MATLAB session.
+
+You can also run [Main_app.mlapp](src/Main_app.mlapp) in App Designer.
+Building a standalone application from `AIM_Build.prj` requires MATLAB
+Compiler. See [the build guide](build/README.md).
 
 ## Example data
 
