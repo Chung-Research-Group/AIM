@@ -229,10 +229,16 @@ The table below summarizes all the input properties and parameters required for 
      - Outside heat transfer coefficient
      - :math:`W/m^{2}/K`
      - For running adiabatic breakthrough simulations specify this equal to :math:`0.0`.
-   * - :math:`*T_{a}`
-     - Temperature of surrooundings
+   * - :math:`*T_{wall}(z,0)`
+     - Initial wall temperature
      - :math:`K`
-     - :math:`-`
+     - Sets the initial temperature inside the column wall. During a nonisothermal
+       simulation, the wall exchanges heat with the gas and the surroundings.
+       Resuming a stopped run restores the saved wall temperature profile.
+   * - :math:`*T_{a}`
+     - Ambient temperature
+     - :math:`K`
+     - Both ends of the wall stay at this temperature.
 
    * - :math:`\rho_{b,ads}`
      - Bulk density of adsobent

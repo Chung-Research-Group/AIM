@@ -485,7 +485,7 @@ with equal mole fractions of CH₄ and CO₂.</p>
 <input checked="checked" id="sd-tab-item-0" name="sd-tab-set-0" type="radio">
 <label class="sd-tab-label" for="sd-tab-item-0">
 Uptake</label><div class="sd-tab-content docutils">
-<a class="reference internal image-reference" href="_images/MixPred.png"><img alt="MixPred pressure grid and component selector beside the CH₄ and CO₂ uptake curves and the results at each pressure." src="_images/MixPred.png" style="width: 100%;" />
+<a class="reference internal image-reference" href="_images/MixPred.png"><img alt="MixPred pressure grid and plot controls beside the CH₄ and CO₂ uptake curves and the results at each pressure." src="_images/MixPred.png" style="width: 100%;" />
 </a>
 <p>Choose <strong>IAST</strong> and <strong>Log (exponents)</strong>. Set the start to 0, the end
 to 6 and <strong>Points</strong> to 100. This gives 100 pressures from 1 to
@@ -495,13 +495,24 @@ adsorbed mole fractions.</p>
 </div>
 <input id="sd-tab-item-1" name="sd-tab-set-0" type="radio">
 <label class="sd-tab-label" for="sd-tab-item-1">
-Feed</label><div class="sd-tab-content docutils">
-<a class="reference internal image-reference" href="_images/MixPred_input.png"><img alt="The Data table shows CH₄ and CO₂ feed fractions of 0.5 each. Selecting the CH₄ row displays its isotherm parameters below." src="_images/MixPred_input.png" style="width: 100%;" />
+Data</label><div class="sd-tab-content docutils">
+<a class="reference internal image-reference" href="_images/MixPred_input.png"><img alt="The Data tab shows the CH₄ and CO₂ feed, the selected CO₂ isotherm, its equation and four editable DS-Langmuir coefficients." src="_images/MixPred_input.png" style="width: 100%;" />
 </a>
-<p>For your own mixture, use <strong>Add isotherms</strong> to load one compatible
-<code class="docutils literal notranslate"><span class="pre">.bliso</span></code> file per gas from <a class="reference internal" href="isofit.html"><span class="doc">IsoFit</span></a> or <a class="reference internal" href="heatfit.html"><span class="doc">HeatFit</span></a>. Edit
-<strong>Feed fraction</strong> in <strong>Data</strong>. If the total differs from one, check
-the <strong>Preview</strong> column and select <strong>Normalize</strong> to apply those values.</p>
+<p>You can mix imported and manually entered isotherms in the same feed.</p>
+<ol class="arabic simple">
+<li><p>Choose <strong>Add component</strong> to enter a gas manually. To add gases
+from <a class="reference internal" href="isofit.html"><span class="doc">IsoFit</span></a> or <a class="reference internal" href="heatfit.html"><span class="doc">HeatFit</span></a> files, open <strong>Data</strong> and
+choose <strong>Import .bliso</strong> next to the model list. Each file adds
+one component.</p></li>
+<li><p>In <strong>Feed composition</strong>, edit the component names and feed
+fractions. If the total differs from one, check <strong>Preview</strong> and
+select <strong>Normalize</strong> to apply the proposed fractions.</p></li>
+<li><p>In <strong>Isotherm specification</strong>, select a gas and its model. Check
+the equation and edit the <strong>Value</strong> column using the units shown.
+Changing the model clears only that gas’s coefficients. Editing
+an imported gas leaves its original file unchanged.</p></li>
+<li><p>Choose <strong>Predict</strong> to update the results.</p></li>
+</ol>
 </div>
 <input id="sd-tab-item-2" name="sd-tab-set-0" type="radio">
 <label class="sd-tab-label" for="sd-tab-item-2">
