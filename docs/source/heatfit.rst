@@ -187,6 +187,19 @@ and estimates one multiplier from the unweighted uptake residuals.
   \sum_{i=1}^{N_j}
   \left[q_{ij}-f_{ref}(P_{ij}\theta_j;\hat{\mathbf a}_{ref})\right]^2
 
+To keep the stopping tolerance consistent across uptake units, HeatFit
+divides the residuals in each series by its largest absolute measured
+uptake. It leaves an all-zero series unscaled. This constant factor
+preserves the relative weights of the observations. HeatFit restores
+the original uptake units when reporting the fit error.
+
+For Levenberg–Marquardt, HeatFit scales the multiplier Jacobian and uses
+an initial damping factor of 1. If the solver returns the initial multiplier,
+HeatFit checks whether a small change within the bounds reduces the residual
+sum of squares. It rejects a stalled fit when a nearby value improves it.
+Auto can then use another successful algorithm. If no valid fit remains,
+HeatFit stops before estimating heat or its confidence interval.
+
 Step 3: Fitting for :math:`\Delta H_{ads}`
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 

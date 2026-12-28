@@ -67,7 +67,11 @@ function [dH, dH_RMSE, theta_iso_array, theta_RMSE_array, Isotherm_struc_ref_2] 
         end
         current_pressure = pressure_data(valid(:,i), i);
         current_loading = loading_data(valid(:,i), i);
-        [final_fit, final_RMSE, ~, ~] = fit_diff_algo(fitting_algo_mode, fitting_algorithm_array, fitting_quantity);
+        [final_fit, final_RMSE, exitflag] = fit_diff_algo(fitting_algo_mode, fitting_algorithm_array, fitting_quantity);
+        if exitflag <= 0 || ~isfinite(final_fit)
+            error('AIM:MultiplierFitFailed', ...
+                'Could not fit the pressure multiplier at %g K. Check its initial guess and bounds or try Auto.', current_T)
+        end
         theta_iso_array(i) = final_fit;
         theta_RMSE_array(i) = final_RMSE;
     end
@@ -170,10 +174,20 @@ function [dH, dH_RMSE, theta_iso_array, theta_RMSE_array, Isotherm_struc_ref_2] 
         isotherm_fun_ref = Isotherm_struc_ref.fun;
         params_ref = Isotherm_struc_ref.fitted_params;
 
-        % Residual function handle
+        % Use one scale per series so the stopping tolerance is independent of uptake units.
+        loading_scale = max(abs(current_loading));
+        if loading_scale == 0
+            loading_scale = 1;
+        end
         fit_function = @(x)theta_residual_func(x, isotherm_fun_ref, params_ref, current_pressure, current_loading);
+        if strcmp(current_algo, 'levenberg-marquardt')
+            % Scale the Jacobian and start with damping 1 to avoid a zero first step.
+            current_options = optimset(current_options, 'Algorithm', {current_algo, 1}, 'ScaleProblem', 'jacobian');
+        end
         try
-            [fitted_theta_current_algo, resnorm, ~, exitflag] = lsqnonlin(fit_function, theta_guess, theta_lb, theta_ub, current_options);
+            [fitted_theta_current_algo, resnorm, ~, exitflag] = lsqnonlin( ...
+                @(x) fit_function(x) ./ loading_scale, theta_guess, theta_lb, theta_ub, current_options);
+            resnorm = resnorm * loading_scale^2;  % Restore the original uptake units.
         
             if exitflag == 0
                 error("Maximum Iterations for algorithm %s reached! Terminating the solution...", ...
@@ -183,16 +197,23 @@ function [dH, dH_RMSE, theta_iso_array, theta_RMSE_array, Isotherm_struc_ref_2] 
                         current_algo);
             end
 
-            % Root Mean Squared Error
-            % RMSE = sqrt(mean(residual));   % Think about this definition more, in the denominator there should be a number      
-            residual_value = resnorm; 
-            RMSE = sqrt(residual_value/nnz(has_data));
+            % A positive exit flag can still leave theta at a nonoptimal starting value.
+            if fitted_theta_current_algo == theta_guess && resnorm > 0
+                step = eps^(1/3) * max(1, abs(theta_guess));
+                for trial = [max(theta_lb, theta_guess-step), min(theta_ub, theta_guess+step)]
+                    if sum(fit_function(trial).^2) < resnorm * (1-sqrt(eps))
+                        error('AIM:MultiplierStalled', 'The pressure multiplier stopped at its initial guess.')
+                    end
+                end
+            end
+
+            RMSE = sqrt(resnorm/nnz(has_data));
 
         catch ME1
             disp(ME1.message);
             fitted_theta_current_algo = NaN;
-            RMSE = 1e05;
-            resnorm = 1e05;
+            RMSE = Inf;
+            resnorm = Inf;
             exitflag = -2;
             % error('%s:\n%s', ME1.identifier, ME1.message);
         end
