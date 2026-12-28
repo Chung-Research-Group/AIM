@@ -63,9 +63,6 @@
       <param.user.defined.mcr.options />
       <param.target.type />
       <param.support.packages />
-      <param.web.mcr />
-      <param.package.mcr />
-      <param.no.mcr />
       <param.package.mcr.name />
       <param.no.mcr.name />
       <param.windows.command.prompt />
