@@ -38,6 +38,9 @@ has not changed since [1.0.0].
   shows how the pressure multiplier varies with temperature.
 - The **MixPred** preview shows the proposed feed fractions before
   normalization and the actual pressure range for logarithmic grids.
+- **MixPred** lets you combine manually entered components and imported
+  `.bliso` files. In **Data**, select a gas to view its equation and
+  edit its isotherm model and parameters without changing the original file.
 - The **BreakLab** preview opens and saves JSON configurations, links input
   checks to the relevant sections and displays outlet and column profiles.
 - **BreakLab** can display and export partial results when you stop a run
@@ -92,12 +95,18 @@ has not changed since [1.0.0].
 - **HeatFit** requires measurements at two or more distinct temperatures to
   estimate heat. With just one temperature, the Clausius–Clapeyron workflow
   keeps the loading fit.
+- **HeatFit** checks for pressure multipliers that stall at their initial
+  guesses. With Levenberg–Marquardt, a stalled fit could give an incorrect
+  heat of adsorption and a misleading confidence interval.
 - **HeatFit** skips empty temperature columns in the legend and keeps each
   label with its curve. In both fitting modules, **Reset** clears the curve
   and its band together.
 - **MixPred and BreakLab** handle zero partial pressures without including
   absent components in the IAST iteration. The Toth grand potential retains
   accuracy near saturation, and AIM reports pressures outside the BET domain.
+- **BreakLab** starts the column wall at the specified initial wall
+  temperature in nonisothermal simulations. Previously, the wall interior
+  started at the feed temperature even when a different value was entered.
 - **BreakLab** corrects pressure–temperature coupling, the thermal Péclet
   number and the Danckwerts inlet condition in the nonisothermal IAST and
   EDSL energy balances. Varying flow alone no longer creates a temperature
