@@ -16,7 +16,7 @@ with equal mole fractions of CH₄ and CO₂.
 
       .. image:: _static/MixPred.png
          :width: 100%
-         :alt: MixPred pressure grid and component selector beside the CH₄ and CO₂ uptake curves and the results at each pressure.
+         :alt: MixPred pressure grid and plot controls beside the CH₄ and CO₂ uptake curves and the results at each pressure.
 
       Choose **IAST** and **Log (exponents)**. Set the start to 0, the end
       to 6 and **Points** to 100. This gives 100 pressures from 1 to
@@ -24,16 +24,26 @@ with equal mole fractions of CH₄ and CO₂.
       to see both curves. The ``x_`` columns in **Results** give the
       adsorbed mole fractions.
 
-   .. tab-item:: Feed
+   .. tab-item:: Data
 
       .. image:: _static/MixPred_input.png
          :width: 100%
-         :alt: The Data table shows CH₄ and CO₂ feed fractions of 0.5 each. Selecting the CH₄ row displays its isotherm parameters below.
+         :alt: The Data tab shows the CH₄ and CO₂ feed, the selected CO₂ isotherm, its equation and four editable DS-Langmuir coefficients.
 
-      For your own mixture, use **Add isotherms** to load one compatible
-      ``.bliso`` file per gas from :doc:`isofit` or :doc:`heatfit`. Edit
-      **Feed fraction** in **Data**. If the total differs from one, check
-      the **Preview** column and select **Normalize** to apply those values.
+      You can mix imported and manually entered isotherms in the same feed.
+
+      1. Choose **Add component** to enter a gas manually. To add gases
+         from :doc:`isofit` or :doc:`heatfit` files, open **Data** and
+         choose **Import .bliso** next to the model list. Each file adds
+         one component.
+      2. In **Feed composition**, edit the component names and feed
+         fractions. If the total differs from one, check **Preview** and
+         select **Normalize** to apply the proposed fractions.
+      3. In **Isotherm specification**, select a gas and its model. Check
+         the equation and edit the **Value** column using the units shown.
+         Changing the model clears only that gas's coefficients. Editing
+         an imported gas leaves its original file unchanged.
+      4. Choose **Predict** to update the results.
 
    .. tab-item:: Save results
 

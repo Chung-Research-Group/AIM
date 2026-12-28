@@ -1,5 +1,5 @@
 classdef MixPredPreview < AIMModulePreview
-    %MIXPREDPREVIEW Inspect pure-component isotherms before mixture prediction.
+    %MIXPREDPREVIEW Enter or import pure-component isotherms for mixture prediction.
     properties (SetAccess = private)
         Parameters = zeros(9,0)
     end
@@ -31,7 +31,7 @@ classdef MixPredPreview < AIMModulePreview
             ui.Values.Data = [];
             ui.Values.ColumnName = {};
             app.Parameters = zeros(9,0);
-            ui.Components.Data = cell(0,5);
+            ui.Components.Data = cell(0,4);
             ui.Method.Value = 'IAST';
             ui.Spacing.Value = 'Linear';
             ui.Start.Value = 1;
@@ -45,8 +45,8 @@ classdef MixPredPreview < AIMModulePreview
             end
             ui.Views.SelectedTab = ui.DataTab;
             ui.Results.SelectedTab = ui.MessageTab;
-            ui.Messages.Value = {'Import at least two .bliso files or try CH4 and CO2 from Section 8.2.'};
-            app.refresh_components();
+            ui.Messages.Value = {'Add components manually, import .bliso files or try the CH4 and CO2 example.'};
+            app.refresh_components(1);
             app.Dirty = false;
         end
 
@@ -56,14 +56,14 @@ classdef MixPredPreview < AIMModulePreview
             data = app.UI.Components.Data;
             params = app.Parameters;
             if nargin>2 && replace
-                data = cell(0,5);
+                data = cell(0,4);
                 params = zeros(9,0);
             end
             count = size(data,1);
             params = [params, zeros(9,numel(files))];
-            data = [data; cell(numel(files),5)];
+            data = [data; cell(numel(files),4)];
             for k = 1:numel(files)
-                [p,model] = aim.io.read_bliso(files{k});
+                p = aim.io.read_bliso(files{k});
                 [~,name,ext] = fileparts(files{k});
                 if any(strcmpi(name,data(1:count+k-1,1)))
                     error('AIM:DuplicateComponent','Rename the existing %s component before adding it again.',name)
@@ -71,7 +71,7 @@ classdef MixPredPreview < AIMModulePreview
                 p(8:9) = 0;
                 p(isnan(p)) = 0;
                 params(:,count+k) = p;
-                data(count+k,:) = {name,model,1,1,[name ext]};
+                data(count+k,:) = {name,[name ext],1,1};
             end
             if count==0
                 data(:,3) = {1/size(data,1)};
@@ -79,7 +79,7 @@ classdef MixPredPreview < AIMModulePreview
             app.UI.Components.Data = data;
             app.Parameters = params;
             app.UI.Views.SelectedTab = app.UI.DataTab;
-            app.refresh_components();
+            app.refresh_components(count+1);
         end
 
         function run(app)
@@ -200,21 +200,20 @@ classdef MixPredPreview < AIMModulePreview
         function make_controls(app)
             ui = app.UI;
             ui.Export.Text = 'Save results...';
-            ui.Pinned.RowHeight = {30,23,30,45};
+            ui.Pinned.RowHeight = {30};
             ui.Method = app.input(ui.Pinned,'Mixture model','dropdown','Items',{'IAST','Extended Langmuir'});
-            uilabel(ui.Pinned,'Text','Component isotherm','FontWeight','bold','FontSize',15);
-            ui.Selected = uidropdown(ui.Pinned,'ValueChangedFcn',@(~,~) app.inspect());
-            ui.Equation = uilabel(ui.Pinned,'Text','','FontSize',13,'HorizontalAlignment','center');
+            aim.ui.pin(ui.Pinned);
             left = ui.Inputs;
-            left.RowHeight = {23,30,29,22,25,27,27,27,27,23,23,53};
-            uilabel(left,'Text','Data','FontSize',15,'FontWeight','bold');
+            left.RowHeight = {29,30,29,25,27,27,27,27,23,23,100};
             row = aim.ui.make_grid(left,{'1x'},{'1x','1x'});
-            ui.Import = uibutton(row,'Text','Add isotherms...','ButtonPushedFcn',@(~,~) app.import_files(false));
+            uilabel(row,'Text','Data','FontSize',15,'FontWeight','bold');
             ui.Example = uibutton(row,'Text','Try example','ButtonPushedFcn',@(~,~) app.import_files(true));
             row = aim.ui.make_grid(left,{'1x'},{'1x','1x'});
+            ui.Add = uibutton(row,'Text','Add component','ButtonPushedFcn',@(~,~) app.add_component());
             ui.Remove = uibutton(row,'Text','Remove selected','ButtonPushedFcn',@(~,~) app.remove());
+            row = aim.ui.make_grid(left,{'1x'},{'1x','1x'});
+            ui.Total = uilabel(row,'Text','','FontWeight','bold');
             ui.Normalize = uibutton(row,'Text','Normalize','ButtonPushedFcn',@(~,~) app.normalize());
-            ui.Total = uilabel(left,'Text','','FontWeight','bold');
             uilabel(left,'Text','Pressure grid','FontSize',15,'FontWeight','bold');
             ui.Spacing = app.input(left,'Spacing','dropdown','Items',{'Linear','Log (exponents)'});
             ui.Start = app.input(left,'Start (Pa)','numeric');
@@ -228,17 +227,35 @@ classdef MixPredPreview < AIMModulePreview
             for k = 1:numel(controls)
                 controls{k}.ValueChangedFcn = @(~,~) app.changed();
             end
-            panel = app.tab(ui.Views,'Data',{36,'1x'});
+
+            ui.Main.RowHeight = {'2x','1x'};
+            panel = app.tab(ui.Views,'Data',{18,'1x',18,30,60,'1x'});
+            panel.Padding = [6 2 6 2];
+            panel.RowSpacing = 3;
             ui.DataTab = panel.Parent;
-            uilabel(panel,'Text',['Edit names and feed mole fractions here. The preview column shows the normalized ' ...
-                'fractions. Press Normalize to apply them before predicting.'],'WordWrap','on');
-            ui.Components = uitable(panel,'ColumnName',{'Component','Isotherm','Feed fraction','Preview','Source'}, ...
-                'ColumnEditable',[true false true false false],'ColumnWidth',{'2x','3x','2x','2x','2x'}, ...
+            uilabel(panel,'Text','Feed composition','FontSize',14,'FontWeight','bold');
+            ui.Components = uitable(panel,'RowName',{},'ColumnName',{'Component name','Source','Feed fraction','Preview'}, ...
+                'ColumnEditable',[true false true false],'ColumnWidth',{'5x','6x','4x','4x'}, ...
+                'ColumnFormat',{'char','char','numeric','shortG'}, ...
+                'Tooltip','Edit component names and feed fractions here. Select a row to edit its isotherm below.', ...
                 'CellEditCallback',@(~,event) app.edit(event),'CellSelectionCallback',@(~,event) app.select(event));
+
+            uilabel(panel,'Text','Isotherm specification','FontSize',14,'FontWeight','bold');
+            row = aim.ui.make_grid(panel,{'1x'},{'1x','2x',123});
+            ui.Selected = uidropdown(row,'Tooltip','Select a component from the feed.', ...
+                'ValueChangedFcn',@(~,~) app.inspect());
+            ui.Model = uidropdown(row,'Items',aim.isotherm_models(), ...
+                'Tooltip','Changing the model clears the parameters for this component.', ...
+                'ValueChangedFcn',@(model,~) app.set_model(ui.Selected.ValueIndex,model.ValueIndex));
+            ui.Import = uibutton(row,'Text','Import .bliso...','Tooltip','Add one or more components from .bliso files.', ...
+                'ButtonPushedFcn',@(~,~) app.import_files(false));
+            ui.Equation = uilabel(panel,'Text','','FontSize',13,'HorizontalAlignment','center');
+            ui.Inspect = uitable(panel,'RowName',{},'ColumnName',{'Parameter','Value','Unit','Meaning'}, ...
+                'ColumnWidth',{'1x','1x','1x','2x'},'ColumnEditable',[false true false false], ...
+                'ColumnFormat',{'char','longG','char','char'},'CellEditCallback',@(~,event) app.edit_parameter(event));
+
             ui.Uptake = app.plot_tab('Mixture uptake',false);
             ui.Fractions = app.plot_tab('Adsorbed mole fractions',false);
-            ui.Inspect = uitable(app.tab(ui.Results,'Parameters',{'1x'}),'RowName',{}, ...
-                'ColumnName',{'Component','Parameter','Value','Unit'},'ColumnWidth',{'1x','1x','1x','1x'});
             ui.Values = uitable(app.tab(ui.Results,'Results',{'1x'}));
             app.UI = ui;
         end
@@ -262,24 +279,81 @@ classdef MixPredPreview < AIMModulePreview
             end
         end
 
+        function add_component(app)
+            ui = app.UI;
+            k = size(app.Parameters,2)+1;
+            number = k;
+            name = sprintf('Gas %d',number);
+            while any(strcmpi(name,ui.Components.Data(:,1)))
+                number = number+1;
+                name = sprintf('Gas %d',number);
+            end
+            ui.Components.Data(k,:) = {name,'Manual',1,1};
+            ui.Views.SelectedTab = ui.DataTab;
+            app.set_model(k,1);
+        end
+
+        function set_model(app,k,index)
+            if k<=size(app.Parameters,2) && app.Parameters(1,k)==index
+                return
+            end
+            info = iso_params_parsing(app.UI.Model.Items{index},[]);
+            % Leave required values blank. Both solvers need zeros in unused rows.
+            app.Parameters(:,k) = zeros(9,1);
+            app.Parameters(1,k) = index;
+            app.Parameters(2:info.num_params+1,k) = NaN;
+            app.mark_edited(k);
+            app.refresh_components(k);
+        end
+
+        function edit_parameter(app,event)
+            ui = app.UI;
+            k = ui.Selected.ValueIndex;
+            value = event.NewData;
+            if ~isempty(event.Error) || ~isnumeric(value) || ~isscalar(value) || ~isreal(value) || ~isfinite(value)
+                app.inspect();
+                app.status('Enter a finite real number for the isotherm parameter.',ui.red);
+                return
+            end
+            row = event.Indices(1)+1;
+            if app.Parameters(row,k)~=value
+                app.Parameters(row,k) = value;
+                app.mark_edited(k);
+                app.changed();
+            end
+        end
+
+        function mark_edited(app,k)
+            source = app.UI.Components.Data{k,2};
+            if endsWith(source,'.bliso','IgnoreCase',true)
+                app.UI.Components.Data{k,2} = [source ' (edited)'];
+            end
+        end
+
         function edit(app, event)
             ui = app.UI;
-            names = ui.Components.Data(:,1);
-            y = cell2mat(ui.Components.Data(:,3));
-            if any(strlength(strip(string(names)))==0) || numel(unique(lower(string(names))))<numel(names) ...
-                    || any(~isfinite(y) | y<0)
-                ui.Components.Data{event.Indices(1),event.Indices(2)} = event.PreviousData;
+            k = event.Indices(1);
+            column = event.Indices(2);
+            value = ui.Components.Data{k,column};
+            if column==1
+                name = strtrim(char(value));
+                ui.Components.Data{k,1} = name;
+                valid = ~isempty(name) && nnz(strcmpi(name,ui.Components.Data(:,1)))==1;
+            else
+                valid = isnumeric(value) && isscalar(value) && isreal(value) && isfinite(value) && value>=0;
+            end
+            if ~valid
+                ui.Components.Data{k,column} = event.PreviousData;
                 app.status('Use unique component names and finite nonnegative fractions.',ui.red);
                 return
             end
-            app.refresh_components();
+            app.refresh_components(k);
         end
 
         function select(app,event)
             if ~isempty(event.Indices) && ~isempty(app.Parameters)
                 app.UI.Selected.ValueIndex = event.Indices(1,1);
                 app.inspect();
-                app.UI.Results.SelectedTab = app.UI.Inspect.Parent.Parent;
             end
         end
 
@@ -304,7 +378,8 @@ classdef MixPredPreview < AIMModulePreview
             k = app.UI.Selected.ValueIndex;
             app.Parameters(:,k) = [];
             app.UI.Components.Data(k,:) = [];
-            app.refresh_components();
+            app.UI.Views.SelectedTab = app.UI.DataTab;
+            app.refresh_components(k);
         end
 
         function normalize(app)
@@ -312,15 +387,17 @@ classdef MixPredPreview < AIMModulePreview
             app.changed();
         end
 
-        function refresh_components(app)
+        function refresh_components(app,k)
             ui = app.UI;
             if isempty(app.Parameters)
                 ui.Selected.Items = {'Add a component'};
             else
                 ui.Selected.Items = ui.Components.Data(:,1)';
+                ui.Selected.ValueIndex = min(k,size(app.Parameters,2));
             end
             ui.Remove.Enable = ~isempty(app.Parameters);
             ui.Selected.Enable = ~isempty(app.Parameters);
+            ui.Model.Enable = ~isempty(app.Parameters);
             app.inspect();
             app.changed();
         end
@@ -329,27 +406,55 @@ classdef MixPredPreview < AIMModulePreview
             ui = app.UI;
             if isempty(app.Parameters)
                 ui.Equation.Interpreter = 'none';
-                ui.Equation.Text = 'Import a .bliso file to see its equation.';
-                ui.Pinned.RowHeight{4} = 40;
-                ui.Inspect.Data = {};
+                ui.Equation.Text = 'Add or import a component.';
+                ui.Model.ValueIndex = 1;
+                ui.Inspect.Data = cell(0,4);
             else
                 k = ui.Selected.ValueIndex;
-                model = ui.Components.Data{k,2};
-                [names,units,~,formula,height] = aim.fit.isofit_parameters(model,'Pa','mol/kg');
+                if isempty(ui.Components.Selection) || ui.Components.Selection(1,1)~=k
+                    ui.Components.Selection = [k 1];
+                    scroll(ui.Components,'row',k);
+                end
+                ui.Model.ValueIndex = app.Parameters(1,k);
+                [names,units,meaning,formula] = aim.fit.isofit_parameters(ui.Model.Value,'Pa','mol/kg');
                 ui.Equation.Text = formula;
                 ui.Equation.Interpreter = 'latex';
-                ui.Pinned.RowHeight{4} = height;
                 n = numel(names);
-                estimates = arrayfun(@aim.ui.result_text,app.Parameters(2:n+1,k),'UniformOutput',false);
-                ui.Inspect.Data = [repmat({ui.Selected.Value},n,1),names,estimates,units];
+                values = app.Parameters(2:n+1,k);
+                cells = num2cell(values);
+                cells(isnan(values)) = {[]};
+                ui.Inspect.Data = [names,cells,units,meaning];
             end
-            aim.ui.pin(ui.Pinned);
         end
 
         function inputs = mixture_inputs(app)
             ui = app.UI;
-            inputs = {app.Parameters,ui.Components.Data(:,1:3),ui.Method.Value, ...
+            inputs = {app.Parameters,ui.Components.Data(:,[1 3]),ui.Method.Value, ...
                 ui.Spacing.Value,ui.Start.Value,ui.End.Value,ui.Count.Value};
+        end
+
+        function issue = parameter_issue(app)
+            issue = '';
+            data = app.UI.Components.Data;
+            models = app.UI.Model.Items;
+            for k = 1:size(data,1)
+                info = iso_params_parsing(models{app.Parameters(1,k)},[]);
+                for j = 1:info.num_params
+                    name = info.name_params{j};
+                    value = app.Parameters(j+1,k);
+                    if ~isreal(value) || ~isfinite(value)
+                        requirement = 'a finite value';
+                    elseif value<=0 && (startsWith(name,'n') || strcmp(name,'q_sat') || strcmp(name,'b'))
+                        requirement = 'a positive value';
+                    elseif value<0 && ~strcmp(name,'theta')
+                        requirement = 'a nonnegative value';
+                    else
+                        continue
+                    end
+                    issue = sprintf('In Data, enter %s for %s (%s).',requirement,name,data{k,1});
+                    return
+                end
+            end
         end
 
         function changed(app)
@@ -381,8 +486,11 @@ classdef MixPredPreview < AIMModulePreview
                 set(findobj(ui.End.Parent,'Type','uilabel'),'Text','End (Pa)');
             end
             ui.Range.Text = sprintf('%g to %g Pa   |   %d points',first,last,ui.Count.Value);
-            if n<2
-                app.status('Add at least two isotherms to predict a mixture.',ui.muted);
+            issue = app.parameter_issue();
+            if ~isempty(issue)
+                app.status(issue,ui.red);
+            elseif n<2
+                app.status('Add at least two components to predict a mixture.',ui.muted);
             elseif ~isfinite(total) || total<=0
                 app.status('Enter a positive feed total.',ui.red);
             elseif abs(total-1)>1e-10
