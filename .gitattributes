@@ -2,8 +2,10 @@
 # Keep trailing-space checks enabled without treating CR as a trailing space.
 AIM_Build.prj whitespace=cr-at-eol
 src/Adsorption_Breakthrough_case.m whitespace=cr-at-eol
+src/Default_Input_Parameters.m whitespace=cr-at-eol
 src/Isotherm_fitting.m whitespace=cr-at-eol
 src/isotherm_fit_opt.m whitespace=cr-at-eol
 src/Isotherm_fitting_diffT.m whitespace=cr-at-eol
 src/parse_aif.m whitespace=cr-at-eol
+src/ProcessInputParameters.m whitespace=cr-at-eol
 src/Virial_fitting.m whitespace=cr-at-eol

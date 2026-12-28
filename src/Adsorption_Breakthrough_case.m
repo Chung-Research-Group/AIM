@@ -30,6 +30,7 @@ function [solution, completed, checkpoint] = Adsorption_Breakthrough_case(parame
     v_0 = params(7)         ;
     q_s0 = params(8)        ;
     P_0 = params(14)        ;
+    T_wall = params(15);
     dia_in = params(16)     ;
     MW_1 = params(19)       ;
     MW_2 = params(20)       ;
@@ -95,9 +96,9 @@ function [solution, completed, checkpoint] = Adsorption_Breakthrough_case(parame
     % Gas Temperature
     x0(10*N+21:11*N+22) = T_0/T_0;
 
-    % Wall Temperature
+    % The wall starts at T_wall inside the column. Both ends stay at ambient.
     x0(11*N+23:12*N+24) = T_amb/T_0;
-    x0(11*N+24:12*N+23) = T_0/T_0;
+    x0(11*N+24:12*N+23) = T_wall/T_0;
  %
     %% Function Alias for isothermal/nonisothermal calculations
     switch calc_type

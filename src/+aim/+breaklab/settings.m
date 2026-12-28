@@ -21,7 +21,7 @@ function [rows,sections] = settings(s)
         'Adsorbent properties' 'Bed porosity'             'ColBed'  9 '1'        false
         'Adsorbent properties' 'Particle porosity'        'ColBed' 10 '1'        false
         'Adsorbent properties' 'Solid heat capacity'      'ColBed' 11 'J/kg/K'   true
-        'Thermal properties'   'Wall temperature'         'ColBed'  4 'K'        true
+        'Thermal properties'   'Initial wall temperature' 'ColBed'  4 'K'        true
         'Thermal properties'   'Inside heat transfer'     'ColBed' 12 'W/m²/K'   true
         'Thermal properties'   'Wall conductivity'        'ColBed' 13 'W/m/K'    true
         'Thermal properties'   'Wall density'             'ColBed' 14 'kg/m³'    true

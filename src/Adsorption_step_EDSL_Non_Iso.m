@@ -13,7 +13,6 @@ function derivatives = Adsorption_step_EDSL_Non_Iso(~, state_vars, Params, isoth
     D_m     = Params(12) 		  ;
     K_z     = Params(13) 		  ;
     P_0     = Params(14) 		  ;
-    T_wall  = Params(15) 	      ;
     r_in    = Params(16)       ;
     P_inlet = Params(18) 	  ;
     MW_1    = Params(19)  	      ;
