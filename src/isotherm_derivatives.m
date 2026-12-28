@@ -144,7 +144,7 @@ function [G, dqdlogP] = isotherm_derivatives(isotherm_model, params, pressure)
             K = params(2);
             C = params(3);
             n = params(4);
-            [layers, dC, dn, dx] = layer_derivatives(K.*P, C, n);
+            [layers, dC, dn, dx] = aim.fit.isotherm_layers(K.*P, C, n);
             G = [layers, m.*P.*dx, m.*dC, m.*dn];
             dqdlogP = K.*G(:,2);
 
@@ -161,7 +161,7 @@ function [G, dqdlogP] = isotherm_derivatives(isotherm_model, params, pressure)
                 dqdlogP = zeros(size(pressure));
                 return
             end
-            [first, dK, dbeta, dx] = layer_derivatives(P, K_f, beta);
+            [first, dK, dbeta, dx] = aim.fit.isotherm_layers(P, K_f, beta);
             den = 1 + K_mu.*P.^alpha;
             second = K_mu.*P.^alpha ./ den;
             G(:,1) = f.*first + (1-f).*second;
@@ -182,39 +182,4 @@ function [G, dqdlogP] = isotherm_derivatives(isotherm_model, params, pressure)
             error('Invalid isotherm model: %s', isotherm_model);
     end
     dqdlogP = reshape(dqdlogP, size(pressure));
-end
-
-function [loading, dC, dn, dx] = layer_derivatives(x, C, n)
-    %% Common layer term in the Klotz and Do-Do equations
-    % S = x + ... + x^n, continued to real n as x*(x^n-1)/(x-1).
-    % The loading is the occupied fraction C*S/(1+C*S) times dlog(S)/dlog(x).
-    t = log(x);
-    S = x.*expm1(n.*t) ./ (x-1);
-    dSdn = x.^(n+1).*t ./ (x-1);
-    [a, da] = log_slope(t);
-    [b, db] = log_slope(n.*t);
-    slope = 1 + n.*b - a;
-    den = 1 + C.*S;
-    fraction = C.*S ./ den;
-    loading = fraction.*slope;
-    dC = S.*slope ./ den.^2;
-    dn = C.*dSdn.*slope ./ den.^2 + fraction.*(b + n.*t.*db);
-    dx = (loading.*slope./den + fraction.*(n^2.*db-da)) ./ x;
-    if n > 0
-        loading(x == 0) = 0;
-        dC(x == 0) = 0;
-        dn(x == 0) = 0;
-        dx(x == 0) = C;
-    end
-end
-
-function [g, dg] = log_slope(t)
-    % g = d/dt log((exp(t)-1)/t). Use the series close to saturation
-    % where the two terms of each expression nearly cancel.
-    g = -1 ./ expm1(-t) - 1 ./ t;
-    dg = 1 ./ t.^2 - 1 ./ (2.*sinh(t./2)).^2;
-    small = abs(t) < 0.01;
-    z = t(small);
-    g(small) = 0.5 + z./12 - z.^3./720 + z.^5./30240;
-    dg(small) = 1/12 - z.^2./240 + z.^4./6048;
 end

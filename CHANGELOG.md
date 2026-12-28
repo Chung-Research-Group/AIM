@@ -23,6 +23,29 @@ has not changed since [1.0.0].
 
 ### Added
 
+- The AIM launcher opens each workspace in one click. Load an example,
+  reopen recent input files from this session or access the documentation,
+  tutorials and paper citation. Closing the launcher leaves open modules running.
+- [Source previews](README.md#run-from-source) for all four modules place
+  setup, results and export controls in one window. Run the previews from
+  MATLAB with the examples included in the repository.
+- All four previews retain the displayed results after edits and
+  warn when results and exports refer to earlier inputs.
+- **MixPred** and **BreakLab** previews let you choose the results and gases
+  to save in CSV, TXT or XLSX. MixPred also retains `.blmix` export.
+- **IsoFit** and **HeatFit** previews show model equations, residuals,
+  parameter estimates, standard errors and model comparisons. HeatFit also
+  shows how the pressure multiplier varies with temperature.
+- The **MixPred** preview shows the proposed feed fractions before
+  normalization and the actual pressure range for logarithmic grids.
+- **MixPred** lets you combine manually entered components and imported
+  `.bliso` files. In **Data**, select a gas to view its equation and
+  edit its isotherm model and parameters without changing the original file.
+- The **BreakLab** preview opens and saves JSON configurations, links input
+  checks to the relevant sections and displays outlet and column profiles.
+- **BreakLab** can display and export partial results when you stop a run
+  or the solver returns early. Use **Resume** after a manual stop to
+  continue in the same window with the original inputs.
 - **IsoFit** shows a 95% pointwise confidence band for the fitted mean loading
   at each measured pressure. Older fits still display their curves. Refit
   the data to see the band.
@@ -39,6 +62,16 @@ has not changed since [1.0.0].
 
 ### Changed
 
+- Running or building AIM from source now requires MATLAB R2025a or newer.
+  Use MATLAB Compiler R2025b to create a Windows installer that downloads
+  MATLAB Runtime R2025b during installation.
+- The four workspaces show results to four or five decimal places and use
+  scientific notation for small values. Exports use the full-precision data.
+- **IsoFit** now requires a saturation pressure or an explicit relative
+  pressure basis for Dubinin–Astakhov, Klotz and Do–Do. Auto skips those
+  three models when the pressure scale is missing or out of range.
+  Scripts using `Isotherm_fitting` with normalized data should pass 1 as
+  the saturation pressure.
 - **IsoFit** calculates standard errors at the selected solution, including
   in Auto and MultiStart runs. It uses analytical derivatives for all 13
   models and a scaled QR factorisation of the weighted Jacobian, saving
@@ -55,18 +88,33 @@ has not changed since [1.0.0].
 
 ### Fixed
 
+- **IsoFit** evaluates the Klotz and Do–Do layer equations and their
+  derivatives at their finite limits, including Do–Do at saturation.
+- AIF imports keep scientific notation such as `1e-04` in one column.
+  Previously, the exponent could be read as the next measurement.
 - **IsoFit and HeatFit** warn and omit the band when the Jacobian is rank
   deficient or too few observations remain to estimate the residual variance.
   The fitted curve remains available.
 - **HeatFit** requires measurements at two or more distinct temperatures to
   estimate heat. With just one temperature, the Clausius–Clapeyron workflow
   keeps the loading fit.
+- **HeatFit** checks for pressure multipliers that stall at their initial
+  guesses. With Levenberg–Marquardt, a stalled fit could give an incorrect
+  heat of adsorption and a misleading confidence interval.
 - **HeatFit** skips empty temperature columns in the legend and keeps each
   label with its curve. In both fitting modules, **Reset** clears the curve
   and its band together.
 - **MixPred and BreakLab** handle zero partial pressures without including
   absent components in the IAST iteration. The Toth grand potential retains
   accuracy near saturation, and AIM reports pressures outside the BET domain.
+- **BreakLab** keeps the last results available for export when input
+  validation prevents a run. Restoring the inputs of a manually stopped
+  simulation also restores the **Resume** option.
+- **BreakLab** rejects negative dual-site capacities and affinities and
+  negative `c` values for Quadratic and BET isotherms before simulation.
+- **BreakLab** starts the column wall at the specified initial wall
+  temperature in nonisothermal simulations. Previously, the wall interior
+  started at the feed temperature even when a different value was entered.
 - **BreakLab** corrects pressure–temperature coupling, the thermal Péclet
   number and the Danckwerts inlet condition in the nonisothermal IAST and
   EDSL energy balances. Varying flow alone no longer creates a temperature

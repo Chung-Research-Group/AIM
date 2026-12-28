@@ -53,8 +53,21 @@ html[data-theme="dark"] h1 {
 }
 
 .sd-card-title {
-  color: var(--aim-blue);
+  color: var(--pst-color-primary);
   font-weight: 720;
+}
+
+.sd-tab-content > a.image-reference {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto 0.875rem;
+  cursor: zoom-in;
+}
+
+.sd-tab-content > a.image-reference img {
+  display: block;
+  border: 1px solid var(--pst-color-border);
 }
 
 .responsive-video {

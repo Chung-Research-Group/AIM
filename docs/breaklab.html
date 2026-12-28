@@ -32,9 +32,10 @@
 
     <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
-    <link rel="stylesheet" type="text/css" href="_static/aim.css?v=d2d31c14" />
+    <link rel="stylesheet" type="text/css" href="_static/aim.css?v=bfeae38e" />
 
   <!-- So that users can add custom icons -->
+  <script src="_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
   <!-- Pre-loaded scripts that we'll load fully later -->
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf" />
@@ -157,7 +158,7 @@
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="modules.html">
-    Module workflow
+    Module previews
   </a>
 </li>
 
@@ -294,7 +295,7 @@
 
 
       <dialog id="pst-primary-sidebar-modal"></dialog>
-      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
 
 
 
@@ -332,7 +333,7 @@
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="modules.html">
-    Module workflow
+    Module previews
   </a>
 </li>
 
@@ -423,15 +424,6 @@
 
   </div>
 
-    <div class="sidebar-primary-items__start sidebar-primary__section">
-        <div class="sidebar-primary-item">
-<nav class="bd-docs-nav bd-links"
-     aria-label="Section Navigation">
-  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
-  <div class="bd-toc-item navbar-nav"></div>
-</nav></div>
-    </div>
-
 
   <div class="sidebar-primary-items__end sidebar-primary__section">
       <div class="sidebar-primary-item">
@@ -486,15 +478,52 @@
 
   <section id="breaklab">
 <h1>BreakLab<a class="headerlink" href="#breaklab" title="Link to this heading">#</a></h1>
-<p><strong>BreakLab</strong> is the module for isothermal/non-isothermal multicomponent fixed bed breakthrough simulation for up to 5 components (1 non-adsorbing, 4
-adsorbing components).
-<strong>BreakLab</strong> GUI is shown below:</p>
-<a class="reference internal image-reference" href="_images/BreakLab.png"><img alt="BreakLab_logo" class="align-center" src="_images/BreakLab.png" style="width: 1000px;" />
+<p><strong>BreakLab</strong> simulates isothermal or nonisothermal breakthrough in a fixed
+bed with one carrier gas and up to four adsorbing gases. Choose <strong>CO2 / CH4 / He</strong>
+and select <strong>Try example</strong> to load the isothermal case shown here.</p>
+<div class="sd-tab-set docutils">
+<input checked="checked" id="sd-tab-item-0" name="sd-tab-set-0" type="radio">
+<label class="sd-tab-label" for="sd-tab-item-0">
+Breakthrough</label><div class="sd-tab-content docutils">
+<a class="reference internal image-reference" href="_images/BreakLab.png"><img alt="Breakthrough curves showing normalized outlet mole fractions over 1,500 seconds. The Results table below shows the corresponding values for He, CO₂ and CH₄." src="_images/BreakLab.png" style="width: 100%;" />
 </a>
-<hr class="docutils" />
-<p>The isotherm fitting results from <strong>IsoFit</strong> and <strong>HeatFit</strong> for different components can be directly loaded into <strong>BreakLab</strong> module.</p>
-<p>Watch how to use <strong>BreakLab</strong> <a class="reference internal" href="tutorials.html#breaklab-label"><span class="std std-ref">here</span></a></p>
-<p>The mathematical model implemented in BreakLab and the required properties and parameters for breakthrough simulation are summarized below.</p>
+<p>Select <strong>Run</strong>. In <strong>Breakthrough</strong>, choose <strong>Normalized mole fractions</strong>
+and <strong>At the outlet</strong>. CH₄ reaches the outlet before CO₂ in this case.
+The <strong>Results</strong> table follows the plot. To inspect a profile along
+the bed, switch to <strong>Across the column</strong> and move the time slider.</p>
+</div>
+<input id="sd-tab-item-1" name="sd-tab-set-0" type="radio">
+<label class="sd-tab-label" for="sd-tab-item-1">
+Input</label><div class="sd-tab-content docutils">
+<a class="reference internal image-reference" href="_images/BreakLab_input.png"><img alt="BreakLab Input tab with Adsorption isotherms selected, CO₂ parameters on the right and the current settings in Overview." src="_images/BreakLab_input.png" style="width: 100%;" />
+</a>
+<p>Choose a row in <strong>Input sections</strong> to edit its settings on the right.
+Under <strong>Adsorption isotherms</strong>, select a gas and use <strong>Import .bliso</strong>
+to load a compatible fit from <a class="reference internal" href="isofit.html"><span class="doc">IsoFit</span></a> or <a class="reference internal" href="heatfit.html"><span class="doc">HeatFit</span></a>.
+Set the duration under <strong>Numerical settings</strong>. Select <strong>Validate inputs</strong>
+and check <strong>Overview</strong> or follow the issues listed in <strong>Validation</strong>.</p>
+<p>Single-site capacities, affinities and model exponents must be positive.
+Dual-site capacities and affinities can be zero for an unused site.
+The Quadratic and BET coefficients <code class="docutils literal notranslate"><span class="pre">c</span></code> must be nonnegative. The Temkin
+parameter <code class="docutils literal notranslate"><span class="pre">theta</span></code> can have either sign.</p>
+</div>
+<input id="sd-tab-item-2" name="sd-tab-set-0" type="radio">
+<label class="sd-tab-label" for="sd-tab-item-2">
+Save results</label><div class="sd-tab-content docutils">
+<a class="reference internal image-reference" href="_images/BreakLab_save.png"><img alt="Save BreakLab results dialog with normalized mole fractions selected for all three gases and CSV as the file format." class="align-center" src="_images/BreakLab_save.png" style="width: 480px;" />
+</a>
+<p>Select <strong>Save results</strong> and choose CSV, Excel or tab-delimited text.
+Under <strong>Contents</strong>, choose <strong>Displayed results table</strong> to save just the
+rows and units shown in <strong>Results</strong>. Choosing a variable such as
+<strong>Normalized mole fractions</strong> saves all recorded times and column nodes
+for the selected gases.</p>
+</div>
+</div>
+<p>If <strong>Run</strong> finds invalid inputs, BreakLab keeps the previous results available
+for inspection and export. A new simulation replaces them once validation
+passes. If you stopped a run manually, restore all its inputs to enable
+<strong>Resume</strong> and continue from the saved state. See the
+<a class="reference internal" href="tutorials.html#breaklab-label"><span class="std std-ref">BreakLab video tutorial</span></a> for the original interface.</p>
 <section id="mathematical-model">
 <h2>Mathematical Model<a class="headerlink" href="#mathematical-model" title="Link to this heading">#</a></h2>
 <p>The mathematical model of BreakLab is based on the following assumptions:</p>
@@ -694,37 +723,44 @@ for spatial discretization of the above PDEs. Spatial discretization yields ordi
 <td><p><span class="math notranslate nohighlight">\(W/m^{2}/K\)</span></p></td>
 <td><p>For running adiabatic breakthrough simulations specify this equal to <span class="math notranslate nohighlight">\(0.0\)</span>.</p></td>
 </tr>
-<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(*T_{a}\)</span></p></td>
-<td><p>Temperature of surrooundings</p></td>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(*T_{wall}(z,0)\)</span></p></td>
+<td><p>Initial wall temperature</p></td>
 <td><p><span class="math notranslate nohighlight">\(K\)</span></p></td>
-<td><p><span class="math notranslate nohighlight">\(-\)</span></p></td>
+<td><p>Sets the initial temperature inside the column wall. During a nonisothermal
+simulation, the wall exchanges heat with the gas and the surroundings.
+Resuming a stopped run restores the saved wall temperature profile.</p></td>
 </tr>
-<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(\rho_{b,ads}\)</span></p></td>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(*T_{a}\)</span></p></td>
+<td><p>Ambient temperature</p></td>
+<td><p><span class="math notranslate nohighlight">\(K\)</span></p></td>
+<td><p>Both ends of the wall stay at this temperature.</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(\rho_{b,ads}\)</span></p></td>
 <td><p>Bulk density of adsobent</p></td>
 <td><p><span class="math notranslate nohighlight">\(kg/m^3\)</span></p></td>
 <td><p><span class="math notranslate nohighlight">\(-\)</span></p></td>
 </tr>
-<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(D_{p}\)</span></p></td>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(D_{p}\)</span></p></td>
 <td><p>Diameter of adsorbent particles</p></td>
 <td><p><span class="math notranslate nohighlight">\(m\)</span></p></td>
 <td><p><span class="math notranslate nohighlight">\(-\)</span></p></td>
 </tr>
-<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(\varepsilon_{b}\)</span></p></td>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(\varepsilon_{b}\)</span></p></td>
 <td><p>Bulk porosity of adsorbent bed</p></td>
 <td><p><span class="math notranslate nohighlight">\(-\)</span></p></td>
 <td><p><span class="math notranslate nohighlight">\(-\)</span></p></td>
 </tr>
-<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(\varepsilon_{p}\)</span></p></td>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(\varepsilon_{p}\)</span></p></td>
 <td><p>Particle porosity of adsorbent particles</p></td>
 <td><p><span class="math notranslate nohighlight">\(-\)</span></p></td>
 <td><p>In case of not knowing the particle porosity specify this as <span class="math notranslate nohighlight">\(0.0\)</span>. In such case, BreakLab will assume bulk porosity <span class="math notranslate nohighlight">\(\varepsilon_{b}\)</span> is equal to total porosity <span class="math notranslate nohighlight">\(\varepsilon_{t}\)</span>.</p></td>
 </tr>
-<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(*C_{p,ads}\)</span></p></td>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(*C_{p,ads}\)</span></p></td>
 <td><p>Specific heat capacity of adsorbent</p></td>
 <td><p><span class="math notranslate nohighlight">\(J/kg/K\)</span></p></td>
 <td><p><span class="math notranslate nohighlight">\(-\)</span></p></td>
 </tr>
-<tr class="row-odd"><td><p><strong>Isotherm model parameters</strong></p></td>
+<tr class="row-even"><td><p><strong>Isotherm model parameters</strong></p></td>
 <td><p>Isotherm parameters for the chosen isotherm model</p></td>
 <td><p><span class="math notranslate nohighlight">\(-\)</span></p></td>
 <td><p>Need to provide this for each component except for carrier gas. </p>
@@ -733,17 +769,17 @@ for spatial discretization of the above PDEs. Spatial discretization yields ordi
 <p>given component obtained from IsoFit or HeatFit can be imported as well.</p>
 </td>
 </tr>
-<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(*\Delta H_{ads, i}\)</span></p></td>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(*\Delta H_{ads, i}\)</span></p></td>
 <td><p>Heat of adsorption of component <span class="math notranslate nohighlight">\(i\)</span></p></td>
 <td><p><span class="math notranslate nohighlight">\(kJ/mol\)</span></p></td>
 <td><p><span class="math notranslate nohighlight">\(-\)</span></p></td>
 </tr>
-<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(*T_{ref}\)</span></p></td>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(*T_{ref}\)</span></p></td>
 <td><p>Reference temperature at which isotherm parameters are obtained.</p></td>
 <td><p><span class="math notranslate nohighlight">\(K\)</span></p></td>
 <td><p><span class="math notranslate nohighlight">\(-\)</span></p></td>
 </tr>
-<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(k_{i}\)</span></p></td>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(k_{i}\)</span></p></td>
 <td><p>Mass transfer coefficient of component <span class="math notranslate nohighlight">\(i\)</span></p></td>
 <td><p><span class="math notranslate nohighlight">\(1/s\)</span></p></td>
 <td><p><span class="math notranslate nohighlight">\(-\)</span></p></td>

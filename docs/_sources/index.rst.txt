@@ -40,6 +40,9 @@ breakthrough simulation in one reproducible workflow.
       Simulate nonisothermal, non-isobaric fixed-bed breakthrough for as many
       as five components.
 
+:doc:`Browse the annotated module previews <modules>` to see where to enter
+data, run each example and inspect the results.
+
 Start here
 ----------
 
@@ -51,7 +54,7 @@ Start here
       :link-type: doc
 
       Use the Windows standalone installer or run the application from MATLAB
-      R2024a or newer.
+      R2025a or newer.
 
    .. grid-item-card:: Watch the tutorials
       :link: tutorials

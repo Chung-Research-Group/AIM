@@ -6,20 +6,50 @@
 HeatFit
 ===============================
 
-**HeatFit** is the module for isotherm model fitting to multi-temperature isotherm data and
-isosteric heat of adsorption :math:`\Delta H_{ads}` prediction using Clausius-Clapeyron or Virial equations. **HeatFit** GUI is shown below:
+**HeatFit** estimates the isosteric heat of adsorption from isotherms at
+two or more distinct temperatures. To reproduce this Virial fit, select
+**Try example** to load CO₂ measurements at 273, 298 and 323 K.
 
-.. image:: _static/HeatFit.png
-   :width: 1000
-   :alt: HeatFit
-   :align: center
+.. tab-set::
 
--------
+   .. tab-item:: Virial fit
 
-Watch how to use **HeatFit** :ref:`here <HeatFit-label>`
+      .. image:: _static/HeatFit.png
+         :width: 100%
+         :alt: HeatFit with three a and three b coefficients selected. The Virial curves for 273, 298 and 323 K appear above the fitted coefficients and their standard errors.
 
-In **HeatFit**, isotherm fitting and prediction of the isosteric heat of adsorption can be carried out using either the Clausius-Clapeyron or Virial equations.
-Fitting method varies based on the chosen model.
+      Choose **Virial** under **Heat estimation model**. Set both
+      **a coefficients** and **b coefficients** to 3, then select
+      **Estimate Heat**. In **Isotherm**, turn on **Log X** to see the
+      low-pressure data. The Virial model fits pressure at each measured
+      uptake, so the 95% confidence band extends horizontally.
+
+   .. tab-item:: Heat
+
+      .. image:: _static/HeatFit_heat.png
+         :width: 100%
+         :alt: The Virial heat curve falls to about 25.64 kJ/mol near 1.6 mol/kg and then rises. The shaded confidence band widens at high uptake.
+
+      Open **Heat of adsorption** to see how the fitted heat varies with
+      uptake. The last row of **Parameters** gives ΔH at zero uptake
+      (−27.40 kJ/mol here). The plot shows −ΔH, so the curve starts near
+      +27.40 kJ/mol. The shading shows the 95% pointwise confidence band.
+
+   .. tab-item:: Bounds
+
+      .. image:: _static/HeatFit_settings.png
+         :width: 820px
+         :align: center
+         :alt: Virial coefficient editor with initial guesses and lower and upper bounds for a₀ through a₂ and b₀ through b₂.
+
+      Set the coefficient counts before opening **Edit initial guesses and
+      bounds**. Changing either count resets the Virial guesses and bounds.
+      The first three rows control the heat coefficients and the last three
+      control the offsets. Select **Apply**, then **Estimate Heat** to refit.
+
+Use **Export parameters** to save the fit as a ``.bliso`` file.
+See the :ref:`HeatFit video tutorial <HeatFit-label>` for the original
+interface.
 
 Clausius-Clapeyron Equation
 ---------------------------------------------
@@ -56,14 +86,13 @@ The utility of the above equation is that it allows us to predict the loading at
 Additionally, if we have pressure-loading data at different temperatures and an isotherm model fitted at the reference conditions we can also fit for :math:`\Delta H_{ads}`.
 
 
-**HeatFit** uses the methodology outlined by Ga *et al.* [#Ga]_ for isotherm fitting at reference condition and :math:`\Delta H_{ads}` prediction. The method involves the following steps:
+**HeatFit** uses the method of Ga *et al.* [#Ga]_ to estimate
+:math:`\Delta H_{ads}`. AIM uses MATLAB's **lsqnonlin** in four stages.
 
-* **Step 1**: Isotherm fitting at reference temperature
-* **Step 2**: Fitting for :math:`\Theta` parameter
-* **Step 3**: Fitting for isosteric heat of adsorption :math:`\Delta H_{ads}`
-
-In all three steps, regression is performed using MATLAB's built-in lsqnonlin solver.
-The user can control the regression process using different sets of values for initial guesses, lower and upper bounds.
+1. Fit the isotherm at the reference temperature.
+2. Estimate the pressure multiplier for each other temperature.
+3. Fit :math:`\Delta H_{ads}` to the multipliers.
+4. Refit the selected isotherm to the pooled measurements.
 
 Step 1: Isotherm Fitting at Reference Temperature
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -88,13 +117,13 @@ Currently, **HeatFit** supports the following isotherm models:
      - :math:`q = \frac{q_{sat} b P^{n}}{1 + b P^{n}}`
      - :math:`q_{sat},\ b,\ n`
    * - Dual-site Langmuir-Freundlich
-     - :math:`q = \frac{q_{sat, 1} b P^{n_{1}}}{1 + b_{1} P^{n_{1}}} + \frac{q_{sat,2} b_{2} P^{n_{2}}}{1 + b_{2} P^{n_{2}}}`
+     - :math:`q = \frac{q_{sat,1} b_{1} P^{n_{1}}}{1 + b_{1} P^{n_{1}}} + \frac{q_{sat,2} b_{2} P^{n_{2}}}{1 + b_{2} P^{n_{2}}}`
      - :math:`q_{sat,1},\ b_{1},\ n_{1},\ q_{sat,2},\ b_{2},\ n_{2}`
    * - Quadratic
-     - :math:`q = q_{sat}\left(\frac{b P + c P^{2}}{1 + b P + c P^{2}}\right)`
+     - :math:`q = q_{sat}\left(\frac{b P + 2c P^{2}}{1 + b P + c P^{2}}\right)`
      - :math:`q_{sat},\ b,\ c`
    * - Temkin
-     - :math:`q = q_{sat}\left(\frac{b P}{1 + b P}\right) + q_{sat}\theta\left(\frac{b P}{1 + b P}\right)\left(\frac{b P}{1 + b P}-1\right)`
+     - :math:`u = \frac{bP}{1+bP},\quad q = q_{sat}\left[u + \theta u^2(u-1)\right]`
      - :math:`q_{sat},\ b,\ \theta`
    * - BET
      - :math:`q = \frac{q_{sat} b P}{(1 - c P)(1 - c P + b P)}`
@@ -107,81 +136,104 @@ Currently, **HeatFit** supports the following isotherm models:
      - :math:`q_{sat},\ b,\ n`
 
 
-The objective of the non-linear regression is to minimize the :math:`SSE` function given as,
+For :math:`N` measurements at the reference temperature, HeatFit
+estimates the :math:`M` parameters :math:`\mathbf a` of the isotherm
+:math:`f_{ref}` by minimizing the sum of squared residuals.
 
 .. math::
-  SSE = \min_{a_{k}} \sum_{i}^N \left(q_{i, exp}^{*} - f_{ref}(P_{i}; \{a_{k}\}_{1}^{M})\right)^{2}
+  SSE = \min_{\mathbf a} \sum_{i=1}^N
+  \left[w_i\left(q_{i,exp} - f_{ref}(P_i;\mathbf a)\right)\right]^2
 
-where :math:`N` and :math:`q_{i,exp}^{*}` represents the total number of data points and the experimental gas uptake for the given data point :math:`i`, respectively.
-:math:`f_{ref}(P_{i}; \{a_{k}\}_{1}^{M})` is the isotherm model corresponding to reference conditions.
-where, :math:`P_{i}` is the pressure value for the given data point :math:`i`, :math:`a_{k}` is the set of parameters
-and :math:`M` is the total number of parameters for the given isotherm model.
+Here :math:`P_i` and :math:`q_{i,exp}` are the measured pressure and
+uptake. As in :doc:`isofit`, **Uniform** uses :math:`w_i=1` and **Biased**
+uses :math:`w_i=\overline{q_{exp}}/q_{i,exp}`.
 
-In **HeatFit** the user can control the regression process by specifying custom initial guesses, as well as lower and upper bounds.
-Additionally, **HeatFit** offers a multistart option, which generates 1000 random initial guess within the specified bounds.
-The fitting process is then performed sequentially for each initial guess and the best fitting result is selected. The multistart approach is useful for fitting problems with multiple parameter solutions.
-In such cases, fitting using multistart option can identify the global minimum corresponding to the best parameter estimates. The multistart option is available for all isotherm models except **Auto** mode.
-In **Auto** mode, **HeatFit** performs isotherm fitting using all the available isotherm models and then selects the best model. Using multistart option for **Auto** mode can be computationally expensive, leading to excessive running times.
+Use **Edit initial guesses and bounds** to set starting values and parameter
+limits. In the redesigned workspace, select **Clausius-Clapeyron** or
+**Virial** under **Heat estimation model** to enable **Use MultiStart**.
+This option requires Global Optimization Toolbox. It tries 1,000 starting
+points for the isotherm or Virial fit. Selecting **Auto** disables **MultiStart**.
 
-Root mean square error :math:`(RMSE)` is used in the program to evaluate the goodness of fit.
+HeatFit computes the root mean square error when :math:`N > M`.
 
 .. math::
   RMSE = \sqrt{\frac{SSE}{N-M}}
 
-If the user chooses the **Auto** mode, **HeatFit** reports the best isotherm model with the lowest RMSE values.
-If two or more models have same value of SSE, then **HeatFit** will choose the model with a smaller number of parameters because of lower value of RMSE for :math:`\Delta H_{ads}` predcition.
+**Auto** first selects an isotherm using the uptake RMSE at the reference
+temperature. After refitting that isotherm across temperatures, HeatFit
+compares its pooled uptake RMSE with the Virial RMSE for :math:`\ln P`.
+These errors are on different scales. Changing uptake units can change
+the selected method. Select a method explicitly when comparing fits across units.
 
-**HeatFit** also reports coefficient of determination, :math:`r^{2}`, value defined as:
-
-.. math::
-  r^{2} = 1 - \frac{SSE}{\sum (q_{i,exp} - \overline{q_{i,exp}})}
-
-where :math:`\overline{q_{i,exp}}` is the mean value of experimental gas uptakes.
-
-Step 2: Fitting for :math:`\Theta` Parameter
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-Second step involves using the isotherm model and the parameters obtained from fitting at reference temperature to get a set of parameters :math:`\Theta`,
-which is defined as,
+HeatFit computes the coefficient of determination using the same SSE
+and the unweighted variation in uptake.
 
 .. math::
-  \Theta = \{\theta_j\}_{j=1}^Z
+  r^{2} = 1 - \frac{SSE}{\sum_{i=1}^{N} (q_{i,exp} - \overline{q_{exp}})^2}
 
-where :math:`Z` is the total number of temperature values used in the fitting process.
-Every :math:`θ_{j}` value in the :math:`\Theta` vector corresponds to temperature value :math:`T_{j}`.
-Then the program uses non-linear regression to fit for each :math:`θ_{j}` value with the objective function defined as follows,
+where :math:`\overline{q_{exp}}` is the mean experimental uptake at the reference temperature.
+
+Step 2: Fitting the pressure multipliers
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Let :math:`Z` count the temperature series with usable data and
+:math:`N_j` count the valid pairs in series :math:`j`. HeatFit fixes
+:math:`\theta_j=1` at the reference temperature. For each other series,
+it holds the reference parameters :math:`\hat{\mathbf a}_{ref}` fixed
+and estimates one multiplier from the unweighted uptake residuals.
 
 .. math::
-  SSE = \min_{\theta_{j}} \left(q_{j, exp}^{*} - g(P; \theta_{j})\right)^{2}
+  \hat\theta_j = \underset{\theta_j}{\operatorname{argmin}}
+  \sum_{i=1}^{N_j}
+  \left[q_{ij}-f_{ref}(P_{ij}\theta_j;\hat{\mathbf a}_{ref})\right]^2
 
-where :math:`q_{j, exp}^{*}` is the experimental gas uptake at temperature :math:`T_{j}` while
-:math:`g(P; \theta_{j})` can be expressed as,
+To keep the stopping tolerance consistent across uptake units, HeatFit
+divides the residuals in each series by its largest absolute measured
+uptake. It leaves an all-zero series unscaled. This constant factor
+preserves the relative weights of the observations. HeatFit restores
+the original uptake units when reporting the fit error.
 
-.. math::
-  g(P; \theta_{j}) = f_{ref} \left(P\times\theta_{j};\ \{a_{k,ref}\}_{k=1}^{M}\right)
-
-where :math:`f_{ref}` and :math:`a_{k,ref}` represent the isotherm function and isotherm function
-parameters obtained in step 1 at reference conditions, respectively.
+For Levenberg–Marquardt, HeatFit scales the multiplier Jacobian and uses
+an initial damping factor of 1. If the solver returns the initial multiplier,
+HeatFit checks whether a small change within the bounds reduces the residual
+sum of squares. It rejects a stalled fit when a nearby value improves it.
+Auto can then use another successful algorithm. If no valid fit remains,
+HeatFit stops before estimating heat or its confidence interval.
 
 Step 3: Fitting for :math:`\Delta H_{ads}`
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Next, the correlation between :math:`θ_{j}` and :math:`T_{j}` is used to fit for :math:`\Delta H_{ads}`.
-The correlation is given by the Clausius-Clapeyron equation as:
+The Clausius–Clapeyron equation predicts the pressure multiplier at
+temperature :math:`T_j`. All temperatures are in kelvin.
 
 .. math::
   \theta_{j, pred} = \exp\left(\frac{-\Delta H_{ads}}{R}\left(\frac{1}{T_{j}}-\frac{1}{T_{ref}}\right)\right)
 
-The program uses non-linear regression to fit for :math:`\Delta H_{ads}` value
-while minimizing the objective function defined as:
+HeatFit chooses :math:`\Delta H_{ads}` by minimizing the differences
+between the fitted and predicted multipliers.
 
 .. math::
-  SSE = \min_{\Delta H_{ads}} \sum_{j=1}^{Z}\left(\theta_{j} - \theta_{j, pred}\right)^{2}
+  SSE = \min_{\Delta H_{ads}} \sum_{j=1}^{Z}\left(\hat\theta_{j} - \theta_{j, pred}\right)^{2}
 
-**HeatFit** also reports RMSE value for :math:`\Delta H_{ads}` fitting, which is given as,
+The RMSE for this step measures discrepancies in dimensionless multipliers.
 
 .. math::
   RMSE = \sqrt{\frac{SSE}{Z}}
+
+Step 4: Refitting the pooled isotherm
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+HeatFit scales each pressure by the multiplier fitted in step 2,
+:math:`P'_{ij}=P_{ij}\hat\theta_j`. It then fits the selected model
+again using all valid pairs :math:`(P'_{ij},q_{ij})`. This step uses
+the weighting rule from step 1 with the pooled data. The final isotherm
+parameters and uptake RMSE come from this fit.
+
+For the plotted curves, residuals and confidence bands, HeatFit uses
+the same final parameters with the pressures :math:`P_{ij}\theta_{j,pred}`
+predicted from step 3. If these multipliers differ from the fitted ones,
+the residuals on the plot can give a different RMSE. **Statistics** lists
+both sets of multipliers.
 
 ---------------------------------------------
 
@@ -226,16 +278,17 @@ where :math:`N` is the total number of data points, :math:`P_{i,exp}`\, :math:`q
 pressure, experimental adsorption loading, and temperature values for the given data point :math:`i`, respectively. :math:`f` is the Virial equation; :math:`a_{k}`, :math:`b_{k}`
 refers to the :math:`k^{th}` Virial coefficient, :math:`m` and :math:`n` are the total number of Virial coefficient :math:`a` and :math:`b`, respectively.
 
-This form of :math:`SSE` is used because the Virial equation expresses the natural logarithm of adsorption pressure as a function of adsorption uptake and temperature.
-
-**HeatFit** also reports the :math:`(RMSE)` and :math:`r^{2}` values as a measure of the goodness of fit.
+The Virial fit uses positive pressure and uptake pairs with uniform weights
+in the HeatFit workspace. Both fit statistics use the natural logarithm
+of pressure, :math:`y_i=\ln P_{i,exp}`.
 
 .. math::
-  RMSE = \sqrt{\frac{SSE}{N-M}},\\
-  r^{2} = 1 - \frac{SSE}{\sum (P_{i,exp} - \overline{P_{i,exp}})}
+  RMSE = \sqrt{\frac{SSE}{N-M}},\qquad
+  r^2 = 1 - \frac{SSE}{\sum_{i=1}^N (y_i-\bar y)^2}
 
-where :math:`M` is the combined total number of Virial coefficients :math:`a` and :math:`b` and
-:math:`\overline{P_{i,exp}}` is the mean value of experimental pressure.
+Here :math:`M=m+n` counts all Virial coefficients and :math:`\bar y`
+is the mean of the log pressures. RMSE requires :math:`N>M`, and
+:math:`r^2` requires nonzero variation in log pressure.
 
 .. note::
   Fitting multi-temperature isotherm data using Virial equation can be challenging as the same set

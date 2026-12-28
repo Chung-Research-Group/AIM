@@ -27,26 +27,56 @@ AIM (Adsorption Integrated Modules) is an open-source suite of MATLAB graphical 
 
 All modules provide graphical data import, model or simulation selection, interactive plots, and export of results and figures.
 
+<details>
+<summary>View annotated screenshots of the four MATLAB workspaces</summary>
+
+These examples use AIM [running from source](#run-from-source) in MATLAB R2025b.
+The bundled Windows installer shows the original interface. Select a screenshot to enlarge it.
+
+| IsoFit | HeatFit |
+| --- | --- |
+| [![IsoFit controls, fitted CO₂ isotherm and parameter estimates](docs/source/_static/IsoFit.png)](docs/source/_static/IsoFit.png) | [![HeatFit Virial fit to CO₂ isotherms at three temperatures](docs/source/_static/HeatFit.png)](docs/source/_static/HeatFit.png) |
+| **MixPred** | **BreakLab** |
+| [![MixPred pressure grid and mixture uptake for CH₄ and CO₂](docs/source/_static/MixPred.png)](docs/source/_static/MixPred.png) | [![BreakLab controls, breakthrough curves and outlet results](docs/source/_static/BreakLab.png)](docs/source/_static/BreakLab.png) |
+
+</details>
+
 ## Get started
 
 ### Windows standalone application
 
 1. Download [`bin/AIM_Installer_v_1.0.exe`](bin/AIM_Installer_v_1.0.exe).
 2. Run the installer and follow its prompts.
-3. Install the matching MATLAB Runtime when prompted. A MATLAB license is not required to run the compiled application.
+3. Install MATLAB Runtime R2024a if prompted by this version 1.0 installer. Running the compiled application requires no MATLAB license.
 
 The bundled installer is Windows-only. Treat executables downloaded from GitHub with the same care as any third-party binary and verify that this repository is the source.
 
 ### Run from source
 
-Running the application from source requires MATLAB R2024a or newer.
+Running the application from source requires MATLAB R2025a or newer.
 
 ```bash
 git clone https://github.com/Chung-Research-Group/AIM.git
 cd AIM
 ```
 
-Open `AIM_Build.prj` in MATLAB, then run `Main_app.mlapp` from the `src` directory. Building a redistributable standalone application additionally requires MATLAB Compiler; see [the build guide](build/README.md).
+From the repository root in MATLAB, start the AIM launcher with
+
+```matlab
+addpath('src')
+Main_app
+```
+
+Select **IsoFit**, **HeatFit**, **MixPred** or **BreakLab** to open its
+workspace. Select the AIM logo to return to the launcher. Closing the
+launcher leaves your workspaces open.
+**Examples** loads inputs for a module. **Recent files** reopens an input
+selection from the current MATLAB session.
+
+You can also run [Main_app.mlapp](src/Main_app.mlapp) in App Designer.
+To build a Windows installer that downloads MATLAB Runtime R2025b, use
+MATLAB and MATLAB Compiler R2025b with `AIM_Build.prj`. See the
+[build guide](build/README.md) for other releases.
 
 ## Example data
 
@@ -54,7 +84,12 @@ Reproducibility inputs used in the associated publication are in [`manuscript_da
 
 ## Development and validation
 
-The supported development baseline is MATLAB R2024a or newer. From the repository root, run:
+Add only `src` to the MATLAB path. Shared helpers live under [`src/+aim`](src/+aim/).
+Call them by their full names, for example `aim.examples('IsoFit')` or
+`aim.io.read_bliso(filename)`. The `ui`, `io`, `fit` and `breaklab` namespaces
+group interface controls, file handling, fitting and simulation helpers.
+
+Development requires MATLAB R2025a or newer. Run these checks from the repository root.
 
 ```matlab
 buildtool check

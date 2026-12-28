@@ -71,13 +71,25 @@ We recommend the following guidelines for preparing the generic input data file
 * If the AIF file contains both adsorption and desorption data, only the adsorption data will be read. In case isotherm fitting using desorption data is required, please use a separate input file.
 * The temperature value is read only in **HeatFit** module. **IsoFit** ignores the temperature value.
 
-In addition to isotherm data, IsoFit also requires saturation/total pressure (:math:`P_{0}`) to calculate the relative pressure in the case when user choose either **Auto** or **Dubinin-Astakhov**, **Klotz**, and **Do-Do** models.
-The :math:`P_{0}` can be specified via one of the following methods:
+**Dubinin–Astakhov**, **Klotz** and **Do–Do** use relative pressure
+:math:`x=P/P_0`. In the redesigned IsoFit workspace, check **Pressure data**
+and the displayed range before fitting these models.
 
-* In the meta information of the isotherm data file using the tag listed in the Table below.
-* In the app itself using the :math:`P_{0}` entry field.
-* By directly specifying the relative pressure values instead of pressure values in the isotherm data file.
-  In this case, specify :math:`P_{0}=1` in the :math:`P_{0}` entry field.
+* For **Absolute pressure**, supply the saturation pressure at the measurement
+  temperature in the same units as the pressure column. Enter it in IsoFit
+  or give a single ``#sat_pressure`` value in a text file or spreadsheet.
+  Use a decimal point in text files, for example ``#sat_pressure 10.5``.
+  In AIF files all values in the ``_adsorp_p0`` column must agree. Editing
+  the pressure unit clears the previous saturation pressure. Enter it
+  again in the new unit.
+* For a column already containing :math:`P/P_0`, select **Relative (P/P₀)**
+  or specify ``P/P0`` as the pressure unit in the file. IsoFit uses a fixed
+  scale of 1 and leaves the values unchanged.
+
+The range must satisfy :math:`0 \leq x \leq 1`. A maximum pressure below
+one in a physical unit such as bar can still represent absolute pressure.
+Check the pressure basis even when the fit looks good. The confidence
+limits treat the supplied saturation pressure as fixed.
 
 .. list-table:: Tags for meta information in input files
    :header-rows: 1

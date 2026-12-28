@@ -32,9 +32,10 @@
 
     <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
-    <link rel="stylesheet" type="text/css" href="_static/aim.css?v=d2d31c14" />
+    <link rel="stylesheet" type="text/css" href="_static/aim.css?v=bfeae38e" />
 
   <!-- So that users can add custom icons -->
+  <script src="_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
   <!-- Pre-loaded scripts that we'll load fully later -->
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf" />
@@ -157,7 +158,7 @@
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="modules.html">
-    Module workflow
+    Module previews
   </a>
 </li>
 
@@ -294,7 +295,7 @@
 
 
       <dialog id="pst-primary-sidebar-modal"></dialog>
-      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
 
 
 
@@ -332,7 +333,7 @@
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="modules.html">
-    Module workflow
+    Module previews
   </a>
 </li>
 
@@ -423,15 +424,6 @@
 
   </div>
 
-    <div class="sidebar-primary-items__start sidebar-primary__section">
-        <div class="sidebar-primary-item">
-<nav class="bd-docs-nav bd-links"
-     aria-label="Section Navigation">
-  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
-  <div class="bd-toc-item navbar-nav"></div>
-</nav></div>
-    </div>
-
 
   <div class="sidebar-primary-items__end sidebar-primary__section">
       <div class="sidebar-primary-item">
@@ -486,20 +478,54 @@
 
   <section id="mixpred">
 <h1>MixPred<a class="headerlink" href="#mixpred" title="Link to this heading">#</a></h1>
-<p><strong>MixPred</strong> is the module for mixture isotherm prediction for the given pressure and composition.
-<strong>MixPred</strong> GUI is shown below:</p>
-<a class="reference internal image-reference" href="_images/MixPred.png"><img alt="MixPred" class="align-center" src="_images/MixPred.png" style="width: 1000px;" />
+<p><strong>MixPred</strong> predicts the uptake and adsorbed mole fraction of each gas
+from its pure-component isotherm. Select <strong>Try example</strong> to load a feed
+with equal mole fractions of CH₄ and CO₂.</p>
+<div class="sd-tab-set docutils">
+<input checked="checked" id="sd-tab-item-0" name="sd-tab-set-0" type="radio">
+<label class="sd-tab-label" for="sd-tab-item-0">
+Uptake</label><div class="sd-tab-content docutils">
+<a class="reference internal image-reference" href="_images/MixPred.png"><img alt="MixPred pressure grid and plot controls beside the CH₄ and CO₂ uptake curves and the results at each pressure." src="_images/MixPred.png" style="width: 100%;" />
 </a>
-<hr class="docutils" />
-<p>The isotherm fitting results from <strong>IsoFit</strong> and <strong>HeatFit</strong> can be directly loaded into <strong>MixPred</strong> module,
-and the user can specify the desired pressure range and mixture composition to calculate the mixture loadings.</p>
-<p>Watch how to use <strong>MixPred</strong> <a class="reference internal" href="tutorials.html#mixpred-label"><span class="std std-ref">here</span></a></p>
-<p><strong>MixPred</strong> has two models for
-mixture adsorption loading prediction which are as follows:</p>
-<ul class="simple">
-<li><p>Extended Dual-site Langmuir Model (EDSL)</p></li>
-<li><p>Ideal Adsorbed Solution Theory (IAST)</p></li>
-</ul>
+<p>Choose <strong>IAST</strong> and <strong>Log (exponents)</strong>. Set the start to 0, the end
+to 6 and <strong>Points</strong> to 100. This gives 100 pressures from 1 to
+1,000,000 Pa. Select <strong>Predict</strong>, then turn on <strong>Log X</strong> and <strong>Log Y</strong>
+to see both curves. The <code class="docutils literal notranslate"><span class="pre">x_</span></code> columns in <strong>Results</strong> give the
+adsorbed mole fractions.</p>
+</div>
+<input id="sd-tab-item-1" name="sd-tab-set-0" type="radio">
+<label class="sd-tab-label" for="sd-tab-item-1">
+Data</label><div class="sd-tab-content docutils">
+<a class="reference internal image-reference" href="_images/MixPred_input.png"><img alt="The Data tab shows the CH₄ and CO₂ feed, the selected CO₂ isotherm, its equation and four editable DS-Langmuir coefficients." src="_images/MixPred_input.png" style="width: 100%;" />
+</a>
+<p>You can mix imported and manually entered isotherms in the same feed.</p>
+<ol class="arabic simple">
+<li><p>Choose <strong>Add component</strong> to enter a gas manually. To add gases
+from <a class="reference internal" href="isofit.html"><span class="doc">IsoFit</span></a> or <a class="reference internal" href="heatfit.html"><span class="doc">HeatFit</span></a> files, open <strong>Data</strong> and
+choose <strong>Import .bliso</strong> next to the model list. Each file adds
+one component.</p></li>
+<li><p>In <strong>Feed composition</strong>, edit the component names and feed
+fractions. If the total differs from one, check <strong>Preview</strong> and
+select <strong>Normalize</strong> to apply the proposed fractions.</p></li>
+<li><p>In <strong>Isotherm specification</strong>, select a gas and its model. Check
+the equation and edit the <strong>Value</strong> column using the units shown.
+Changing the model clears only that gas’s coefficients. Editing
+an imported gas leaves its original file unchanged.</p></li>
+<li><p>Choose <strong>Predict</strong> to update the results.</p></li>
+</ol>
+</div>
+<input id="sd-tab-item-2" name="sd-tab-set-0" type="radio">
+<label class="sd-tab-label" for="sd-tab-item-2">
+Save results</label><div class="sd-tab-content docutils">
+<a class="reference internal image-reference" href="_images/MixPred_save.png"><img alt="Save MixPred results dialog with file format, contents and gas selection above Save as." class="align-center" src="_images/MixPred_save.png" style="width: 480px;" />
+</a>
+<p>Select <strong>Save results</strong>, choose the gases and save uptake, adsorbed
+fractions or both as CSV, Excel or tab-delimited text. Choose
+<strong>AIM mixture</strong> (<code class="docutils literal notranslate"><span class="pre">.blmix</span></code>) to save pressure and uptake only.</p>
+</div>
+</div>
+<p>See the <a class="reference internal" href="tutorials.html#mixpred-label"><span class="std std-ref">MixPred video tutorial</span></a> for the original
+interface. The two prediction methods are described below.</p>
 <section id="extended-dual-site-langmuir-model-edsl">
 <h2>Extended Dual-site Langmuir Model (EDSL)<a class="headerlink" href="#extended-dual-site-langmuir-model-edsl" title="Link to this heading">#</a></h2>
 <p>The extended dual-site Langmuir (EDSL) model is a generalization of the Langmuir model for multi-component mixture adsorption. The model is expressed as,</p>

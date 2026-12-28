@@ -4,7 +4,7 @@ Development and validation
 Requirements
 ------------
 
-* MATLAB R2024a or newer
+* MATLAB R2025a or newer
 * MATLAB Test and Optimization Toolbox for the CI test configuration
 * MATLAB Compiler only when packaging a standalone application
 

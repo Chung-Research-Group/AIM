@@ -12,12 +12,17 @@ function aif_data = parse_aif(filename)
     % Variables to identify loops in aif file
     loop_flag = 0;
     loop_count = 0;
+    loop_values = [];
     
-    % Matching Expression
-    match_exp = '\-?(\d+(\.\d*)?|\.\d+)';
+    % Keep the exponent with its value so it cannot shift the loop columns.
+    match_exp = '[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?';
 
     % Opening the file
-    fileID = fopen(filename, "r");
+    [fileID, message] = fopen(filename, "r");
+    if fileID < 0
+        error('AIM:InvalidAIF', 'Cannot open the AIF file. %s', message)
+    end
+    cleanup = onCleanup(@() fclose(fileID));
 
     %% Looping every line of file
     while ~feof(fileID)
@@ -47,7 +52,6 @@ function aif_data = parse_aif(filename)
                 loop_flag = 0;
             else
                 loop_flag = 1;
-                loop_values = [];
                 continue
             end
         end
@@ -83,9 +87,6 @@ function aif_data = parse_aif(filename)
             end
         end
     end
-
-    % Closing the file
-    fclose(fileID);
 
     aif_data.loop_data = loop_values;
 end

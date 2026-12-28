@@ -15,6 +15,10 @@ html_static_path = ["_static"]
 html_css_files = ["aim.css"]
 html_logo = "_static/AIM_logo.png"
 html_favicon = "_static/AIM_logo.png"
+# These pages have no child pages. Give the screenshots the empty sidebar space.
+html_sidebars = {
+    page: [] for page in ("installation", "modules", "isofit", "heatfit", "mixpred", "breaklab")
+}
 html_theme_options = {
     "show_toc_level": 2,
     "navigation_with_keys": True,

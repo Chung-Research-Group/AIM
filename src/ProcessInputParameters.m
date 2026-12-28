@@ -23,7 +23,7 @@ function InputParams = ProcessInputParameters(parameter_set)
     P_0         = column_bed(1);                        % Adsorption pressure [Pa]
     L           = column_bed(2)       ;                 % Length of the column [m]   
     dia_in      = column_bed(3)       ;                 % Internal Diameter of bed [m]
-    T_wall      = column_bed(4)       ;                 % Temperature of Wall [oC]
+    T_wall      = column_bed(4)       ;                 % Initial wall temperature [K]
     
     ro_total                = column_bed(6)   ;         % Solid Bulk Density of Bed
     dia_p                   = column_bed(7)   ;         % Radius of the pellets [m]
@@ -100,9 +100,6 @@ function InputParams = ProcessInputParameters(parameter_set)
     t_ads = numerical_par(2);     % Time of process    
     
     dz          = L / N                 ;   % Differntial length of the bed [m]
-    
-    % Temperature is already in K now.
-    % T_wall      = T_wall+273.15         ;   % Temperature of column wall [K]
     
     P_inlet     = 1.02;
     

@@ -1,41 +1,52 @@
-Module workflow
+Module previews
 ===============
 
-AIM's four modules exchange human-readable data files so a fitted equilibrium
-model can move directly into mixture prediction and process simulation.
-
-.. image:: _static/AIM_modules.png
-   :alt: AIM module workflow
-   :align: center
-   :width: 760px
+Select a module to open its guide, then select any screenshot to enlarge it.
+These previews show AIM :ref:`running from source <run-from-source>` in
+MATLAB R2025b. The version 1.0 Windows installer uses the earlier interface.
 
 .. grid:: 1 2 2 2
    :gutter: 3
 
-   .. grid-item-card:: 1. Fit equilibrium data
+   .. grid-item-card:: IsoFit
       :link: isofit
       :link-type: doc
+      :img-top: _static/IsoFit.png
 
-      **IsoFit** estimates parameters from a single-temperature isotherm.
+      Fit CO₂ uptake at 298 K and inspect the residuals.
 
-   .. grid-item-card:: 2. Add temperature dependence
+   .. grid-item-card:: HeatFit
       :link: heatfit
       :link-type: doc
+      :img-top: _static/HeatFit.png
 
-      **HeatFit** fits multi-temperature data and isosteric heat.
+      Fit the Virial equation at three temperatures and plot heat against uptake.
 
-   .. grid-item-card:: 3. Predict mixtures
+   .. grid-item-card:: MixPred
       :link: mixpred
       :link-type: doc
+      :img-top: _static/MixPred.png
 
-      **MixPred** applies EDSL or IAST to pure-component models.
+      Predict how much CH₄ and CO₂ adsorb from an equimolar feed.
 
-   .. grid-item-card:: 4. Simulate the bed
+   .. grid-item-card:: BreakLab
       :link: breaklab
       :link-type: doc
+      :img-top: _static/BreakLab.png
 
-      **BreakLab** couples equilibrium, kinetics, transport, pressure drop, and
-      energy balances.
+      Set up a fixed bed and compare breakthrough curves for three gases.
+
+Module workflow
+---------------
+
+IsoFit and HeatFit save fitted parameters in ``.bliso`` files. Load a
+compatible file for each adsorbing component in MixPred or BreakLab.
+You can also start directly in any module with **Try example**.
+
+.. image:: _static/AIM_modules.png
+   :alt: Pure-component fits from IsoFit and HeatFit supply equilibrium models for MixPred and BreakLab.
+   :align: center
+   :width: 760px
 
 The :doc:`input-output` guide defines the shared file formats and metadata. The
 :doc:`tutorials` page provides a complete video for each module.

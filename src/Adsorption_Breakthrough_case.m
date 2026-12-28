@@ -1,9 +1,16 @@
-function solution = Adsorption_Breakthrough_case(parameter_set, progress_bar)
+function [solution, completed, checkpoint] = Adsorption_Breakthrough_case(parameter_set, progress_bar, restart)
+    % A manual stop returns a checkpoint for the next call with the same inputs.
+    checkpoint = [];
+    resuming = nargin>2 && ~isempty(restart);
+    if resuming && ~isequaln(parameter_set,restart.inputs)
+        error('AIM:ResumeInputsChanged','Restore the inputs used for the stopped simulation.')
+    end
     %% Global Vars
     global cached_p0;
     global Henry_Coeff;
     global cached_p0_local;
     cached_p0 = [];
+    cached_p0_local = [];
 
     %% Prameter loading and unpacking
     num_component = parameter_set.CompNum;
@@ -23,6 +30,7 @@ function solution = Adsorption_Breakthrough_case(parameter_set, progress_bar)
     v_0 = params(7)         ;
     q_s0 = params(8)        ;
     P_0 = params(14)        ;
+    T_wall = params(15);
     dia_in = params(16)     ;
     MW_1 = params(19)       ;
     MW_2 = params(20)       ;
@@ -88,9 +96,9 @@ function solution = Adsorption_Breakthrough_case(parameter_set, progress_bar)
     % Gas Temperature
     x0(10*N+21:11*N+22) = T_0/T_0;
 
-    % Wall Temperature
+    % The wall starts at T_wall inside the column. Both ends stay at ambient.
     x0(11*N+23:12*N+24) = T_amb/T_0;
-    x0(11*N+24:12*N+23) = T_0/T_0;
+    x0(11*N+24:12*N+23) = T_wall/T_0;
  %
     %% Function Alias for isothermal/nonisothermal calculations
     switch calc_type
@@ -114,6 +122,15 @@ function solution = Adsorption_Breakthrough_case(parameter_set, progress_bar)
             error('Invalid Calculation type...!');
     end
 
+    if resuming
+        % Keep the original output grid after the exact (possibly fractional) stop time.
+        timespan = [restart.time, timespan(timespan>restart.time)];
+        x0 = restart.state;
+        cached_p0 = restart.pressure_guess;
+        cached_p0_local = cached_p0;
+    end
+    stopped = false;
+    hasStep = false;
     event_fxn = @(t, x) event_function(t, x) ;
     %
     %% ODE numerical options and calling function
@@ -141,6 +158,21 @@ function solution = Adsorption_Breakthrough_case(parameter_set, progress_bar)
     end
 %
     %% Solution Processing
+    % A stop event or a solver warning can return only part of the time grid.
+    completed = ~isempty(t_1) && t_1(end) >= timespan(end);
+    if nargout>2 && stopped && ~completed && numel(t_1)>1 && t_1(end)>timespan(1)
+        % Save just the final solver state before boundary and unit corrections.
+        checkpoint.time = t_1(end);
+        checkpoint.state = ode_sol(end,:)';
+        checkpoint.pressure_guess = cached_p0;
+        checkpoint.inputs = parameter_set;
+    end
+    if resuming && numel(timespan)==2 && numel(t_1)>2
+        % With just two requested times ode15s also returns its internal steps.
+        t_1 = t_1([1 end]);
+        ode_sol = ode_sol([1 end],:);
+    end
+
     % Interpolating solution variables
     % t_1 = timespan;
     % ads_reac_sol = deval(sol_struc, t_1);
@@ -395,11 +427,16 @@ function solution = Adsorption_Breakthrough_case(parameter_set, progress_bar)
         % amount_ads = area_1 - area_2;     
     end
     %% EVENT FUNCTION
-    function [value, isterminal, direction] = event_function(~, ~)
+    function [value, isterminal, direction] = event_function(t, ~)
         if progress_bar.CancelRequested
+            % ode15s can ignore a terminal event during its first step.
+            if ~hasStep
+                error('AIM:NoSimulationOutput','Stopped before the first time step.')
+            end
+            stopped = true;
             value = 0;
-            % error("Simulation stopped by user!!!")
         else
+            hasStep = t > timespan(1);
             value = 1;
         end
         cached_p0 = cached_p0_local;

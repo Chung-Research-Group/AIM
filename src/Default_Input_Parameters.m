@@ -3,7 +3,7 @@ function default_params = Default_Input_Parameters()
     L           = 1.0                 ;   % Length of the column [m]   
     P_0         = 101325              ;   % Adsorption pressure [Pa]
     dia_in      = 0.01                ;   % Internal Diameter of column [m]
-    T_wall      = 298.15              ;   % Temperature of column wall [K]
+    T_wall      = 298.15              ;   % Initial wall temperature [K]
     
     ro_total   = 500                  ;   % Solid Bulk Density of Bed [kg/m3]
     dia_p      = 2*2.5e-04            ;   % Radius of the pellets [m]

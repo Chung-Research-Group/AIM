@@ -32,9 +32,10 @@
 
     <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
-    <link rel="stylesheet" type="text/css" href="_static/aim.css?v=d2d31c14" />
+    <link rel="stylesheet" type="text/css" href="_static/aim.css?v=bfeae38e" />
 
   <!-- So that users can add custom icons -->
+  <script src="_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
   <!-- Pre-loaded scripts that we'll load fully later -->
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf" />
@@ -48,7 +49,7 @@
     <link rel="icon" href="_static/AIM_logo.png"/>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
-    <link rel="next" title="Module workflow" href="modules.html" />
+    <link rel="next" title="Module previews" href="modules.html" />
     <link rel="prev" title="Video tutorials" href="tutorials.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
@@ -157,7 +158,7 @@
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="modules.html">
-    Module workflow
+    Module previews
   </a>
 </li>
 
@@ -332,7 +333,7 @@
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="modules.html">
-    Module workflow
+    Module previews
   </a>
 </li>
 
@@ -536,14 +537,25 @@ specifies the pressure values, while the second column specifies the gas uptake 
 <li><p>If the AIF file contains both adsorption and desorption data, only the adsorption data will be read. In case isotherm fitting using desorption data is required, please use a separate input file.</p></li>
 <li><p>The temperature value is read only in <strong>HeatFit</strong> module. <strong>IsoFit</strong> ignores the temperature value.</p></li>
 </ul>
-<p>In addition to isotherm data, IsoFit also requires saturation/total pressure (<span class="math notranslate nohighlight">\(P_{0}\)</span>) to calculate the relative pressure in the case when user choose either <strong>Auto</strong> or <strong>Dubinin-Astakhov</strong>, <strong>Klotz</strong>, and <strong>Do-Do</strong> models.
-The <span class="math notranslate nohighlight">\(P_{0}\)</span> can be specified via one of the following methods:</p>
+<p><strong>Dubinin–Astakhov</strong>, <strong>Klotz</strong> and <strong>Do–Do</strong> use relative pressure
+<span class="math notranslate nohighlight">\(x=P/P_0\)</span>. In the redesigned IsoFit workspace, check <strong>Pressure data</strong>
+and the displayed range before fitting these models.</p>
 <ul class="simple">
-<li><p>In the meta information of the isotherm data file using the tag listed in the Table below.</p></li>
-<li><p>In the app itself using the <span class="math notranslate nohighlight">\(P_{0}\)</span> entry field.</p></li>
-<li><p>By directly specifying the relative pressure values instead of pressure values in the isotherm data file.
-In this case, specify <span class="math notranslate nohighlight">\(P_{0}=1\)</span> in the <span class="math notranslate nohighlight">\(P_{0}\)</span> entry field.</p></li>
+<li><p>For <strong>Absolute pressure</strong>, supply the saturation pressure at the measurement
+temperature in the same units as the pressure column. Enter it in IsoFit
+or give a single <code class="docutils literal notranslate"><span class="pre">#sat_pressure</span></code> value in a text file or spreadsheet.
+Use a decimal point in text files, for example <code class="docutils literal notranslate"><span class="pre">#sat_pressure</span> <span class="pre">10.5</span></code>.
+In AIF files all values in the <code class="docutils literal notranslate"><span class="pre">_adsorp_p0</span></code> column must agree. Editing
+the pressure unit clears the previous saturation pressure. Enter it
+again in the new unit.</p></li>
+<li><p>For a column already containing <span class="math notranslate nohighlight">\(P/P_0\)</span>, select <strong>Relative (P/P₀)</strong>
+or specify <code class="docutils literal notranslate"><span class="pre">P/P0</span></code> as the pressure unit in the file. IsoFit uses a fixed
+scale of 1 and leaves the values unchanged.</p></li>
 </ul>
+<p>The range must satisfy <span class="math notranslate nohighlight">\(0 \leq x \leq 1\)</span>. A maximum pressure below
+one in a physical unit such as bar can still represent absolute pressure.
+Check the pressure basis even when the fit looks good. The confidence
+limits treat the supplied saturation pressure as fixed.</p>
 <div class="pst-scrollable-table-container"><table class="table" id="id1">
 <caption><span class="caption-text">Tags for meta information in input files</span><a class="headerlink" href="#id1" title="Link to this table">#</a></caption>
 <thead>
@@ -638,7 +650,7 @@ The user is advised not to modify the extension and keywords in the output file,
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">Module workflow</p>
+        <p class="prev-next-title">Module previews</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
