@@ -85,13 +85,14 @@ classdef BreakLabPreview < AIMModulePreview
                 return
             end
 
-            % Release the previous profiles before allocating a new solution.
-            app.clear_results();
             if ~app.validate_inputs()
-                app.status('Simulation failed. Check the inputs in Validation.',app.UI.red);
+                app.status('Simulation did not start. Check the inputs in Validation.',app.UI.red);
                 app.log_message(app.UI.Status.Text);
                 return
             end
+            % Release the previous profiles only when the new run can start.
+            app.clear_results();
+            app.update_overview();
             app.run_simulation('Running breakthrough simulation...');
         end
 
