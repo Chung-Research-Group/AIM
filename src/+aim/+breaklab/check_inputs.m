@@ -52,10 +52,13 @@ function issues = check_inputs(s)
         for j = 1:info.num_params
             value = p(j+1);
             param = info.name_params{j};
-            if ~isfinite(value)
-                add('Adsorption isotherms',name,['Enter a finite value for ' param '.'],k);
+            if ~isreal(value) || ~isfinite(value)
+                add('Adsorption isotherms',name,['Enter a finite real value for ' param '.'],k);
             elseif value<=0 && (startsWith(param,'n') || strcmp(param,'q_sat') || strcmp(param,'b'))
                 add('Adsorption isotherms',name,['Enter a positive value for ' param '.'],k);
+            elseif value<0 && ~strcmp(param,'theta')
+                % Dual-site capacities and affinities, and Quadratic and BET c, may be zero.
+                add('Adsorption isotherms',name,['Enter a nonnegative value for ' param '.'],k);
             end
         end
         if s.CalcMode && (~isfinite(p(8)) || ~isfinite(p(9)) || p(9)<=0)
