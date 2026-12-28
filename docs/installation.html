@@ -485,7 +485,7 @@
 <li><p>Download the installer from the
 <a class="reference external" href="https://github.com/Chung-Research-Group/AIM/tree/main/bin">bin directory</a>.</p></li>
 <li><p>Run it and follow the installation prompts.</p></li>
-<li><p>Install the matching MATLAB Runtime if prompted.</p></li>
+<li><p>Install MATLAB Runtime R2024a if prompted by this version 1.0 installer.</p></li>
 </ol>
 <p>The compiled application runs on Windows without a MATLAB license. The
 version 1.0 installer has the original interface. To follow the annotated
@@ -493,7 +493,7 @@ version 1.0 installer has the original interface. To follow the annotated
 </section>
 <section id="run-from-source">
 <span id="id1"></span><h2>Run from source<a class="headerlink" href="#run-from-source" title="Link to this heading">#</a></h2>
-<p>Source use requires MATLAB R2024a or newer.</p>
+<p>Source use requires MATLAB R2025a or newer.</p>
 <div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">git clone https://github.com/Chung-Research-Group/AIM.git</span>
 <span class="go">cd AIM</span>
 </pre></div>
@@ -519,10 +519,13 @@ launcher leaves the module windows open.</p>
 </section>
 <section id="build-a-standalone-application">
 <h2>Build a standalone application<a class="headerlink" href="#build-a-standalone-application" title="Link to this heading">#</a></h2>
-<p>Packaging requires MATLAB Compiler R2024a or newer. Open <code class="docutils literal notranslate"><span class="pre">AIM_Build.prj</span></code> and
-use MATLAB’s <strong>Package</strong> action. Standalone builds are platform-dependent and
-must use a MATLAB Runtime version matching the MATLAB Compiler release and
-update used for packaging.</p>
+<p>Use MATLAB R2025a or newer on Windows with the matching MATLAB Compiler.
+To build the installer for <strong>MATLAB Runtime R2025b</strong>, open <code class="docutils literal notranslate"><span class="pre">AIM_Build.prj</span></code>
+in MATLAB R2025b. The project uses web delivery, so the installer downloads
+the required Runtime components from MathWorks during installation.</p>
+<p>The compiler release determines the Runtime release. For example, a build
+made in R2025a requires Runtime R2025a. An existing Runtime installation
+must have the same release and an equal or later update level.</p>
 <p>See the repository’s
 <a class="reference external" href="https://github.com/Chung-Research-Group/AIM/blob/main/build/README.md">build guide</a>
 for deployment details.</p>

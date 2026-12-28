@@ -35,6 +35,11 @@ and select **Try example** to load the isothermal case shown here.
       Set the duration under **Numerical settings**. Select **Validate inputs**
       and check **Overview** or follow the issues listed in **Validation**.
 
+      Single-site capacities, affinities and model exponents must be positive.
+      Dual-site capacities and affinities can be zero for an unused site.
+      The Quadratic and BET coefficients ``c`` must be nonnegative. The Temkin
+      parameter ``theta`` can have either sign.
+
    .. tab-item:: Save results
 
       .. image:: _static/BreakLab_save.png
@@ -48,10 +53,11 @@ and select **Try example** to load the isothermal case shown here.
       **Normalized mole fractions** saves all recorded times and column nodes
       for the selected gases.
 
-If you stop a run after it has collected results, you can inspect and save
-the partial results. **Resume** is available when the inputs match the
-stopped run. See the :ref:`BreakLab video tutorial <BreakLab-label>` for
-the original interface.
+If **Run** finds invalid inputs, BreakLab keeps the previous results available
+for inspection and export. A new simulation replaces them once validation
+passes. If you stopped a run manually, restore all its inputs to enable
+**Resume** and continue from the saved state. See the
+:ref:`BreakLab video tutorial <BreakLab-label>` for the original interface.
 
 Mathematical Model
 ---------------------------------------------

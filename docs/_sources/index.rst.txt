@@ -54,7 +54,7 @@ Start here
       :link-type: doc
 
       Use the Windows standalone installer or run the application from MATLAB
-      R2024a or newer.
+      R2025a or newer.
 
    .. grid-item-card:: Watch the tutorials
       :link: tutorials

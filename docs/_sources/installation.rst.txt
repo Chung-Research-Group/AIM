@@ -10,7 +10,7 @@ The repository contains a Windows installer at
 1. Download the installer from the
    `bin directory <https://github.com/Chung-Research-Group/AIM/tree/main/bin>`_.
 2. Run it and follow the installation prompts.
-3. Install the matching MATLAB Runtime if prompted.
+3. Install MATLAB Runtime R2024a if prompted by this version 1.0 installer.
 
 The compiled application runs on Windows without a MATLAB license. The
 version 1.0 installer has the original interface. To follow the annotated
@@ -21,7 +21,7 @@ version 1.0 installer has the original interface. To follow the annotated
 Run from source
 ---------------
 
-Source use requires MATLAB R2024a or newer.
+Source use requires MATLAB R2025a or newer.
 
 .. code-block:: console
 
@@ -52,10 +52,14 @@ launcher leaves the module windows open.
 Build a standalone application
 ------------------------------
 
-Packaging requires MATLAB Compiler R2024a or newer. Open ``AIM_Build.prj`` and
-use MATLAB's **Package** action. Standalone builds are platform-dependent and
-must use a MATLAB Runtime version matching the MATLAB Compiler release and
-update used for packaging.
+Use MATLAB R2025a or newer on Windows with the matching MATLAB Compiler.
+To build the installer for **MATLAB Runtime R2025b**, open ``AIM_Build.prj``
+in MATLAB R2025b. The project uses web delivery, so the installer downloads
+the required Runtime components from MathWorks during installation.
+
+The compiler release determines the Runtime release. For example, a build
+made in R2025a requires Runtime R2025a. An existing Runtime installation
+must have the same release and an equal or later update level.
 
 See the repository's
 `build guide <https://github.com/Chung-Research-Group/AIM/blob/main/build/README.md>`_

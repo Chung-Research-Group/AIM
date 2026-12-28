@@ -502,6 +502,10 @@ Under <strong>Adsorption isotherms</strong>, select a gas and use <strong>Import
 to load a compatible fit from <a class="reference internal" href="isofit.html"><span class="doc">IsoFit</span></a> or <a class="reference internal" href="heatfit.html"><span class="doc">HeatFit</span></a>.
 Set the duration under <strong>Numerical settings</strong>. Select <strong>Validate inputs</strong>
 and check <strong>Overview</strong> or follow the issues listed in <strong>Validation</strong>.</p>
+<p>Single-site capacities, affinities and model exponents must be positive.
+Dual-site capacities and affinities can be zero for an unused site.
+The Quadratic and BET coefficients <code class="docutils literal notranslate"><span class="pre">c</span></code> must be nonnegative. The Temkin
+parameter <code class="docutils literal notranslate"><span class="pre">theta</span></code> can have either sign.</p>
 </div>
 <input id="sd-tab-item-2" name="sd-tab-set-0" type="radio">
 <label class="sd-tab-label" for="sd-tab-item-2">
@@ -515,10 +519,11 @@ rows and units shown in <strong>Results</strong>. Choosing a variable such as
 for the selected gases.</p>
 </div>
 </div>
-<p>If you stop a run after it has collected results, you can inspect and save
-the partial results. <strong>Resume</strong> is available when the inputs match the
-stopped run. See the <a class="reference internal" href="tutorials.html#breaklab-label"><span class="std std-ref">BreakLab video tutorial</span></a> for
-the original interface.</p>
+<p>If <strong>Run</strong> finds invalid inputs, BreakLab keeps the previous results available
+for inspection and export. A new simulation replaces them once validation
+passes. If you stopped a run manually, restore all its inputs to enable
+<strong>Resume</strong> and continue from the saved state. See the
+<a class="reference internal" href="tutorials.html#breaklab-label"><span class="std std-ref">BreakLab video tutorial</span></a> for the original interface.</p>
 <section id="mathematical-model">
 <h2>Mathematical Model<a class="headerlink" href="#mathematical-model" title="Link to this heading">#</a></h2>
 <p>The mathematical model of BreakLab is based on the following assumptions:</p>
