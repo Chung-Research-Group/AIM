@@ -47,13 +47,13 @@ The bundled Windows installer shows the original interface. Select a screenshot 
 
 1. Download [`bin/AIM_Installer_v_1.0.exe`](bin/AIM_Installer_v_1.0.exe).
 2. Run the installer and follow its prompts.
-3. Install the matching MATLAB Runtime when prompted. A MATLAB license is not required to run the compiled application.
+3. Install MATLAB Runtime R2024a if prompted by this version 1.0 installer. Running the compiled application requires no MATLAB license.
 
 The bundled installer is Windows-only. Treat executables downloaded from GitHub with the same care as any third-party binary and verify that this repository is the source.
 
 ### Run from source
 
-Running the application from source requires MATLAB R2024a or newer.
+Running the application from source requires MATLAB R2025a or newer.
 
 ```bash
 git clone https://github.com/Chung-Research-Group/AIM.git
@@ -74,8 +74,9 @@ launcher leaves your workspaces open.
 selection from the current MATLAB session.
 
 You can also run [Main_app.mlapp](src/Main_app.mlapp) in App Designer.
-Building a standalone application from `AIM_Build.prj` requires MATLAB
-Compiler. See [the build guide](build/README.md).
+To build a Windows installer that downloads MATLAB Runtime R2025b, use
+MATLAB and MATLAB Compiler R2025b with `AIM_Build.prj`. See the
+[build guide](build/README.md) for other releases.
 
 ## Example data
 
@@ -88,7 +89,7 @@ Call them by their full names, for example `aim.examples('IsoFit')` or
 `aim.io.read_bliso(filename)`. The `ui`, `io`, `fit` and `breaklab` namespaces
 group interface controls, file handling, fitting and simulation helpers.
 
-The supported development baseline is MATLAB R2024a or newer. From the repository root, run:
+Development requires MATLAB R2025a or newer. Run these checks from the repository root.
 
 ```matlab
 buildtool check

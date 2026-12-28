@@ -62,6 +62,9 @@ has not changed since [1.0.0].
 
 ### Changed
 
+- Running or building AIM from source now requires MATLAB R2025a or newer.
+  Use MATLAB Compiler R2025b to create a Windows installer that downloads
+  MATLAB Runtime R2025b during installation.
 - The four workspaces show results to four or five decimal places and use
   scientific notation for small values. Exports use the full-precision data.
 - **IsoFit** now requires a saturation pressure or an explicit relative
@@ -104,6 +107,11 @@ has not changed since [1.0.0].
 - **MixPred and BreakLab** handle zero partial pressures without including
   absent components in the IAST iteration. The Toth grand potential retains
   accuracy near saturation, and AIM reports pressures outside the BET domain.
+- **BreakLab** keeps the last results available for export when input
+  validation prevents a run. Restoring the inputs of a manually stopped
+  simulation also restores the **Resume** option.
+- **BreakLab** rejects negative dual-site capacities and affinities and
+  negative `c` values for Quadratic and BET isotherms before simulation.
 - **BreakLab** starts the column wall at the specified initial wall
   temperature in nonisothermal simulations. Previously, the wall interior
   started at the feed temperature even when a different value was entered.
