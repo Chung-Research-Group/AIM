@@ -286,27 +286,24 @@ classdef BreakLabPreview < AIMModulePreview
             ui.Flow.ValueChangedFcn = @(~,~) app.change_flow_unit();
             ui.Count.ValueChangedFcn = @(~,~) app.component_count();
 
-            % Keep the simulation and result controls visible while inputs scroll.
+            % Add input validation and defaults above the shared action buttons.
             actions = ui.Run.Parent;
-            actions.RowHeight = {31,44,32};
-            actions.RowSpacing = 6;
-            actions.Parent.RowHeight{3} = 127;
+            actions.RowHeight = [{31} actions.RowHeight];
+            aim.ui.pin(actions);
             ui.Export.Text = 'Save results...';
             ui.Export.Layout.Row = 3;
-            ui.Export.Layout.Column = 2;
             ui.Run.Layout.Row = 2;
-            ui.Run.Layout.Column = [1 2];
-            ui.Run.FontSize = 16;
             ui.Run.Enable = true;
             ui.Reset.Text = 'Restore defaults';
+            ui.Reset.Layout.Row = 1;
             ui.Reset.Layout.Column = 2;
-            actions.ColumnWidth = {'1x','1x'};
             ui.Validate = uibutton(actions,'Text','Validate inputs','ButtonPushedFcn',@(~,~) app.validate_inputs());
             ui.Validate.Layout.Row = 1;
             ui.Validate.Layout.Column = 1;
             ui.Clear = uibutton(actions,'Text','Clear results','ButtonPushedFcn',@(~,~) app.clear_request());
             ui.Clear.Layout.Row = 3;
             ui.Clear.Layout.Column = 1;
+            set([ui.Validate ui.Clear],'BackgroundColor',ui.Reset.BackgroundColor);
 
             editor = app.tab(ui.Views,'Input',{'1x',0});
             editor.RowSpacing = 0;

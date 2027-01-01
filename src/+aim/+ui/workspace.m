@@ -48,17 +48,16 @@ function ui = workspace(fig, module, action)
     ui.Help = uibutton(header, 'Text', 'Help', 'BackgroundColor', paper);
     ui.Help.ButtonPushedFcn = @(~,~) uialert(fig,aim.ui.preview_help(module), ...
         ['Using ' module],'Interpreter','html','Icon','info');
-    fitting = ismember(module, {'IsoFit','HeatFit'});
     left = uigridlayout(body, [2 1]);
     left.Layout.Row = 2;
     left.Layout.Column = 1;
     left.Padding = [0 0 0 0];
     left.RowSpacing = 4;
     left.BackgroundColor = paper;
-    if fitting
-        left.RowHeight = {'1x', 90};
+    if ismember(module, {'IsoFit','HeatFit'})
+        left.RowHeight = {'1x', 0};
     else
-        left.RowHeight = {0, '1x', 44};
+        left.RowHeight = {0, '1x', 0};
         ui.Pinned = aim.ui.make_grid(left, {0});
         ui.Pinned.Padding = [14 8 14 0];
     end
@@ -67,25 +66,15 @@ function ui = workspace(fig, module, action)
     ui.Inputs.RowSpacing = 6;
     ui.Inputs.BackgroundColor = paper;
 
-    actions = uigridlayout(left, [1 3]);
-    actions.BackgroundColor = paper;
+    % Keep the primary action above two equal-width buttons in every module.
+    actions = aim.ui.make_grid(left, {44, 32}, {'1x', '1x'});
     actions.Padding = [14 8 14 0];
-    actions.ColumnSpacing = 6;
-    actions.ColumnWidth = {53, '1x', 133};
-    ui.Reset = uibutton(actions, 'Text', 'Reset', 'BackgroundColor', paper);
-    ui.Run = uibutton(actions, 'Text', action, 'FontSize', 14, 'FontWeight', 'bold', ...
+    ui.Run = uibutton(actions, 'Text', action, 'FontSize', 16, 'FontWeight', 'bold', ...
         'BackgroundColor', ui.blue, 'FontColor', paper, 'Enable', 'off');
+    ui.Run.Layout.Column = [1 2];
+    ui.Reset = uibutton(actions, 'Text', 'Reset', 'BackgroundColor', paper);
     ui.Export = uibutton(actions, 'Text', 'Export', 'Enable', 'off', 'BackgroundColor', paper);
-    if fitting
-        actions.RowHeight = {44, 32};
-        actions.RowSpacing = 6;
-        ui.Export.Layout.Row = 2;
-        ui.Export.Layout.Column = 2;
-        ui.Reset.Layout.Row = 2;
-        ui.Run.Layout.Column = [1 2];
-        ui.Run.FontSize = 16;
-        actions.ColumnWidth = {'1x', '1x'};
-    end
+    aim.ui.pin(actions);
 
     ui.Main = uigridlayout(body, [2 1]);
     ui.Main.Layout.Row = 2;

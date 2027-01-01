@@ -176,7 +176,9 @@ classdef MixPredPreview < AIMModulePreview
             ui.Method = app.input(ui.Pinned,'Mixture model','dropdown','Items',{'IAST','Extended Langmuir'});
             aim.ui.pin(ui.Pinned);
             left = ui.Inputs;
-            left.RowHeight = {29,30,29,25,27,27,27,27,23,23,100};
+            left.RowHeight = {30,30,30,25,27,27,27,27,23,23,100};
+            left.RowSpacing = 4;
+            left.Padding = [14 4 14 4];
             row = aim.ui.make_grid(left,{'1x'},{'1x','1x'});
             uilabel(row,'Text','Data','FontSize',15,'FontWeight','bold');
             ui.Example = uibutton(row,'Text','Try example','ButtonPushedFcn',@(~,~) app.import_files(true));
