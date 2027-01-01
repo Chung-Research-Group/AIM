@@ -16,7 +16,7 @@ with equal mole fractions of CH₄ and CO₂.
 
       .. image:: _static/MixPred.png
          :width: 100%
-         :alt: MixPred pressure grid and plot controls beside the CH₄ and CO₂ uptake curves and the results at each pressure.
+         :alt: MixPred pressure grid, CH₄ and CO₂ uptake curves and results. Predict spans the left panel above Reset and Save results.
 
       Choose **IAST** and **Log (exponents)**. Set the start to 0, the end
       to 6 and **Points** to 100. This gives 100 pressures from 1 to
@@ -30,20 +30,22 @@ with equal mole fractions of CH₄ and CO₂.
          :width: 100%
          :alt: The Data tab shows the CH₄ and CO₂ feed, the selected CO₂ isotherm, its equation and four editable DS-Langmuir coefficients.
 
-      You can mix imported and manually entered isotherms in the same feed.
+      In this example, MixPred reads the CH₄ isotherm from a file. For
+      CO₂, enter the four DS-Langmuir coefficients shown above.
 
-      1. Choose **Add component** to enter a gas manually. To add gases
-         from :doc:`isofit` or :doc:`heatfit` files, open **Data** and
-         choose **Import .bliso** next to the model list. Each file adds
-         one component.
-      2. In **Feed composition**, edit the component names and feed
-         fractions. If the total differs from one, check **Preview** and
-         select **Normalize** to apply the proposed fractions.
-      3. In **Isotherm specification**, select a gas and its model. Check
-         the equation and edit the **Value** column using the units shown.
-         Changing the model clears only that gas's coefficients. Editing
-         an imported gas leaves its original file unchanged.
-      4. Choose **Predict** to update the results.
+      1. On the **Data** tab, choose **Import .bliso** next to the model
+         list to load a fit from :doc:`isofit` or :doc:`heatfit`. Each file
+         adds one gas. To enter the coefficients yourself, choose
+         **Add component**.
+      2. Enter the gas names and mole fractions under **Feed composition**.
+         If the fractions don't add up to one, **Preview** shows how they
+         would change. Select **Normalize** to accept those values.
+      3. Under **Isotherm specification**, select the gas and model.
+         Check the equation, then enter the coefficients in the **Value**
+         column using the units shown. Changing the model clears only
+         that gas's coefficients. Edits to an imported fit leave your
+         original file unchanged.
+      4. Select **Predict** to update the plot and results table.
 
    .. tab-item:: Save results
 
@@ -57,8 +59,22 @@ with equal mole fractions of CH₄ and CO₂.
       **AIM mixture** (``.blmix``) to save pressure and uptake only.
 
 See the :ref:`MixPred video tutorial <MixPred-label>` for the original
-interface. The two prediction methods are described below.
+interface.
 
+Checking pressure coverage
+--------------------------
+
+Use isotherms measured at the same temperature for all gases. Express
+absolute pressure in Pa and uptake in mol/kg.
+
+With **Log (exponents)**, enter 0 and 6 for a range of 1 to 1,000,000 Pa.
+Before choosing the upper limit, check how far the measurements for
+each pure gas extend.
+
+Extended Langmuir evaluates each isotherm at the gas's partial pressure.
+IAST uses a fictitious pressure that can exceed the total mixture
+pressure. A prediction can therefore require extrapolation even when
+the total pressure is within the range you measured.
 
 Extended Dual-site Langmuir Model (EDSL)
 ---------------------------------------------
@@ -79,7 +95,8 @@ Note that the EDSL model is thermodynamically consistent only when the saturatio
    q_{sat, 2, 1}=q_{sat, 2, 2}=q_{sat, 2, 3}= ... q_{sat, 2, N}
 
 .. note::
-   The EDSL model in **MixPred** is applicable only when the isotherm of each individual component is described using the Langmuir isotherm model.
+   To use **Extended Langmuir**, choose SS-Langmuir or DS-Langmuir
+   for each gas.
 
 Ideal Adsorbed Solution Theory (IAST)
 ---------------------------------------------
@@ -111,7 +128,11 @@ IAST states that adsorption equilibrium is achieved when the reduced grand poten
 .. math::
    \psi_{1}^{*} = \psi_{2}^{*} = \psi_{3}^{*} = ... \psi_{N}^{*}
 
-In **MixPred**, the IAST equations above are solved for :math:`2N` unknowns, :math:`P_{i}^{*}` and :math:`x_{i}`. The mixture adsorption loading for each component is then calculated using
+For two or more active gases, MixPred uses Newton's method to find the
+fictitious pressures. It then calculates the adsorbed mole fraction of
+each gas as :math:`x_i = P_i/P_i^*`. If only one gas is active, its
+fictitious pressure equals its partial pressure. MixPred calculates
+the total uptake and each component's uptake as follows.
 
 .. math::
    q_{tot} = \frac{1}{\sum_{i}^{N}\,\left(\frac{x_{i}}{q_{i}^{*}(P_{i}^{*})}\right)} \\

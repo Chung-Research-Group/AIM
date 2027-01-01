@@ -32,7 +32,7 @@
 
     <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
-    <link rel="stylesheet" type="text/css" href="_static/aim.css?v=bfeae38e" />
+    <link rel="stylesheet" type="text/css" href="_static/aim.css?v=e76bf932" />
 
   <!-- So that users can add custom icons -->
   <script src="_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
@@ -44,7 +44,8 @@
     <script src="_static/doctools.js?v=9bcbadda"></script>
     <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="_static/design-tabs.js?v=f930bc37"></script>
-    <script async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'heatfit';</script>
     <link rel="icon" href="_static/AIM_logo.png"/>
     <link rel="index" title="Index" href="genindex.html" />
@@ -136,43 +137,36 @@
   <ul class="bd-navbar-elements navbar-nav">
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="installation.html">
-    Installation
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="tutorials.html">
-    Video tutorials
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="input-output.html">
-    Input and output data files
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="modules.html">
-    Module previews
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="isofit.html">
-    IsoFit
+  <a class="nav-link nav-internal" href="getting-started.html">
+    Getting started
   </a>
 </li>
 
 
 <li class="nav-item current active">
-  <a class="nav-link nav-internal" href="#">
-    HeatFit
+  <a class="nav-link nav-internal" href="modules.html">
+    Desktop application
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="ai-assistants.html">
+    Use AIM with agents
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="matlab-api.html">
+    MATLAB API
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="examples.html">
+    Scientific examples
   </a>
 </li>
 
@@ -183,27 +177,6 @@
                     More
                 </button>
                 <ul id="pst-nav-more-links" class="dropdown-menu">
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="mixpred.html">
-    MixPred
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="breaklab.html">
-    BreakLab
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="examples.html">
-    Example and publication data
-  </a>
-</li>
-
 
 <li class=" ">
   <a class="nav-link dropdown-item nav-internal" href="development.html">
@@ -295,7 +268,7 @@
 
 
       <dialog id="pst-primary-sidebar-modal"></dialog>
-      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
 
 
 
@@ -311,64 +284,36 @@
   <ul class="bd-navbar-elements navbar-nav">
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="installation.html">
-    Installation
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="tutorials.html">
-    Video tutorials
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="input-output.html">
-    Input and output data files
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="modules.html">
-    Module previews
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="isofit.html">
-    IsoFit
+  <a class="nav-link nav-internal" href="getting-started.html">
+    Getting started
   </a>
 </li>
 
 
 <li class="nav-item current active">
-  <a class="nav-link nav-internal" href="#">
-    HeatFit
+  <a class="nav-link nav-internal" href="modules.html">
+    Desktop application
   </a>
 </li>
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="mixpred.html">
-    MixPred
+  <a class="nav-link nav-internal" href="ai-assistants.html">
+    Use AIM with agents
   </a>
 </li>
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="breaklab.html">
-    BreakLab
+  <a class="nav-link nav-internal" href="matlab-api.html">
+    MATLAB API
   </a>
 </li>
 
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="examples.html">
-    Example and publication data
+    Scientific examples
   </a>
 </li>
 
@@ -424,6 +369,22 @@
 
   </div>
 
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="input-output.html">Desktop input and output files</a></li>
+<li class="toctree-l1"><a class="reference internal" href="isofit.html">IsoFit</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">HeatFit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mixpred.html">MixPred</a></li>
+<li class="toctree-l1"><a class="reference internal" href="breaklab.html">BreakLab</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+
 
   <div class="sidebar-primary-items__end sidebar-primary__section">
       <div class="sidebar-primary-item">
@@ -459,6 +420,9 @@
         <i class="fa-solid fa-home"></i>
       </a>
     </li>
+
+    <li class="breadcrumb-item"><a href="modules.html" class="nav-link">Desktop application</a></li>
+
     <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">HeatFit</span></li>
   </ul>
 </nav>
@@ -514,9 +478,18 @@ The first three rows control the heat coefficients and the last three
 control the offsets. Select <strong>Apply</strong>, then <strong>Estimate Heat</strong> to refit.</p>
 </div>
 </div>
-<p>Use <strong>Export parameters</strong> to save the fit as a <code class="docutils literal notranslate"><span class="pre">.bliso</span></code> file.
-See the <a class="reference internal" href="tutorials.html#heatfit-label"><span class="std std-ref">HeatFit video tutorial</span></a> for the original
-interface.</p>
+<p>Select <strong>Export parameters</strong> to save a <code class="docutils literal notranslate"><span class="pre">.bliso</span></code> file. If BreakLab
+needs to calculate how uptake changes with temperature, export a
+compatible Clausius–Clapeyron fit. It includes a reference temperature
+and the signed heat of adsorption, ΔH.</p>
+<p>A Virial fit gives pressure and heat at a given uptake. MixPred and
+BreakLab need to calculate uptake at a given pressure, so they can’t
+use a Virial file as an isotherm. The
+<a class="reference internal" href="tutorials.html#heatfit-label"><span class="std std-ref">HeatFit video tutorial</span></a> shows the original interface.</p>
+<p>A fit can converge even when HeatFit can’t estimate the confidence
+limits. Check <strong>Messages</strong> for warnings, then look at the isotherm and
+heat plots separately. A band on one plot doesn’t guarantee a band on
+the other.</p>
 <section id="clausius-clapeyron-equation">
 <h2>Clausius-Clapeyron Equation<a class="headerlink" href="#clausius-clapeyron-equation" title="Link to this heading">#</a></h2>
 <p>The Clausius-Clapeyron is a thermodynamic relationship which expresses the relationship between pressure and temperature for phase change processes.
@@ -728,7 +701,10 @@ are unreliable.</p>
 <aside class="footnote-list brackets">
 <aside class="footnote brackets" id="ga" role="doc-footnote">
 <span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id1">1</a><span class="fn-bracket">]</span></span>
-<p>Dr. Ga Paper.</p>
+<p>S. Ga, N. An, C. Joo and J. Kim, “pyAPEP: An all-in-one software
+package for the automated preparation of adsorption process simulations,”
+<em>Computer Physics Communications</em> <strong>291</strong> (2023), 108830.
+<a class="reference external" href="https://doi.org/10.1016/j.cpc.2023.108830">doi:10.1016/j.cpc.2023.108830</a>.</p>
 </aside>
 </aside>
 </section>

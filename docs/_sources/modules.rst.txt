@@ -1,5 +1,14 @@
-Module previews
-===============
+.. _module-previews:
+
+Desktop application
+===================
+
+Open a module from the AIM launcher. Select **Try example** to use
+the supplied data, or check :doc:`which files you can open and save
+<input-output>` before importing your own measurements.
+
+Module overview
+---------------
 
 Select a module to open its guide, then select any screenshot to enlarge it.
 These previews show AIM :ref:`running from source <run-from-source>` in
@@ -39,14 +48,40 @@ MATLAB R2025b. The version 1.0 Windows installer uses the earlier interface.
 Module workflow
 ---------------
 
-IsoFit and HeatFit save fitted parameters in ``.bliso`` files. Load a
-compatible file for each adsorbing component in MixPred or BreakLab.
-You can also start directly in any module with **Try example**.
+If you've fitted an isotherm in IsoFit or HeatFit, save the parameters
+as a ``.bliso`` file. In MixPred or BreakLab, import one compatible file
+for each adsorbing gas or enter the coefficients by hand. To try a
+module with sample data, select **Try example**.
 
 .. image:: _static/AIM_modules.png
    :alt: Pure-component fits from IsoFit and HeatFit supply equilibrium models for MixPred and BreakLab.
    :align: center
    :width: 760px
 
-The :doc:`input-output` guide defines the shared file formats and metadata. The
-:doc:`tutorials` page provides a complete video for each module.
+For a video of each module in the original interface, see the
+:doc:`tutorials`.
+
+After you edit inputs
+---------------------
+
+After you change an input, AIM keeps the plots and tables on screen.
+The warning means you're still looking at the previous calculation.
+If you save the results now, that's the calculation you'll export.
+
+Run the calculation again to update the results. Restoring the original
+inputs clears the warning. In BreakLab it also enables
+:ref:`Resume <breaklab-resume>` if you stopped the simulation manually
+and BreakLab saved the solver state.
+
+AIM rounds the numbers in the tables. Save the parameters or results
+to keep their full precision.
+
+.. toctree::
+   :hidden:
+   :maxdepth: 1
+
+   input-output
+   isofit
+   heatfit
+   mixpred
+   breaklab

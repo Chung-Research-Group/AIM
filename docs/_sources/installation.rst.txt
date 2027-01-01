@@ -21,19 +21,37 @@ version 1.0 installer has the original interface. To follow the annotated
 Run from source
 ---------------
 
-Source use requires MATLAB R2025a or newer.
+Use MATLAB R2025a or newer. To fit data in IsoFit or HeatFit, install
+Optimization Toolbox. If you plan to use **MultiStart**, you'll also
+need Global Optimization Toolbox.
+
+.. _aim-source-setup:
+
+Set up the source folder
+~~~~~~~~~~~~~~~~~~~~~~~~
 
 .. code-block:: console
 
    git clone https://github.com/Chung-Research-Group/AIM.git
    cd AIM
 
-In MATLAB, set **Current Folder** to the repository root (the folder that
-contains ``src``). Run these commands in the Command Window.
+In MATLAB, set **Current Folder** to the AIM folder that contains
+``src`` and ``isofit-example.json``. Run this command once per session.
 
 .. code-block:: matlab
 
    addpath('src')
+
+You can now :doc:`use AIM with your own AI agent <ai-assistants>` or
+:doc:`run a study from MATLAB <matlab-api>`.
+
+Open the desktop app
+~~~~~~~~~~~~~~~~~~~~
+
+To open the launcher, run the following command in the same session.
+
+.. code-block:: matlab
+
    Main_app
 
 .. figure:: _static/AIM_launcher.png
@@ -56,6 +74,9 @@ Use MATLAB R2025a or newer on Windows with the matching MATLAB Compiler.
 To build the installer for **MATLAB Runtime R2025b**, open ``AIM_Build.prj``
 in MATLAB R2025b. The project uses web delivery, so the installer downloads
 the required Runtime components from MathWorks during installation.
+
+The installer packages the desktop app, its calculations and the
+example data. MATLAB Runtime runs the compiled app.
 
 The compiler release determines the Runtime release. For example, a build
 made in R2025a requires Runtime R2025a. An existing Runtime installation

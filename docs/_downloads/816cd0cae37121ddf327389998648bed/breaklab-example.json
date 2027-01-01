@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "module": "BreakLab",
+  "data": {
+    "file": "manuscript_data/Section-8.2-BreakLab Isothermal Case Study/BreakLab Breaktrhough Simulation/CO2_CH4_He_BreakLabSimConfig.json"
+  },
+  "duration_s": 3,
+  "outputs": [
+    "outlet"
+  ]
+}

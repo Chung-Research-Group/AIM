@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "module": "Workflow",
+  "adsorbent": "CALF-20",
+  "components": [
+    {
+      "name": "CH4",
+      "feed_fraction": 0.5,
+      "selected_model": "Toth",
+      "fit": {
+        "schema_version": 1,
+        "module": "IsoFit",
+        "data": {
+          "file": "manuscript_data/Section-8.2-BreakLab Isothermal Case Study/IsoFit Isotherm Fitting/CALF_20_methane_298K.csv",
+          "columns": "P,q,error",
+          "pressure_basis": "absolute",
+          "pressure_unit": "Pa",
+          "uptake_unit": "mol/kg",
+          "temperature_K": 298
+        },
+        "models": [
+          "SS-Langmuir",
+          "Toth"
+        ],
+        "solver": {
+          "algorithm": "trust-region-reflective",
+          "weighting": "Uniform"
+        }
+      }
+    },
+    {
+      "name": "CO2",
+      "feed_fraction": 0.5,
+      "selected_model": "DS-Langmuir",
+      "fit": {
+        "schema_version": 1,
+        "module": "HeatFit",
+        "method": "Clausius-Clapeyron",
+        "data": {
+          "files": [
+            "manuscript_data/Section-8.3-Heatfit Case Study/CALF_20_CO2_273K.csv",
+            "manuscript_data/Section-8.3-Heatfit Case Study/CALF_20_CO2_298K.csv",
+            "manuscript_data/Section-8.3-Heatfit Case Study/CALF_20_CO2_323K.csv"
+          ],
+          "columns": "P,q,error",
+          "pressure_basis": "absolute",
+          "pressure_unit": "Pa",
+          "uptake_unit": "mol/kg",
+          "temperatures_K": [
+            273,
+            298,
+            323
+          ]
+        },
+        "models": [
+          "SS-Langmuir",
+          "DS-Langmuir"
+        ],
+        "reference_temperature_K": 298,
+        "solver": {
+          "algorithm": "auto",
+          "weighting": "Uniform"
+        }
+      }
+    }
+  ],
+  "mixture": {
+    "method": "IAST",
+    "pressure": {
+      "start_Pa": 10,
+      "end_Pa": 10000,
+      "points": 60,
+      "spacing": "log"
+    }
+  },
+  "breakthrough": {
+    "data": {
+      "file": "manuscript_data/Section-8.2-BreakLab Isothermal Case Study/BreakLab Breaktrhough Simulation/CO2_CH4_He_BreakLabSimConfig.json"
+    },
+    "duration_s": 3,
+    "feed_temperature_K": 298
+  }
+}

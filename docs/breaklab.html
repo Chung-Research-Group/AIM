@@ -32,7 +32,7 @@
 
     <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
-    <link rel="stylesheet" type="text/css" href="_static/aim.css?v=bfeae38e" />
+    <link rel="stylesheet" type="text/css" href="_static/aim.css?v=e76bf932" />
 
   <!-- So that users can add custom icons -->
   <script src="_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
@@ -44,12 +44,13 @@
     <script src="_static/doctools.js?v=9bcbadda"></script>
     <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="_static/design-tabs.js?v=f930bc37"></script>
-    <script async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'breaklab';</script>
     <link rel="icon" href="_static/AIM_logo.png"/>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
-    <link rel="next" title="Example and publication data" href="examples.html" />
+    <link rel="next" title="Use AIM with your own AI agent" href="ai-assistants.html" />
     <link rel="prev" title="MixPred" href="mixpred.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
@@ -136,43 +137,36 @@
   <ul class="bd-navbar-elements navbar-nav">
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="installation.html">
-    Installation
+  <a class="nav-link nav-internal" href="getting-started.html">
+    Getting started
   </a>
 </li>
 
 
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="tutorials.html">
-    Video tutorials
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="input-output.html">
-    Input and output data files
-  </a>
-</li>
-
-
-<li class="nav-item ">
+<li class="nav-item current active">
   <a class="nav-link nav-internal" href="modules.html">
-    Module previews
+    Desktop application
   </a>
 </li>
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="isofit.html">
-    IsoFit
+  <a class="nav-link nav-internal" href="ai-assistants.html">
+    Use AIM with agents
   </a>
 </li>
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="heatfit.html">
-    HeatFit
+  <a class="nav-link nav-internal" href="matlab-api.html">
+    MATLAB API
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="examples.html">
+    Scientific examples
   </a>
 </li>
 
@@ -183,27 +177,6 @@
                     More
                 </button>
                 <ul id="pst-nav-more-links" class="dropdown-menu">
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="mixpred.html">
-    MixPred
-  </a>
-</li>
-
-
-<li class=" current active">
-  <a class="nav-link dropdown-item nav-internal" href="#">
-    BreakLab
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="examples.html">
-    Example and publication data
-  </a>
-</li>
-
 
 <li class=" ">
   <a class="nav-link dropdown-item nav-internal" href="development.html">
@@ -295,7 +268,7 @@
 
 
       <dialog id="pst-primary-sidebar-modal"></dialog>
-      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
 
 
 
@@ -311,64 +284,36 @@
   <ul class="bd-navbar-elements navbar-nav">
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="installation.html">
-    Installation
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="tutorials.html">
-    Video tutorials
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="input-output.html">
-    Input and output data files
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="modules.html">
-    Module previews
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="isofit.html">
-    IsoFit
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="heatfit.html">
-    HeatFit
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="mixpred.html">
-    MixPred
+  <a class="nav-link nav-internal" href="getting-started.html">
+    Getting started
   </a>
 </li>
 
 
 <li class="nav-item current active">
-  <a class="nav-link nav-internal" href="#">
-    BreakLab
+  <a class="nav-link nav-internal" href="modules.html">
+    Desktop application
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="ai-assistants.html">
+    Use AIM with agents
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="matlab-api.html">
+    MATLAB API
   </a>
 </li>
 
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="examples.html">
-    Example and publication data
+    Scientific examples
   </a>
 </li>
 
@@ -424,6 +369,22 @@
 
   </div>
 
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="input-output.html">Desktop input and output files</a></li>
+<li class="toctree-l1"><a class="reference internal" href="isofit.html">IsoFit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="heatfit.html">HeatFit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mixpred.html">MixPred</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">BreakLab</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+
 
   <div class="sidebar-primary-items__end sidebar-primary__section">
       <div class="sidebar-primary-item">
@@ -459,6 +420,9 @@
         <i class="fa-solid fa-home"></i>
       </a>
     </li>
+
+    <li class="breadcrumb-item"><a href="modules.html" class="nav-link">Desktop application</a></li>
+
     <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">BreakLab</span></li>
   </ul>
 </nav>
@@ -519,11 +483,25 @@ rows and units shown in <strong>Results</strong>. Choosing a variable such as
 for the selected gases.</p>
 </div>
 </div>
-<p>If <strong>Run</strong> finds invalid inputs, BreakLab keeps the previous results available
-for inspection and export. A new simulation replaces them once validation
-passes. If you stopped a run manually, restore all its inputs to enable
-<strong>Resume</strong> and continue from the saved state. See the
-<a class="reference internal" href="tutorials.html#breaklab-label"><span class="std std-ref">BreakLab video tutorial</span></a> for the original interface.</p>
+<section id="stopping-and-resuming-a-simulation">
+<span id="breaklab-resume"></span><h2>Stopping and resuming a simulation<a class="headerlink" href="#stopping-and-resuming-a-simulation" title="Link to this heading">#</a></h2>
+<p>When you select <strong>Run</strong>, BreakLab checks your inputs. If a value is
+missing or invalid, you can still view and export the last results.
+Once the inputs pass validation, the new simulation replaces them.</p>
+<ul class="simple">
+<li><p>If you stopped the simulation after the solver made progress, you
+can plot or export the partial results. To continue, keep the window
+open and select <strong>Resume</strong>. Restore any inputs you changed first.
+<strong>Clear results</strong> removes the data BreakLab needs to resume.</p></li>
+<li><p>If the solver stopped early, BreakLab shows any usable results it
+returned. Check the last time on the plot. Only a manual stop lets
+you resume.</p></li>
+<li><p>If the simulation failed before producing usable data, BreakLab
+reports the failure and leaves the plot empty.</p></li>
+</ul>
+<p>The <a class="reference internal" href="tutorials.html#breaklab-label"><span class="std std-ref">BreakLab video tutorial</span></a> shows the original
+interface.</p>
+</section>
 <section id="mathematical-model">
 <h2>Mathematical Model<a class="headerlink" href="#mathematical-model" title="Link to this heading">#</a></h2>
 <p>The mathematical model of BreakLab is based on the following assumptions:</p>
@@ -536,7 +514,8 @@ passes. If you stopped a run manually, restore all its inputs to enable
 <li><p>Thermal equilibrium exists between gas and solid phase.</p></li>
 <li><p>The heat transfer coefficient governing the heat transfer between column wall and bed is constant.</p></li>
 <li><p>The mass transfer resistance between solid and gas phase is governed by Linear Driving Force (LDF) model.</p></li>
-<li><p>The concentration, pressure, and temperature gradients in the axial directions are negligible.</p></li>
+<li><p>Concentration, pressure and temperature can vary along the bed.
+The model treats each cross-section as uniform.</p></li>
 </ul>
 <p>The material, energy and momentum balances are developed based on conservation of mass, energy, and momentum in the fixed bed, respectively.
 The resulting balance equations are partial differential equations (PDEs) and consist of mole conservation of component <span class="math notranslate nohighlight">\(i\)</span>, overall mass balance, conservation of total momentum and the total energy
@@ -646,7 +625,9 @@ for spatial discretization of the above PDEs. Spatial discretization yields ordi
 <tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(v_{0}\)</span></p></td>
 <td><p>Feed flow</p></td>
 <td><p><span class="math notranslate nohighlight">\(m/s\\\mathrm{OR}\\\mathrm{std. }\quad cm^3/min\)</span></p></td>
-<td><p>Standard state refers to <span class="math notranslate nohighlight">\(0\,^\circ\mathrm{C}\)</span> and <span class="math notranslate nohighlight">\(101325\,Pa\)</span></p></td>
+<td><p>For SCCM, BreakLab converts the standard flow at 273.15 K and
+101,325 Pa to the feed temperature and adsorption pressure, then
+divides by the column cross-sectional area.</p></td>
 </tr>
 <tr class="row-even"><td><p><span class="math notranslate nohighlight">\(y_{0, i}\)</span></p></td>
 <td><p>Feed gas mole fraction of component <span class="math notranslate nohighlight">\(i\)</span></p></td>
@@ -688,10 +669,10 @@ for spatial discretization of the above PDEs. Spatial discretization yields ordi
 <td><p><span class="math notranslate nohighlight">\(m\)</span></p></td>
 <td><p><span class="math notranslate nohighlight">\(-\)</span></p></td>
 </tr>
-<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(*D_{col,in}\)</span></p></td>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(D_{col,in}\)</span></p></td>
 <td><p>Inner diameter of adsorber column</p></td>
 <td><p><span class="math notranslate nohighlight">\(m\)</span></p></td>
-<td><p><span class="math notranslate nohighlight">\(-\)</span></p></td>
+<td><p>Required in both operating modes. Used in the SCCM conversion.</p></td>
 </tr>
 <tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(*D_{col,out}\)</span></p></td>
 <td><p>Outer diameter of adsorber column</p></td>
@@ -763,16 +744,13 @@ Resuming a stopped run restores the saved wall temperature profile.</p></td>
 <tr class="row-even"><td><p><strong>Isotherm model parameters</strong></p></td>
 <td><p>Isotherm parameters for the chosen isotherm model</p></td>
 <td><p><span class="math notranslate nohighlight">\(-\)</span></p></td>
-<td><p>Need to provide this for each component except for carrier gas. </p>
-<p>The number and types of isotherm model parameters depends on the</p>
-<p>chosen isotherm model. The isotherm model and parameters for the </p>
-<p>given component obtained from IsoFit or HeatFit can be imported as well.</p>
-</td>
+<td><p>Supply one compatible loading model per adsorbing gas. Put the
+carrier first and omit its isotherm. See <a class="reference internal" href="input-output.html#bliso-format"><span class="std std-ref">parameter files</span></a>.</p></td>
 </tr>
 <tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(*\Delta H_{ads, i}\)</span></p></td>
 <td><p>Heat of adsorption of component <span class="math notranslate nohighlight">\(i\)</span></p></td>
 <td><p><span class="math notranslate nohighlight">\(kJ/mol\)</span></p></td>
-<td><p><span class="math notranslate nohighlight">\(-\)</span></p></td>
+<td><p>Supply the signed value. Exothermic adsorption has negative ΔH.</p></td>
 </tr>
 <tr class="row-even"><td><p><span class="math notranslate nohighlight">\(*T_{ref}\)</span></p></td>
 <td><p>Reference temperature at which isotherm parameters are obtained.</p></td>
@@ -798,7 +776,7 @@ Resuming a stopped run restores the saved wall temperature profile.</p></td>
 <div class="line"><span class="math notranslate nohighlight">\(\overline{T} =\)</span> Dimensionless temperature of gas <span class="math notranslate nohighlight">\((-)\)</span></div>
 <div class="line"><span class="math notranslate nohighlight">\(T_{wall} =\)</span> Wall temperature <span class="math notranslate nohighlight">\((K)\)</span></div>
 <div class="line"><span class="math notranslate nohighlight">\(\overline{T_{wall}} =\)</span> Dimensionless wall temperature <span class="math notranslate nohighlight">\((-)\)</span></div>
-<div class="line"><span class="math notranslate nohighlight">\(y_{i} =\)</span> Gas mole fraction of component <span class="math notranslate nohighlight">\(i\)</span> <span class="math notranslate nohighlight">\((Pa)\)</span></div>
+<div class="line"><span class="math notranslate nohighlight">\(y_{i} =\)</span> Gas mole fraction of component <span class="math notranslate nohighlight">\(i\)</span> <span class="math notranslate nohighlight">\((-)\)</span></div>
 <div class="line"><span class="math notranslate nohighlight">\(q_{i} =\)</span> Adsorption loading of component <span class="math notranslate nohighlight">\(i\)</span> <span class="math notranslate nohighlight">\((mol/kg)\)</span></div>
 <div class="line"><span class="math notranslate nohighlight">\(\overline{x_{i}} =\)</span> Dimensionless adsorption loading of component <span class="math notranslate nohighlight">\(i\)</span> <span class="math notranslate nohighlight">\((-)\)</span></div>
 <div class="line"><span class="math notranslate nohighlight">\(q_{i}^{*} =\)</span> Mixture equilibrium adsorption loading of component <span class="math notranslate nohighlight">\(i\)</span>  <span class="math notranslate nohighlight">\((mol/kg)\)</span></div>
@@ -860,11 +838,11 @@ Resuming a stopped run restores the saved wall temperature profile.</p></td>
       </div>
     </a>
     <a class="right-next"
-       href="examples.html"
+       href="ai-assistants.html"
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">Example and publication data</p>
+        <p class="prev-next-title">Use AIM with your own AI agent</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
@@ -887,6 +865,7 @@ Resuming a stopped run restores the saved wall temperature profile.</p></td>
   </div>
   <nav class="bd-toc-nav page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#stopping-and-resuming-a-simulation">Stopping and resuming a simulation</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#mathematical-model">Mathematical Model</a><ul class="visible nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#boundary-conditions">Boundary Conditions</a></li>
 </ul>
