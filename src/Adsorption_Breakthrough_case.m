@@ -6,9 +6,9 @@ function [solution, completed, checkpoint] = Adsorption_Breakthrough_case(parame
         error('AIM:ResumeInputsChanged','Restore the inputs used for the stopped simulation.')
     end
     %% Global Vars
-    global cached_p0;
-    global Henry_Coeff;
-    global cached_p0_local;
+    global cached_p0 Henry_Coeff cached_p0_local
+    previous_cache = {cached_p0,Henry_Coeff,cached_p0_local};
+    restore = onCleanup(@() restore_cache(previous_cache));
     cached_p0 = [];
     cached_p0_local = [];
 
@@ -428,7 +428,15 @@ function [solution, completed, checkpoint] = Adsorption_Breakthrough_case(parame
     end
     %% EVENT FUNCTION
     function [value, isterminal, direction] = event_function(t, ~)
-        if progress_bar.CancelRequested
+        if isa(progress_bar,'function_handle')
+            cancel = progress_bar(t*L/v_0);
+            if ~islogical(cancel) || ~isscalar(cancel)
+                error('AIM:InvalidStop','The stop callback must return a single logical value.')
+            end
+        else
+            cancel = progress_bar.CancelRequested;
+        end
+        if cancel
             % ode15s can ignore a terminal event during its first step.
             if ~hasStep
                 error('AIM:NoSimulationOutput','Stopped before the first time step.')
@@ -443,6 +451,11 @@ function [solution, completed, checkpoint] = Adsorption_Breakthrough_case(parame
         isterminal = 1;
         direction = 0;
     end
-%
+end
+
+function restore_cache(previous)
+    % A completed, stopped or failed case must leave other studies alone.
+    global cached_p0 Henry_Coeff cached_p0_local
+    [cached_p0,Henry_Coeff,cached_p0_local] = previous{:};
 end
 

@@ -36,15 +36,16 @@ classdef BreakLabPreview < AIMModulePreview
         end
 
         function load_config(app,file)
-            s = aim.io.read_breaklab_config(file);
+            [s,notes] = aim.io.read_breaklab_config(file);
             app.apply_config(s);
             app.log_message(['Loaded ' char(file)]);
+            for k = 1:numel(notes)
+                app.log_message(notes{k});
+            end
         end
 
         function save_config(app,file)
-            s = app.Config;
-            s.IsothermParams = s.IsothermParams(:);
-            writestruct(s,file,'FileType','json','PrettyPrint',true,'PreserveInfAndNaN',true);
+            aim.io.write_breaklab_config(file,app.Config);
             app.Dirty = false;
             app.status('Configuration saved.',app.UI.green);
         end
@@ -193,7 +194,7 @@ classdef BreakLabPreview < AIMModulePreview
             started = tic;
             inputs = app.Config;
             try
-                [solution,completed,checkpoint] = simulate(inputs,dialog,app.Checkpoint);
+                [solution,completed,checkpoint] = aim.breaklab.simulate_breakthrough(inputs,dialog,app.Checkpoint);
             catch err
                 app.report(err);
                 if resuming
@@ -826,15 +827,5 @@ classdef BreakLabPreview < AIMModulePreview
                 app.status('Save results offers all nodes and times or the displayed table.',ui.blue);
             end
         end
-    end
-end
-
-function [solution,completed,checkpoint] = simulate(inputs,dialog,restart)
-    % Let ode15s return the accepted time points when it cannot advance.
-    previous = warning('on','MATLAB:ode15s:IntegrationTolNotMet');
-    restore = onCleanup(@() warning(previous));
-    [solution,completed,checkpoint] = Adsorption_Breakthrough_case(inputs,dialog,restart);
-    if numel(solution.t)<2 || ~isfinite(solution.t(end)) || solution.t(end)<=solution.t(1)
-        error('AIM:NoSimulationOutput','No data beyond the starting time.')
     end
 end

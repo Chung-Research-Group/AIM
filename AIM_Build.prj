@@ -86,6 +86,7 @@
       <file>${PROJECT_ROOT}\src\+aim\+breaklab\isotherm.m</file>
       <file>${PROJECT_ROOT}\src\+aim\+breaklab\overview.m</file>
       <file>${PROJECT_ROOT}\src\+aim\+breaklab\settings.m</file>
+      <file>${PROJECT_ROOT}\src\+aim\+breaklab\simulate_breakthrough.m</file>
       <file>${PROJECT_ROOT}\src\+aim\+fit\check_isofit_pressure.m</file>
       <file>${PROJECT_ROOT}\src\+aim\+fit\heatfit_defaults.m</file>
       <file>${PROJECT_ROOT}\src\+aim\+fit\heatfit_parameters.m</file>
@@ -102,6 +103,7 @@
       <file>${PROJECT_ROOT}\src\+aim\+io\read_isofit_data.m</file>
       <file>${PROJECT_ROOT}\src\+aim\+io\write_bliso.m</file>
       <file>${PROJECT_ROOT}\src\+aim\+io\write_blmix.m</file>
+      <file>${PROJECT_ROOT}\src\+aim\+io\write_breaklab_config.m</file>
       <file>${PROJECT_ROOT}\src\+aim\+io\write_table.m</file>
       <file>${PROJECT_ROOT}\src\+aim\+ui\file_dialog.m</file>
       <file>${PROJECT_ROOT}\src\+aim\+ui\finish_layout.m</file>
