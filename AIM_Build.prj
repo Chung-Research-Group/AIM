@@ -101,6 +101,7 @@
       <file>${PROJECT_ROOT}\src\+aim\+io\read_breaklab_config.m</file>
       <file>${PROJECT_ROOT}\src\+aim\+io\read_isofit_data.m</file>
       <file>${PROJECT_ROOT}\src\+aim\+io\write_bliso.m</file>
+      <file>${PROJECT_ROOT}\src\+aim\+io\write_blmix.m</file>
       <file>${PROJECT_ROOT}\src\+aim\+io\write_table.m</file>
       <file>${PROJECT_ROOT}\src\+aim\+ui\file_dialog.m</file>
       <file>${PROJECT_ROOT}\src\+aim\+ui\finish_layout.m</file>
@@ -115,6 +116,8 @@
       <file>${PROJECT_ROOT}\src\+aim\+ui\workspace.m</file>
       <file>${PROJECT_ROOT}\src\+aim\examples.m</file>
       <file>${PROJECT_ROOT}\src\+aim\isotherm_models.m</file>
+      <file>${PROJECT_ROOT}\src\+aim\mixture_parameter_issue.m</file>
+      <file>${PROJECT_ROOT}\src\+aim\predict_mixture.m</file>
       <file>${PROJECT_ROOT}\src\+aim\paths.m</file>
       <file>${PROJECT_ROOT}\src\+aim\recent_files.m</file>
       <file>${PROJECT_ROOT}\src\Adsorption_Breakthrough_case.m</file>

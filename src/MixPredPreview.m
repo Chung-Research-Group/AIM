@@ -98,21 +98,9 @@ classdef MixPredPreview < AIMModulePreview
                 else
                     pressure = logspace(ui.Start.Value,ui.End.Value,ui.Count.Value)';
                 end
-                if strcmp(ui.Method.Value,'IAST')
-                    feed = repmat(y,numel(pressure),1);
-                    q = IAST_func_mix_pred_app_NR(n,app.Parameters,pressure,feed,298);
-                else
-                    q = EDSL_func_mix_pred_app(n,app.Parameters,pressure,y,298);
-                end
-                if ~isreal(q) || any(~isfinite(q),'all') || any(sum(q,2)<=0)
-                    error('AIM:InvalidMixture','Check pressure and isotherms. Total uptake must be real, finite and positive.')
-                end
-                result.pressure = pressure;
-                result.loading = q;
-                result.fractions = q ./ sum(q,2);
-                result.names = data(:,1)';
-                result.composition = y;
-                mixture_plots(ui.Uptake.Axes,n,result.names,pressure,q,false,false,0,'Pa','mol/kg');
+                result = aim.predict_mixture(ui.Method.Value,app.Parameters,pressure,y,298,data(:,1)');
+            q = result.loading;
+            mixture_plots(ui.Uptake.Axes,n,result.names,pressure,q,false,false,0,'Pa','mol/kg');
                 mixture_plots(ui.Fractions.Axes,n,result.names,pressure,q,false,false,1,'Pa','mol/kg');
                 app.display_plot(ui.Uptake);
                 app.display_plot(ui.Fractions);
@@ -157,7 +145,7 @@ classdef MixPredPreview < AIMModulePreview
             end
             names = r.names(take);
             if strcmpi(ext,'.blmix')
-                app.write_blmix(filename,take);
+                aim.io.write_blmix(filename,r,take);
             else
                 data = r.pressure;
                 headers = {'Pressure (Pa)'};
@@ -181,22 +169,6 @@ classdef MixPredPreview < AIMModulePreview
     end
 
     methods (Access = private)
-        function write_blmix(app,filename,take)
-            [fid,msg] = fopen(filename,'w');
-            if fid<0
-                error('AIM:CannotExport','%s',msg)
-            end
-            cleanup = onCleanup(@() fclose(fid));
-            r = app.Result;
-            line = repmat('*',1,74);
-            border = repmat('*',1,20);
-            fprintf(fid,'%s\n%sMixPred MIXTURE UPTAKES%s\n%s\n\n',line,border,border,line);
-            fprintf(fid,'Pressure (Pa)\t\t%s\n\n',strjoin(strcat(r.names(take),' (mol/kg)'),sprintf('\t\t')));
-            fmt = ['%.17g' repmat('\t\t%.17g',1,nnz(take)) '\n'];
-            fprintf(fid,fmt,[r.pressure,r.loading(:,take)]');
-            fprintf(fid,'\n%s\n\n',line);
-        end
-
         function make_controls(app)
             ui = app.UI;
             ui.Export.Text = 'Save results...';
@@ -442,13 +414,8 @@ classdef MixPredPreview < AIMModulePreview
                 for j = 1:info.num_params
                     name = info.name_params{j};
                     value = app.Parameters(j+1,k);
-                    if ~isreal(value) || ~isfinite(value)
-                        requirement = 'a finite value';
-                    elseif value<=0 && (startsWith(name,'n') || strcmp(name,'q_sat') || strcmp(name,'b'))
-                        requirement = 'a positive value';
-                    elseif value<0 && ~strcmp(name,'theta')
-                        requirement = 'a nonnegative value';
-                    else
+                    requirement = aim.mixture_parameter_issue(name,value);
+                    if isempty(requirement)
                         continue
                     end
                     issue = sprintf('In Data, enter %s for %s (%s).',requirement,name,data{k,1});
