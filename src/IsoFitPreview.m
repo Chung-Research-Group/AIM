@@ -14,9 +14,7 @@ classdef IsoFitPreview < matlab.apps.AppBase
 
     properties (Constant, Access = private)
         RelativeModels = {'Dubinin-Astakhov','Klotz','Do-Do'}
-        Models = {'SS-Langmuir','DS-Langmuir','SS-Langmuir-Freundlich', ...
-            'DS-Langmuir-Freundlich','Quadratic','Temkin','BET','Sips','Toth', ...
-            'Structural-Transition-Adsorption','Dubinin-Astakhov','Klotz','Do-Do'}
+        Models = aim.isotherm_models('IsoFit')
     end
 
     properties (Access = private)
@@ -111,22 +109,14 @@ classdef IsoFitPreview < matlab.apps.AppBase
                 end
                 data = ui.Data.Data;
                 options = app.default_parameters();
-                guess = zeros(6, numel(app.Models));
-                lb = guess;
-                ub = guess;
                 for i = 1:numel(app.Models)
                     if ~isempty(app.Overrides{i})
                         options{i} = app.Overrides{i};
                     end
-                    n = size(options{i}, 1);
-                    guess(1:n,i) = options{i}(:,1);
-                    lb(1:n,i) = options{i}(:,2);
-                    ub(1:n,i) = options{i}(:,3);
                 end
                 use_multi = ui.Multi.Enable && ui.Multi.Value;
-                fit = Isotherm_fitting(ui.Model.Value, data(:,1), data(:,2), ...
-                    guess, lb, ub, ui.Weights.Value, 'false', ui.Algorithm.Value, ...
-                    app.Models, ui.P0.Value, use_multi);
+                fit = aim.fit.run_isofit(ui.Model.Value, data, app.Models, options, ...
+                    ui.Weights.Value, ui.Algorithm.Value, ui.P0.Value, use_multi);
                 if fit.p_sat
                     fit.pressure_basis = ui.PressureBasis.Value;
                     fit.pressure_unit = ui.PressureUnit.Value;
@@ -222,16 +212,7 @@ classdef IsoFitPreview < matlab.apps.AppBase
         end
 
         function values = default_parameters(app)
-            data = app.UI.Data.Data;
-            values = cell(size(app.Models));
-            for i = 1:numel(app.Models)
-                if isempty(data)
-                    opt = isotherm_fit_opt(app.Models{i}, 1);
-                else
-                    opt = isotherm_fit_opt(app.Models{i}, data(:,2), data(:,1));
-                end
-                values{i} = [opt.guess(:), opt.lb(:), opt.ub(:)];
-            end
+            values = aim.fit.isofit_defaults(app.Models, app.UI.Data.Data);
         end
 
         function edit_bounds(app)

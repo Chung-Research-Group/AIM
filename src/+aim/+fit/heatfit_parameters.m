@@ -3,10 +3,16 @@ function [names,units,meanings,formula,height] = heatfit_parameters(model,ui)
     scale = '$$\tilde{P}=P\Theta,\quad\Theta=e^{-\frac{\Delta H}{R}(1/T-1/T_{ref})}$$';
     switch model
         case 'Virial'
-            a = ui.NumA.Value;
-            b = ui.NumB.Value;
+            if isfield(ui,'num_a')
+                a = ui.num_a;
+                b = ui.num_b;
+                unit = ui.uptake_unit;
+            else
+                a = ui.NumA.Value;
+                b = ui.NumB.Value;
+                unit = ui.LoadingUnit.Value;
+            end
             names = cellstr([compose("a_%d",(0:a-1)'); compose("b_%d",(0:b-1)')]);
-            unit = ui.LoadingUnit.Value;
             if isempty(unit)
                 unit = 'uptake';
             end

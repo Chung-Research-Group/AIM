@@ -124,20 +124,14 @@ classdef HeatFitPreview < AIMModulePreview
                 multi = ui.Multi.Value && ui.Multi.Enable;
                 theta = [];
                 comparison = {};
+                models = [app.Models {'Heat and multiplier','Virial'}];
                 if ~strcmp(model,'Virial')
-                    options = zeros(8,9,3);
-                    for k = 1:9
-                        options(1:size(opt{k},1),k,:) = reshape(opt{k},[],1,3);
-                    end
-                    options(7:8,1,:) = reshape(opt{10},2,1,3);
-                    [~,~,theta,~,fit] = Isotherm_fitting_diffT(model,P,q,T,ui.Reference.ValueIndex, ...
-                        options(:,:,1),options(:,:,2),options(:,:,3),ui.Algorithm.Value, ...
-                        ui.Weights.Value,false,false,app.Models,multi);
+                    [fit,theta] = aim.fit.run_heatfit(model,P,q,T,ui.Reference.ValueIndex, ...
+                        models,opt,ui.Weights.Value,ui.Algorithm.Value,multi,ui.NumA.Value);
                 end
                 if auto || strcmp(model,'Virial')
-                    v = opt{11};
-                    [~,~,vir] = Virial_fitting(P,q,T,v(:,1),v(:,2),v(:,3),ui.NumA.Value, ...
-                        'Uniform','false',false,multi);
+                    vir = aim.fit.run_heatfit('Virial',P,q,T,[],models,opt,'Uniform', ...
+                        'auto',multi,ui.NumA.Value);
                     if auto
                         % Preserve the existing HeatFit selection rule and label its different responses.
                         scores = [fit.RMSE_all(:),fit.r2_all(:);vir.RMSE,vir.r2];
@@ -319,13 +313,8 @@ classdef HeatFitPreview < AIMModulePreview
 
         function values = defaults(app)
             [~,q,~] = app.measurements();
-            values = cell(1,11);
-            for i = 1:9
-                opt = isotherm_fit_opt(app.Models{i},q(isfinite(q)));
-                values{i} = [opt.guess(:),opt.lb(:),opt.ub(:)];
-            end
-            values{10} = [0 -1e5 0; 1 0 1000];
-            values{11} = repmat([0 -Inf Inf],app.UI.NumA.Value+app.UI.NumB.Value,1);
+            models = [app.Models {'Heat and multiplier','Virial'}];
+            values = aim.fit.heatfit_defaults(models,q,app.UI.NumA.Value,app.UI.NumB.Value);
         end
 
         function counts_changed(app)

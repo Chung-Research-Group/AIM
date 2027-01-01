@@ -87,8 +87,13 @@
       <file>${PROJECT_ROOT}\src\+aim\+breaklab\overview.m</file>
       <file>${PROJECT_ROOT}\src\+aim\+breaklab\settings.m</file>
       <file>${PROJECT_ROOT}\src\+aim\+fit\check_isofit_pressure.m</file>
+      <file>${PROJECT_ROOT}\src\+aim\+fit\heatfit_defaults.m</file>
       <file>${PROJECT_ROOT}\src\+aim\+fit\heatfit_parameters.m</file>
+      <file>${PROJECT_ROOT}\src\+aim\+fit\run_heatfit.m</file>
+      <file>${PROJECT_ROOT}\src\+aim\+fit\isofit_algorithms.m</file>
+      <file>${PROJECT_ROOT}\src\+aim\+fit\isofit_defaults.m</file>
       <file>${PROJECT_ROOT}\src\+aim\+fit\isofit_parameters.m</file>
+      <file>${PROJECT_ROOT}\src\+aim\+fit\run_isofit.m</file>
       <file>${PROJECT_ROOT}\src\+aim\+fit\isofit_settings_preview.m</file>
       <file>${PROJECT_ROOT}\src\+aim\+fit\isofit_workspace.m</file>
       <file>${PROJECT_ROOT}\src\+aim\+fit\isotherm_layers.m</file>
