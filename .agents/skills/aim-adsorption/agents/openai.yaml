@@ -1,0 +1,4 @@
+interface:
+  display_name: "AIM Adsorption"
+  short_description: "Run isotherm, heat, mixture and breakthrough studies"
+  default_prompt: "Use $aim-adsorption to fit my isotherm in AIM, compare residuals and confidence limits, and explain which fits I can use in MixPred."
