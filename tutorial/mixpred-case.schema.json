@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AIM MixPred case, version 1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "module", "method", "components", "pressure"],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "module": { "const": "MixPred" },
+    "method": { "enum": ["IAST", "EDSL"] },
+    "normalize": { "type": "boolean", "default": false },
+    "pressure": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["start_Pa", "end_Pa"],
+      "properties": {
+        "start_Pa": { "type": "number", "exclusiveMinimum": 0 },
+        "end_Pa": { "type": "number", "exclusiveMinimum": 0 },
+        "points": { "type": "integer", "minimum": 2, "default": 100 },
+        "spacing": { "enum": ["linear", "log"], "description": "Defaults to linear, or log when start_Pa is below 1 Pa." }
+      },
+      "if": {
+        "anyOf": [
+          { "properties": { "start_Pa": { "exclusiveMaximum": 1 } } },
+          { "required": ["spacing"], "properties": { "spacing": { "const": "log" } } }
+        ]
+      },
+      "then": { "properties": { "spacing": { "const": "log" }, "end_Pa": { "maximum": 1e10 } } }
+    },
+    "components": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "feed_fraction", "temperature_K", "pressure_unit", "uptake_unit"],
+        "properties": {
+          "name": { "type": "string", "minLength": 1 },
+          "feed_fraction": { "type": "number", "minimum": 0 },
+          "temperature_K": { "type": "number", "exclusiveMinimum": 0 },
+          "pressure_unit": { "const": "Pa" },
+          "uptake_unit": { "const": "mol/kg" },
+          "pressure_range_Pa": {
+            "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": "number", "minimum": 0 }
+          },
+          "file": { "type": "string", "pattern": "\\.[Bb][Ll][Ii][Ss][Oo]$" },
+          "model": {
+            "enum": [
+              "SS-Langmuir", "DS-Langmuir", "SS-Langmuir-Freundlich", "DS-Langmuir-Freundlich",
+              "Quadratic", "Temkin", "BET", "Sips", "Toth"
+            ]
+          },
+          "parameters": { "type": "object", "minProperties": 2, "additionalProperties": { "type": "number" } }
+        },
+        "oneOf": [
+          { "required": ["file"], "properties": { "model": false, "parameters": false } },
+          { "required": ["model", "parameters"], "properties": { "file": false } }
+        ]
+      }
+    },
+    "outputs": {
+      "oneOf": [
+        { "enum": ["mixture", "blmix"] },
+        { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "enum": ["mixture", "blmix"] } }
+      ]
+    }
+  },
+  "if": { "properties": { "method": { "const": "EDSL" } } },
+  "then": {
+    "properties": {
+      "components": { "items": { "properties": { "model": { "enum": ["SS-Langmuir", "DS-Langmuir"] } } } }
+    }
+  }
+}

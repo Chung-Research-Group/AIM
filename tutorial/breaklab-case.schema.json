@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AIM BreakLab case, version 1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "module", "data"],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "module": { "const": "BreakLab" },
+    "data": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["file"],
+      "properties": { "file": { "type": "string", "minLength": 1 } }
+    },
+    "duration_s": { "type": "integer", "minimum": 1 },
+    "feed_temperature_K": { "type": "number", "exclusiveMinimum": 0 },
+    "resume_from": { "type": "string", "pattern": "^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$" },
+    "outputs": {
+      "oneOf": [
+        { "const": "outlet" },
+        {
+          "type": "array", "contains": { "const": "outlet" }, "uniqueItems": true,
+          "items": { "enum": ["outlet", "profiles"] }
+        }
+      ]
+    }
+  }
+}
