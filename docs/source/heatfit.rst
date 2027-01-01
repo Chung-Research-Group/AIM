@@ -47,9 +47,20 @@ two or more distinct temperatures. To reproduce this Virial fit, select
       The first three rows control the heat coefficients and the last three
       control the offsets. Select **Apply**, then **Estimate Heat** to refit.
 
-Use **Export parameters** to save the fit as a ``.bliso`` file.
-See the :ref:`HeatFit video tutorial <HeatFit-label>` for the original
-interface.
+Select **Export parameters** to save a ``.bliso`` file. If BreakLab
+needs to calculate how uptake changes with temperature, export a
+compatible Clausius–Clapeyron fit. It includes a reference temperature
+and the signed heat of adsorption, ΔH.
+
+A Virial fit gives pressure and heat at a given uptake. MixPred and
+BreakLab need to calculate uptake at a given pressure, so they can't
+use a Virial file as an isotherm. The
+:ref:`HeatFit video tutorial <HeatFit-label>` shows the original interface.
+
+A fit can converge even when HeatFit can't estimate the confidence
+limits. Check **Messages** for warnings, then look at the isotherm and
+heat plots separately. A band on one plot doesn't guarantee a band on
+the other.
 
 Clausius-Clapeyron Equation
 ---------------------------------------------
@@ -300,4 +311,8 @@ is the mean of the log pressures. RMSE requires :math:`N>M`, and
 
 
 .. rubric:: Footnotes
-.. [#Ga] Dr. Ga Paper.
+
+.. [#Ga] S. Ga, N. An, C. Joo and J. Kim, “pyAPEP: An all-in-one software
+   package for the automated preparation of adsorption process simulations,”
+   *Computer Physics Communications* **291** (2023), 108830.
+   `doi:10.1016/j.cpc.2023.108830 <https://doi.org/10.1016/j.cpc.2023.108830>`_.

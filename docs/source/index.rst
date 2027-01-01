@@ -3,9 +3,49 @@ AIM — Adsorption Integrated Modules
 
 .. rst-class:: lead
 
-**AIM** is an open-source MATLAB application suite that connects pure-component
-isotherm fitting, isosteric heat estimation, mixture prediction, and fixed-bed
-breakthrough simulation in one reproducible workflow.
+**AIM** is an open-source set of MATLAB tools for adsorption studies.
+You can fit an isotherm or estimate the heat of adsorption from your
+measurements. With compatible fits for each gas, you can then predict
+mixture uptake or simulate breakthrough in a fixed bed.
+
+.. _start-here:
+
+Choose how to use AIM
+---------------------
+
+.. grid:: 1 1 3 3
+   :gutter: 3
+
+   .. grid-item-card:: Desktop application
+      :link: modules
+      :link-type: doc
+
+      Import measurements, choose settings and explore plots in the
+      four module windows.
+
+   .. grid-item-card:: Use AIM with agents
+      :link: ai-assistants
+      :link-type: doc
+
+      Give your own AI agent the AIM skill. Ask it to prepare a
+      case, compare fits and show you the results.
+
+   .. grid-item-card:: MATLAB API
+      :link: matlab-api
+      :link-type: doc
+
+      Prepare a case, run it from MATLAB and reopen the results
+      by run ID.
+
+:doc:`Getting started <getting-started>` explains which version to
+install. If you already have measurements, see
+:doc:`desktop input and output files <input-output>` or
+:doc:`preparing your own API case <prepare-case>`.
+
+.. _scientific-scope:
+
+What can AIM calculate?
+-----------------------
 
 .. grid:: 2 2 4 4
    :gutter: 3
@@ -40,70 +80,37 @@ breakthrough simulation in one reproducible workflow.
       Simulate nonisothermal, non-isobaric fixed-bed breakthrough for as many
       as five components.
 
-:doc:`Browse the annotated module previews <modules>` to see where to enter
-data, run each example and inspect the results.
-
-Start here
-----------
-
-.. grid:: 1 2 2 2
-   :gutter: 3
-
-   .. grid-item-card:: Install AIM
-      :link: installation
-      :link-type: doc
-
-      Use the Windows standalone installer or run the application from MATLAB
-      R2025a or newer.
-
-   .. grid-item-card:: Watch the tutorials
-      :link: tutorials
-      :link-type: doc
-
-      Follow complete video walkthroughs for IsoFit, HeatFit, MixPred, and
-      BreakLab.
-
-   .. grid-item-card:: Prepare input files
-      :link: input-output
-      :link-type: doc
-
-      Review supported formats, metadata tags, units, and the human-readable
-      ``.bliso`` output contract.
-
-   .. grid-item-card:: Reproduce published cases
-      :link: examples
-      :link-type: doc
-
-      Use the datasets, parameter files, and BreakLab configurations under
-      ``manuscript_data``.
-
-Scientific scope
-----------------
-
-AIM retains the model definitions, governing equations, boundary conditions,
-parameter units, fitting objectives, and numerical-method descriptions needed
-to understand and reproduce its calculations. The module guides are technical
-references, not only interface tours.
+The module guides cover the equations, parameter units and numerical
+methods. For data from the AIM paper, see the :doc:`scientific examples
+<examples>`.
 
 .. toctree::
    :hidden:
    :maxdepth: 3
 
-   installation
-   tutorials
-   input-output
+   getting-started
    modules
-   isofit
-   heatfit
-   mixpred
-   breaklab
+   Use AIM with agents <ai-assistants>
+   matlab-api
    examples
    development
    citation
+
+Citation and license
+--------------------
+
+If you use AIM in your research, please cite M. Hassan et al.,
+*Computer Physics Communications* **319** (2026), 109944.
+`doi:10.1016/j.cpc.2025.109944 <https://doi.org/10.1016/j.cpc.2025.109944>`_.
+See the :doc:`full citation <citation>` or use the metadata in
+`CITATION.cff <https://github.com/Chung-Research-Group/AIM/blob/main/CITATION.cff>`_.
+
+AIM is distributed under the
+`GNU General Public License version 2 only
+<https://github.com/Chung-Research-Group/AIM/blob/main/LICENSE>`_.
 
 Project links
 -------------
 
 * `Source repository <https://github.com/Chung-Research-Group/AIM>`_
 * `Issue tracker <https://github.com/Chung-Research-Group/AIM/issues>`_
-* `Associated article <https://doi.org/10.1016/j.cpc.2025.109944>`_

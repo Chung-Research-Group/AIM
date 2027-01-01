@@ -5,7 +5,10 @@ copyright = "2025–2026, Muhammad Hassan and Chung Research Group"
 extensions = [
     "sphinx.ext.mathjax",
     "sphinx_design",
+    "myst_parser",
 ]
+myst_enable_extensions = ["dollarmath"]
+myst_heading_anchors = 3
 templates_path = ["_templates"]
 exclude_patterns = []
 
@@ -15,15 +18,16 @@ html_static_path = ["_static"]
 html_css_files = ["aim.css"]
 html_logo = "_static/AIM_logo.png"
 html_favicon = "_static/AIM_logo.png"
-# These pages have no child pages. Give the screenshots the empty sidebar space.
+# Standalone pages have no section navigation.
 html_sidebars = {
-    page: [] for page in ("installation", "modules", "isofit", "heatfit", "mixpred", "breaklab")
+    page: []
+    for page in ("ai-assistants", "examples", "development", "citation")
 }
 html_theme_options = {
     "show_toc_level": 2,
     "navigation_with_keys": True,
     "navbar_align": "left",
-    "header_links_before_dropdown": 6,
+    "header_links_before_dropdown": 5,
     "icon_links": [
         {
             "name": "GitHub",

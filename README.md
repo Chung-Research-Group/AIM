@@ -43,6 +43,10 @@ The bundled Windows installer shows the original interface. Select a screenshot 
 
 ## Get started
 
+The [getting started guide](https://chung-research-group.github.io/AIM/getting-started.html)
+covers the desktop app, external AI agents and MATLAB scripts. For the desktop app,
+check [which files you can open and save](https://chung-research-group.github.io/AIM/input-output.html).
+
 ### Windows standalone application
 
 1. Download [`bin/AIM_Installer_v_1.0.exe`](bin/AIM_Installer_v_1.0.exe).
@@ -78,6 +82,24 @@ To build a Windows installer that downloads MATLAB Runtime R2025b, use
 MATLAB and MATLAB Compiler R2025b with `AIM_Build.prj`. See the
 [build guide](build/README.md) for other releases.
 
+### Use AIM with your own AI agent
+
+Open the AIM folder in your agent's workspace. Select `aim-adsorption`
+or ask the agent to read the [skill instructions](.agents/skills/aim-adsorption/SKILL.md).
+Ask your agent to [prepare a case with your measurements](https://chung-research-group.github.io/AIM/prepare-case.html)
+or follow the [CO₂ study](https://chung-research-group.github.io/AIM/ai-assistants.html)
+to compare two fits and check the answer against the saved results.
+
+### MATLAB API
+
+To run a study from MATLAB, open the AIM folder and run `addpath('src')`.
+Start with the [MATLAB API guide](https://chung-research-group.github.io/AIM/matlab-api.html),
+[prepare your own case](https://chung-research-group.github.io/AIM/prepare-case.html)
+or browse the [six examples](tutorial/READme.md). To revisit a calculation,
+see [saved results and exports](https://chung-research-group.github.io/AIM/saved-results.html).
+Look up individual commands in the
+[API reference](https://chung-research-group.github.io/AIM/api-reference.html).
+
 ## Example data
 
 Reproducibility inputs used in the associated publication are in [`manuscript_data`](manuscript_data/README.md). They include IsoFit and HeatFit datasets, saved isotherm parameters, mixture-prediction inputs, and BreakLab case configurations.
@@ -98,7 +120,8 @@ buildtool test
 
 Pull requests run repository hygiene checks, MATLAB Code Analyzer on Linux, and numerical tests on Linux and Windows. All MATLAB checks use R2025b. Reports include static-analysis, JUnit, and coverage artifacts. See the [CI policy](.github/CI.md) for the merge gate and exact checks.
 
-Documentation is built with Sphinx and Read the Docs:
+Sphinx builds the documentation. MyST lets it read the Markdown guides
+in `tutorial/` directly. Install the versions listed in `docs/requirements.txt`.
 
 ```bash
 python -m pip install -r docs/requirements.txt

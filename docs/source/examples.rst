@@ -1,11 +1,21 @@
-Example and publication data
-============================
+.. _examples-and-publication-data:
+
+Scientific examples
+===================
+
+For a desktop example, select **Try example** in a module. The
+:doc:`module previews <modules>` show how to reproduce the plots.
+You can also :doc:`compare isotherms with your own AI agent <ai-assistants>`
+or :doc:`run a supplied case in MATLAB <api-examples>`.
+
+Publication data
+----------------
 
 The ``manuscript_data`` directory contains inputs used for case studies in the
 associated AIM article. It includes CSV isotherm datasets, saved ``.bliso``
 parameter files, mixture-prediction data, and BreakLab configuration files.
 
-To reproduce a case:
+To reproduce a case from the article, keep the supplied settings with the data.
 
 1. Clone or download the complete repository so companion files stay together.
 2. Select the module named by the case-study directory.
@@ -24,5 +34,4 @@ Reproducibility checklist
 * Keep raw inputs separate from exported or transformed files.
 * Preserve units and component order exactly as entered.
 * Save fitted isotherm parameters used by MixPred or BreakLab.
-* Report solver warnings and convergence failures; do not silently discard
-  them.
+* Report solver warnings, convergence failures and unavailable confidence limits.

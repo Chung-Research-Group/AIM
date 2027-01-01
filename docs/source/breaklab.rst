@@ -53,11 +53,27 @@ and select **Try example** to load the isothermal case shown here.
       **Normalized mole fractions** saves all recorded times and column nodes
       for the selected gases.
 
-If **Run** finds invalid inputs, BreakLab keeps the previous results available
-for inspection and export. A new simulation replaces them once validation
-passes. If you stopped a run manually, restore all its inputs to enable
-**Resume** and continue from the saved state. See the
-:ref:`BreakLab video tutorial <BreakLab-label>` for the original interface.
+.. _breaklab-resume:
+
+Stopping and resuming a simulation
+----------------------------------
+
+When you select **Run**, BreakLab checks your inputs. If a value is
+missing or invalid, you can still view and export the last results.
+Once the inputs pass validation, the new simulation replaces them.
+
+* If you stopped the simulation after the solver made progress, you
+  can plot or export the partial results. To continue, keep the window
+  open and select **Resume**. Restore any inputs you changed first.
+  **Clear results** removes the data BreakLab needs to resume.
+* If the solver stopped early, BreakLab shows any usable results it
+  returned. Check the last time on the plot. Only a manual stop lets
+  you resume.
+* If the simulation failed before producing usable data, BreakLab
+  reports the failure and leaves the plot empty.
+
+The :ref:`BreakLab video tutorial <BreakLab-label>` shows the original
+interface.
 
 Mathematical Model
 ---------------------------------------------
@@ -72,7 +88,8 @@ The mathematical model of BreakLab is based on the following assumptions:
 * Thermal equilibrium exists between gas and solid phase.
 * The heat transfer coefficient governing the heat transfer between column wall and bed is constant.
 * The mass transfer resistance between solid and gas phase is governed by Linear Driving Force (LDF) model.
-* The concentration, pressure, and temperature gradients in the axial directions are negligible.
+* Concentration, pressure and temperature can vary along the bed.
+  The model treats each cross-section as uniform.
 
 The material, energy and momentum balances are developed based on conservation of mass, energy, and momentum in the fixed bed, respectively.
 The resulting balance equations are partial differential equations (PDEs) and consist of mole conservation of component :math:`i`, overall mass balance, conservation of total momentum and the total energy
@@ -173,7 +190,9 @@ The table below summarizes all the input properties and parameters required for 
    * - :math:`v_{0}`
      - Feed flow
      - :math:`m/s\\\mathrm{OR}\\\mathrm{std. }\quad cm^3/min`
-     - Standard state refers to :math:`0\,^\circ\mathrm{C}` and :math:`101325\,Pa`
+     - For SCCM, BreakLab converts the standard flow at 273.15 K and
+       101,325 Pa to the feed temperature and adsorption pressure, then
+       divides by the column cross-sectional area.
    * - :math:`y_{0, i}`
      - Feed gas mole fraction of component :math:`i`
      - :math:`-`
@@ -207,10 +226,10 @@ The table below summarizes all the input properties and parameters required for 
      - Length of adsorber column
      - :math:`m`
      - :math:`-`
-   * - :math:`*D_{col,in}`
+   * - :math:`D_{col,in}`
      - Inner diameter of adsorber column
      - :math:`m`
-     - :math:`-`
+     - Required in both operating modes. Used in the SCCM conversion.
    * - :math:`*D_{col,out}`
      - Outer diameter of adsorber column
      - :math:`m`
@@ -270,17 +289,12 @@ The table below summarizes all the input properties and parameters required for 
    * - **Isotherm model parameters**
      - Isotherm parameters for the chosen isotherm model
      - :math:`-`
-     - Need to provide this for each component except for carrier gas. \
-
-       The number and types of isotherm model parameters depends on the
-
-       chosen isotherm model. The isotherm model and parameters for the \
-
-       given component obtained from IsoFit or HeatFit can be imported as well.
+     - Supply one compatible loading model per adsorbing gas. Put the
+       carrier first and omit its isotherm. See :ref:`parameter files <bliso-format>`.
    * - :math:`*\Delta H_{ads, i}`
      - Heat of adsorption of component :math:`i`
      - :math:`kJ/mol`
-     - :math:`-`
+     - Supply the signed value. Exothermic adsorption has negative ΔH.
    * - :math:`*T_{ref}`
      - Reference temperature at which isotherm parameters are obtained.
      - :math:`K`
@@ -301,7 +315,7 @@ Nomenclature
 | :math:`\overline{T} =` Dimensionless temperature of gas :math:`(-)`
 | :math:`T_{wall} =` Wall temperature :math:`(K)`
 | :math:`\overline{T_{wall}} =` Dimensionless wall temperature :math:`(-)`
-| :math:`y_{i} =` Gas mole fraction of component :math:`i` :math:`(Pa)`
+| :math:`y_{i} =` Gas mole fraction of component :math:`i` :math:`(-)`
 | :math:`q_{i} =` Adsorption loading of component :math:`i` :math:`(mol/kg)`
 | :math:`\overline{x_{i}} =` Dimensionless adsorption loading of component :math:`i` :math:`(-)`
 | :math:`q_{i}^{*} =` Mixture equilibrium adsorption loading of component :math:`i`  :math:`(mol/kg)`
