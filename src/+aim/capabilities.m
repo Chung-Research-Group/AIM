@@ -1,6 +1,7 @@
 function info = capabilities()
 %CAPABILITIES Describe this AIM checkout without starting a calculation.
     [info.environment,support] = aim.api.case_environment(struct());
+    info.aim_version = aim.app_version();
     info.release = version('-release');
     info.schema_version = 1;
     info.modules = {'IsoFit','HeatFit','MixPred','BreakLab','Workflow'};

@@ -1,5 +1,6 @@
 .MATLABDriveTag
 AIM_Standalone*
+/AIM_Build/
 AIM_res
 testDir
 aim-runs/

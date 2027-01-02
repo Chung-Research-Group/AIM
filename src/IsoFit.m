@@ -390,10 +390,12 @@ classdef IsoFit < matlab.apps.AppBase
             if ui.Multi.Enable
                 app.MultiChoice = ui.Multi.Value;
             end
-            available = ~isempty(which('MultiStart')) && license('test', 'GADS_Toolbox');
+            available = aim.fit.multistart_available();
             ui.Multi.Enable = available && ~auto;
             ui.Multi.Value = ui.Multi.Enable && app.MultiChoice;
-            if ~available
+            if ~available && isdeployed
+                ui.MultiNote.Text = 'MultiStart is unavailable in this build of AIM.';
+            elseif ~available
                 ui.MultiNote.Text = 'MultiStart requires Global Optimization Toolbox.';
             elseif auto
                 ui.MultiNote.Text = 'MultiStart is off for Auto. Select one model to use your saved choice.';

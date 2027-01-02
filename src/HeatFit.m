@@ -397,9 +397,11 @@ classdef HeatFit < AIMModule
                 ui.Inputs.RowHeight{field.Parent.Layout.Row} = 28*show;
             end
             app.show_equation(model);
-            available = ~isempty(which('MultiStart')) && license('test','GADS_Toolbox');
+            available = aim.fit.multistart_available();
             ui.Multi.Enable = available && ~auto;
-            if ~available
+            if ~available && isdeployed
+                ui.Note.Text = 'MultiStart is unavailable in this build of AIM.';
+            elseif ~available
                 ui.Note.Text = 'MultiStart requires Global Optimization Toolbox.';
             elseif auto
                 ui.Note.Text = 'MultiStart is disabled for Auto.';

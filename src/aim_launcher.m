@@ -32,6 +32,7 @@ function aim_launcher(app)
     app.OpenExampleButton.ButtonPushedFcn = @(~,~) open_example(fig,app.ExampleDropDown,examples);
     app.OpenExampleButton.Tooltip = 'Load the example inputs without running a calculation';
     app.CitationLink.HyperlinkClickedFcn = @(~,~) cite_aim(fig);
+    app.VersionLabel.Text = ['AIM v' aim.app_version()];
     app.VersionLabel.Tooltip = ['MATLAB ' version];
     app.ClearLink.HyperlinkClickedFcn = @(~,~) aim.recent_files('clear');
     app.ClearLink.Tooltip = 'Clear this session''s list. Files on disk are unaffected.';
