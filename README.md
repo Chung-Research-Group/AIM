@@ -28,10 +28,10 @@ AIM (Adsorption Integrated Modules) is an open-source suite of MATLAB graphical 
 All modules provide graphical data import, model or simulation selection, interactive plots, and export of results and figures.
 
 <details>
-<summary>View annotated screenshots of the four MATLAB workspaces</summary>
+<summary>View annotated screenshots of the four desktop modules</summary>
 
-These examples use AIM [running from source](#run-from-source) in MATLAB R2025b.
-The bundled Windows installer shows the original interface. Select a screenshot to enlarge it.
+The Windows installer for AIM 1.1.0 and the MATLAB source use the same
+interface. Select a screenshot to enlarge it.
 
 | IsoFit | HeatFit |
 | --- | --- |
@@ -49,11 +49,17 @@ check [which files you can open and save](https://chung-research-group.github.io
 
 ### Windows standalone application
 
-1. Download [`bin/AIM_Installer_v_1.0.exe`](bin/AIM_Installer_v_1.0.exe).
-2. Run the installer and follow its prompts.
-3. Install MATLAB Runtime R2024a if prompted by this version 1.0 installer. Running the compiled application requires no MATLAB license.
+**AIM 1.1.0** runs on 64-bit Windows without a MATLAB license.
 
-The bundled installer is Windows-only. Treat executables downloaded from GitHub with the same care as any third-party binary and verify that this repository is the source.
+1. Download [`AIM_Installer_v_1.1.0.exe`](bin/AIM_Installer_v_1.1.0.exe)
+   and [check the download](bin/README.md#check-the-download).
+2. Run the installer. Keep your internet connection active so it can
+   download any missing MATLAB Runtime R2025b components from MathWorks.
+3. Open AIM and select a module or choose an example to try.
+
+For the version used in the AIM paper, see the [original installer](bin/AIM_Installer_v_1.0.exe).
+To run MATLAB API cases, including cases prepared by an AI agent,
+[set up the source folder](#run-from-source).
 
 ### Run from source
 

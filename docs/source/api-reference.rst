@@ -23,6 +23,9 @@ Find the models and solvers available in this MATLAB session.
 .. code-block:: matlab
 
    info = aim.capabilities();
+   disp(info.aim_version)
+   disp(info.release)
+   disp(info.schema_version)
    disp(info.modules)
    disp(info.isofit_models)
    disp(info.loading_models)
@@ -34,8 +37,14 @@ This command takes no arguments.
 
 **Returns**
 
-The returned structure ``info`` includes the MATLAB release, schema version,
-modules, methods, algorithms and number of MultiStart points.
+Record these three values with your results so you can repeat the study.
+
+* ``info.aim_version`` gives the AIM software version, for example ``1.1.0``.
+* ``info.release`` gives the MATLAB release, for example ``2025b``.
+* ``info.schema_version`` gives the case file format version, currently ``1``.
+
+The structure also lists the modules, methods, solver algorithms and number
+of MultiStart points. Use the model lists to check your choices.
 
 * ``info.isofit_models`` lists the models you can fit in IsoFit.
 * ``info.loading_models`` lists the models IAST accepts.

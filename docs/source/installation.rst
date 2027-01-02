@@ -4,17 +4,27 @@ Installation
 Windows standalone application
 ------------------------------
 
-The repository contains a Windows installer at
-``bin/AIM_Installer_v_1.0.exe``.
+Use **AIM 1.1.0** on 64-bit Windows to work with the four
+:doc:`desktop modules <modules>` without a MATLAB license.
 
-1. Download the installer from the
-   `bin directory <https://github.com/Chung-Research-Group/AIM/tree/main/bin>`_.
-2. Run it and follow the installation prompts.
-3. Install MATLAB Runtime R2024a if prompted by this version 1.0 installer.
+1. In the ``bin`` folder of the AIM 1.1.0 repository, locate
+   ``AIM_Installer_v_1.1.0.exe`` and ``SHA256SUMS.txt``. For published
+   installers, see `AIM releases <https://github.com/Chung-Research-Group/AIM/releases>`_.
+2. Follow the `checksum instructions <https://github.com/Chung-Research-Group/AIM/blob/main/bin/README.md#check-the-download>`_
+   and run the installer. Stay connected to the internet so it can download
+   any missing MATLAB Runtime R2025b components from MathWorks.
+3. If you already have AIM 1.0, keep the default ``AIM 1.1.0`` installation
+   folder so the two sets of application files stay separate.
+4. Open AIM. To try a sample calculation, choose a case under **Examples**
+   and select **Open**. Review the inputs before you run it.
 
-The compiled application runs on Windows without a MATLAB license. The
-version 1.0 installer has the original interface. To use the interface
-shown in the :doc:`module guides <modules>`, run AIM from source.
+For the version used in the :doc:`AIM paper <citation>`, choose
+``AIM_Installer_v_1.0.exe`` in the
+`original release <https://github.com/Chung-Research-Group/AIM/tree/v1.0.0/bin>`_.
+It uses MATLAB Runtime R2024a.
+
+To run API cases, including those prepared by an agent, follow the
+MATLAB setup below.
 
 .. _run-from-source:
 
