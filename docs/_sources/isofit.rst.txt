@@ -161,3 +161,18 @@ IsoFit uses the same SSE in the coefficient of determination.
 
 The denominator uses unweighted uptake values for both weighting options.
 If all measured uptakes are equal, :math:`r^2` is unavailable.
+
+Reading the fit
+~~~~~~~~~~~~~~~
+
+At any one pressure, the 95% confidence band shows the uncertainty
+in the fitted mean uptake. It doesn't predict where the next measurement
+will fall or guarantee 95% coverage of the whole curve.
+
+You may see a fitted curve without a band. This can happen if the
+Jacobian is invalid or rank deficient, or if there are too few
+measurements for the number of fitted parameters. Check the solver
+messages, residuals and parameter bounds before reusing a fit.
+
+**Auto** under **Isotherm model** compares models. Under **Algorithm**,
+**Auto** tries the available solvers for the model you're fitting.

@@ -1,14 +1,39 @@
-AIM Installation
-=========================
-Use the AIM_Installer file for installing AIM. 
+# Install AIM on Windows
 
-AIM application requires **MATLAB Runtime** environment to run on machines which do not have MATLAB installed.
-The AIM Installer will install both AIM application and MATLAB Runtime.
+Choose an installer for 64-bit Windows. Both run without a MATLAB license.
 
-Please note that this file will only work for Windows users. Users of Linux and macOS need to compile AIM.
-If you are Linux or macOS user, please follow the instruction given in the [READme](../build/READme.md) file located in the build directory for compilation.
+| Installer | MATLAB Runtime | Use for |
+| --- | --- | --- |
+| [AIM 1.1.0](AIM_Installer_v_1.1.0.exe) | R2025b | The four desktop modules shown in the [user guide](https://chung-research-group.github.io/AIM/modules.html) |
+| [AIM 1.0.0](AIM_Installer_v_1.0.exe) | R2024a | The original interface and calculations used in the [AIM paper](https://doi.org/10.1016/j.cpc.2025.109944) |
 
-## Additional Resources
-- **MATLAB Runtime Documentation**: Learn more about MATLAB Runtime [here](https://www.mathworks.com/products/compiler/matlab-runtime.html).
+For published versions, see [AIM releases](https://github.com/Chung-Research-Group/AIM/releases).
+To run cases from MATLAB or through your own AI agent, [set up the source folder](../README.md#run-from-source).
 
-For any issues or questions, please contact us at [hassanaz.14@outlook.com].
+## Check the download
+
+Download [SHA256SUMS.txt](SHA256SUMS.txt) with the installer. To check
+AIM 1.1.0, open PowerShell in the download folder and run
+
+```powershell
+(Get-FileHash -LiteralPath .\AIM_Installer_v_1.1.0.exe -Algorithm SHA256).Hash
+```
+
+Compare the result with the entry for the same filename in `SHA256SUMS.txt`.
+Letter case does not matter. If the values differ, discard the file and
+download it again from the official AIM repository.
+
+## Run the installer
+
+Open the installer and follow the prompts. AIM 1.1.0 downloads any missing
+MATLAB Runtime R2025b components from MathWorks during installation, so
+keep your internet connection active. An existing R2024a installation
+supports the original AIM version and cannot run AIM 1.1.0.
+
+The default installation folder is `C:\Program Files\AIM\1.1.0\`.
+If you already have AIM 1.0, keep this folder separate from the original
+installation in `C:\Program Files\Pusan National University\AIM\`.
+Check the version in the lower-right corner of the launcher.
+
+Open AIM, select a case under **Examples** and choose **Open**. Review
+the inputs in the module window before you start the calculation.

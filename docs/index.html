@@ -32,7 +32,7 @@
 
     <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
-    <link rel="stylesheet" type="text/css" href="_static/aim.css?v=bfeae38e" />
+    <link rel="stylesheet" type="text/css" href="_static/aim.css?v=e76bf932" />
 
   <!-- So that users can add custom icons -->
   <script src="_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
@@ -48,7 +48,7 @@
     <link rel="icon" href="_static/AIM_logo.png"/>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
-    <link rel="next" title="Installation" href="installation.html" />
+    <link rel="next" title="Getting started" href="getting-started.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="" />
@@ -134,43 +134,36 @@
   <ul class="bd-navbar-elements navbar-nav">
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="installation.html">
-    Installation
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="tutorials.html">
-    Video tutorials
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="input-output.html">
-    Input and output data files
+  <a class="nav-link nav-internal" href="getting-started.html">
+    Getting started
   </a>
 </li>
 
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="modules.html">
-    Module previews
+    Desktop application
   </a>
 </li>
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="isofit.html">
-    IsoFit
+  <a class="nav-link nav-internal" href="ai-assistants.html">
+    Use AIM with agents
   </a>
 </li>
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="heatfit.html">
-    HeatFit
+  <a class="nav-link nav-internal" href="matlab-api.html">
+    MATLAB API
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="examples.html">
+    Scientific examples
   </a>
 </li>
 
@@ -181,27 +174,6 @@
                     More
                 </button>
                 <ul id="pst-nav-more-links" class="dropdown-menu">
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="mixpred.html">
-    MixPred
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="breaklab.html">
-    BreakLab
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="examples.html">
-    Example and publication data
-  </a>
-</li>
-
 
 <li class=" ">
   <a class="nav-link dropdown-item nav-internal" href="development.html">
@@ -311,64 +283,36 @@
   <ul class="bd-navbar-elements navbar-nav">
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="installation.html">
-    Installation
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="tutorials.html">
-    Video tutorials
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="input-output.html">
-    Input and output data files
+  <a class="nav-link nav-internal" href="getting-started.html">
+    Getting started
   </a>
 </li>
 
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="modules.html">
-    Module previews
+    Desktop application
   </a>
 </li>
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="isofit.html">
-    IsoFit
+  <a class="nav-link nav-internal" href="ai-assistants.html">
+    Use AIM with agents
   </a>
 </li>
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="heatfit.html">
-    HeatFit
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="mixpred.html">
-    MixPred
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="breaklab.html">
-    BreakLab
+  <a class="nav-link nav-internal" href="matlab-api.html">
+    MATLAB API
   </a>
 </li>
 
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="examples.html">
-    Example and publication data
+    Scientific examples
   </a>
 </li>
 
@@ -454,9 +398,53 @@
 
   <section id="aim-adsorption-integrated-modules">
 <h1>AIM — Adsorption Integrated Modules<a class="headerlink" href="#aim-adsorption-integrated-modules" title="Link to this heading">#</a></h1>
-<p class="lead"><strong>AIM</strong> is an open-source MATLAB application suite that connects pure-component
-isotherm fitting, isosteric heat estimation, mixture prediction, and fixed-bed
-breakthrough simulation in one reproducible workflow.</p>
+<p class="lead"><strong>AIM</strong> is an open-source set of MATLAB tools for adsorption studies.
+You can fit an isotherm or estimate the heat of adsorption from your
+measurements. With compatible fits for each gas, you can then predict
+mixture uptake or simulate breakthrough in a fixed bed.</p>
+<section id="choose-how-to-use-aim">
+<span id="start-here"></span><h2>Choose how to use AIM<a class="headerlink" href="#choose-how-to-use-aim" title="Link to this heading">#</a></h2>
+<div class="sd-container-fluid sd-sphinx-override sd-mb-4 docutils">
+<div class="sd-row sd-row-cols-1 sd-row-cols-xs-1 sd-row-cols-sm-1 sd-row-cols-md-3 sd-row-cols-lg-3 sd-g-3 sd-g-xs-3 sd-g-sm-3 sd-g-md-3 sd-g-lg-3 docutils">
+<div class="sd-col sd-d-flex-row docutils">
+<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover docutils">
+<div class="sd-card-body docutils">
+<div class="sd-card-title sd-font-weight-bold docutils">
+Desktop application</div>
+<p class="sd-card-text">Import measurements, choose settings and explore plots in the
+four module windows.</p>
+</div>
+<a class="sd-stretched-link sd-hide-link-text reference internal" href="modules.html"><span class="doc">Desktop application</span></a></div>
+</div>
+<div class="sd-col sd-d-flex-row docutils">
+<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover docutils">
+<div class="sd-card-body docutils">
+<div class="sd-card-title sd-font-weight-bold docutils">
+Use AIM with agents</div>
+<p class="sd-card-text">Give your own AI agent the AIM skill. Ask it to prepare a
+case, compare fits and show you the results.</p>
+</div>
+<a class="sd-stretched-link sd-hide-link-text reference internal" href="ai-assistants.html"><span class="doc">Use AIM with your own AI agent</span></a></div>
+</div>
+<div class="sd-col sd-d-flex-row docutils">
+<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover docutils">
+<div class="sd-card-body docutils">
+<div class="sd-card-title sd-font-weight-bold docutils">
+MATLAB API</div>
+<p class="sd-card-text">Prepare a case, run it from MATLAB and reopen the results
+by run ID.</p>
+</div>
+<a class="sd-stretched-link sd-hide-link-text reference internal" href="matlab-api.html"><span class="doc">MATLAB API</span></a></div>
+</div>
+</div>
+</div>
+<p><a class="reference internal" href="getting-started.html"><span class="doc">Getting started</span></a> explains which version to
+install. If you already have measurements, see
+<a class="reference internal" href="input-output.html"><span class="doc">desktop input and output files</span></a> or
+<a class="reference internal" href="prepare-case.html"><span class="doc">preparing your own API case</span></a>.</p>
+</section>
+<section id="what-can-aim-calculate">
+<span id="scientific-scope"></span><h2>What can AIM calculate?<a class="headerlink" href="#what-can-aim-calculate" title="Link to this heading">#</a></h2>
 <div class="sd-container-fluid sd-sphinx-override sd-mb-4 aim-module-grid docutils">
 <div class="sd-row sd-row-cols-2 sd-row-cols-xs-2 sd-row-cols-sm-2 sd-row-cols-md-4 sd-row-cols-lg-4 sd-g-3 sd-g-xs-3 sd-g-sm-3 sd-g-md-3 sd-g-lg-3 docutils">
 <div class="sd-col sd-d-flex-row docutils">
@@ -502,70 +490,26 @@ as five components.</p>
 </div>
 </div>
 </div>
-<p><a class="reference internal" href="modules.html"><span class="doc">Browse the annotated module previews</span></a> to see where to enter
-data, run each example and inspect the results.</p>
-<section id="start-here">
-<h2>Start here<a class="headerlink" href="#start-here" title="Link to this heading">#</a></h2>
-<div class="sd-container-fluid sd-sphinx-override sd-mb-4 docutils">
-<div class="sd-row sd-row-cols-1 sd-row-cols-xs-1 sd-row-cols-sm-2 sd-row-cols-md-2 sd-row-cols-lg-2 sd-g-3 sd-g-xs-3 sd-g-sm-3 sd-g-md-3 sd-g-lg-3 docutils">
-<div class="sd-col sd-d-flex-row docutils">
-<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover docutils">
-<div class="sd-card-body docutils">
-<div class="sd-card-title sd-font-weight-bold docutils">
-Install AIM</div>
-<p class="sd-card-text">Use the Windows standalone installer or run the application from MATLAB
-R2025a or newer.</p>
-</div>
-<a class="sd-stretched-link sd-hide-link-text reference internal" href="installation.html"><span class="doc">Installation</span></a></div>
-</div>
-<div class="sd-col sd-d-flex-row docutils">
-<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover docutils">
-<div class="sd-card-body docutils">
-<div class="sd-card-title sd-font-weight-bold docutils">
-Watch the tutorials</div>
-<p class="sd-card-text">Follow complete video walkthroughs for IsoFit, HeatFit, MixPred, and
-BreakLab.</p>
-</div>
-<a class="sd-stretched-link sd-hide-link-text reference internal" href="tutorials.html"><span class="doc">Video tutorials</span></a></div>
-</div>
-<div class="sd-col sd-d-flex-row docutils">
-<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover docutils">
-<div class="sd-card-body docutils">
-<div class="sd-card-title sd-font-weight-bold docutils">
-Prepare input files</div>
-<p class="sd-card-text">Review supported formats, metadata tags, units, and the human-readable
-<code class="docutils literal notranslate"><span class="pre">.bliso</span></code> output contract.</p>
-</div>
-<a class="sd-stretched-link sd-hide-link-text reference internal" href="input-output.html"><span class="doc">Input and output data files</span></a></div>
-</div>
-<div class="sd-col sd-d-flex-row docutils">
-<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover docutils">
-<div class="sd-card-body docutils">
-<div class="sd-card-title sd-font-weight-bold docutils">
-Reproduce published cases</div>
-<p class="sd-card-text">Use the datasets, parameter files, and BreakLab configurations under
-<code class="docutils literal notranslate"><span class="pre">manuscript_data</span></code>.</p>
-</div>
-<a class="sd-stretched-link sd-hide-link-text reference internal" href="examples.html"><span class="doc">Example and publication data</span></a></div>
-</div>
-</div>
-</div>
-</section>
-<section id="scientific-scope">
-<h2>Scientific scope<a class="headerlink" href="#scientific-scope" title="Link to this heading">#</a></h2>
-<p>AIM retains the model definitions, governing equations, boundary conditions,
-parameter units, fitting objectives, and numerical-method descriptions needed
-to understand and reproduce its calculations. The module guides are technical
-references, not only interface tours.</p>
+<p>The module guides cover the equations, parameter units and numerical
+methods. For data from the AIM paper, see the <a class="reference internal" href="examples.html"><span class="doc">scientific examples</span></a>.</p>
 <div class="toctree-wrapper compound">
 </div>
+</section>
+<section id="citation-and-license">
+<h2>Citation and license<a class="headerlink" href="#citation-and-license" title="Link to this heading">#</a></h2>
+<p>If you use AIM in your research, please cite M. Hassan et al.,
+<em>Computer Physics Communications</em> <strong>319</strong> (2026), 109944.
+<a class="reference external" href="https://doi.org/10.1016/j.cpc.2025.109944">doi:10.1016/j.cpc.2025.109944</a>.
+See the <a class="reference internal" href="citation.html"><span class="doc">full citation</span></a> or use the metadata in
+<a class="reference external" href="https://github.com/Chung-Research-Group/AIM/blob/main/CITATION.cff">CITATION.cff</a>.</p>
+<p>AIM is distributed under the
+<a class="reference external" href="https://github.com/Chung-Research-Group/AIM/blob/main/LICENSE">GNU General Public License version 2 only</a>.</p>
 </section>
 <section id="project-links">
 <h2>Project links<a class="headerlink" href="#project-links" title="Link to this heading">#</a></h2>
 <ul class="simple">
 <li><p><a class="reference external" href="https://github.com/Chung-Research-Group/AIM">Source repository</a></p></li>
 <li><p><a class="reference external" href="https://github.com/Chung-Research-Group/AIM/issues">Issue tracker</a></p></li>
-<li><p><a class="reference external" href="https://doi.org/10.1016/j.cpc.2025.109944">Associated article</a></p></li>
 </ul>
 </section>
 </section>
@@ -581,11 +525,11 @@ references, not only interface tours.</p>
 
 <div class="prev-next-area">
     <a class="right-next"
-       href="installation.html"
+       href="getting-started.html"
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">Installation</p>
+        <p class="prev-next-title">Getting started</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
@@ -608,8 +552,9 @@ references, not only interface tours.</p>
   </div>
   <nav class="bd-toc-nav page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="visible nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#start-here">Start here</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#scientific-scope">Scientific scope</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#choose-how-to-use-aim">Choose how to use AIM</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-can-aim-calculate">What can AIM calculate?</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#citation-and-license">Citation and license</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#project-links">Project links</a></li>
 </ul>
   </nav></div>

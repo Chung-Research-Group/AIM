@@ -79,7 +79,7 @@ function [dH, dH_inf, isotherm_struc] = Virial_fitting(pressure_data,...
     % [fitted_params_ga, RMSE_ga, r2_ga, exitflag_ga] = run_ga(isotherm_opt, []);
     %
     % isotherm_opt.guess = fitted_params_ga;
-    [fitted_params_lsq, RMSE_lsq, r2_lsq, exitflag_lsq, ~] = fit_isotherm_diff_algo(isotherm_opt, fitting_algo_mode, fitting_algorithm_array);
+    [fitted_params_lsq, RMSE_lsq, r2_lsq, exitflag_lsq, algorithm, flags] = fit_isotherm_diff_algo(isotherm_opt, fitting_algo_mode, fitting_algorithm_array);
 
     % if RMSE_ga < RMSE_lsq
     %     best_exitflag = exitflag_ga;
@@ -137,6 +137,14 @@ function [dH, dH_inf, isotherm_struc] = Virial_fitting(pressure_data,...
     isotherm_struc.RMSE = best_RMSE;
     isotherm_struc.r2 = best_r2;
     isotherm_struc.EF = best_exitflag;
+    isotherm_struc.algorithm = algorithm;
+    trials = struct('model','Virial','algorithm',fitting_algorithm_array, ...
+        'exitflag',num2cell(flags),'code','','message','');
+    for k = find(flags <= 0)
+        trials(k).code = 'AIM:SolverFailed';
+        trials(k).message = 'The Virial trial did not converge.';
+    end
+    isotherm_struc.trials = trials;
     isotherm_struc.T_flag = isotherm_opt.T_flag;
     isotherm_struc.p_sat = isotherm_opt.p_sat;
     isotherm_struc.weight_assignment = weight_assignment;
@@ -278,7 +286,7 @@ function [dH, dH_inf, isotherm_struc] = Virial_fitting(pressure_data,...
     end
     
     %% Function for fitting isotherms using different fitting algorithm
-    function [fitted_params_current_iso, min_RMSE_current_iso, r2_value_current_iso, exitflag_current_iso, best_algorithm] = fit_isotherm_diff_algo(isotherm_opt, fitting_algo_mode, fitting_algorithm_array)
+    function [fitted_params_current_iso, min_RMSE_current_iso, r2_value_current_iso, exitflag_current_iso, best_algorithm, exit_flag_diff_algo] = fit_isotherm_diff_algo(isotherm_opt, fitting_algo_mode, fitting_algorithm_array)
         % Fitting using different algorithms
         if fitting_algo_mode   
             r2_value_diff_algo = zeros(1, length(fitting_algorithm_array));

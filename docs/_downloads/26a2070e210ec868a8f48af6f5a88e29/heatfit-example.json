@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "module": "HeatFit",
+  "method": "Clausius-Clapeyron",
+  "data": {
+    "files": [
+      "input-files/CO2_MOF-801_273.csv",
+      "input-files/CO2_MOF-801_298.csv",
+      "input-files/CO2_MOF-801_323.csv"
+    ],
+    "pressure_basis": "absolute"
+  },
+  "models": [
+    "SS-Langmuir"
+  ],
+  "reference_temperature_K": 298,
+  "solver": {
+    "algorithm": "auto",
+    "weighting": "Uniform",
+    "multistart": false
+  }
+}

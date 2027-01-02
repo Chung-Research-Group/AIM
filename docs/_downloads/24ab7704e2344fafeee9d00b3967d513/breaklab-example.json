@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "module": "BreakLab",
+  "data": {
+    "file": "input-files/CO2_CH4_He_BreakLabSimConfig.json"
+  },
+  "duration_s": 3,
+  "outputs": [
+    "outlet"
+  ]
+}

@@ -32,6 +32,7 @@ function aim_launcher(app)
     app.OpenExampleButton.ButtonPushedFcn = @(~,~) open_example(fig,app.ExampleDropDown,examples);
     app.OpenExampleButton.Tooltip = 'Load the example inputs without running a calculation';
     app.CitationLink.HyperlinkClickedFcn = @(~,~) cite_aim(fig);
+    app.VersionLabel.Text = ['AIM v' aim.app_version()];
     app.VersionLabel.Tooltip = ['MATLAB ' version];
     app.ClearLink.HyperlinkClickedFcn = @(~,~) aim.recent_files('clear');
     app.ClearLink.Tooltip = 'Clear this session''s list. Files on disk are unaffected.';
@@ -100,13 +101,13 @@ function loaded = open_module(parent,name,files)
         if isempty(windows)
             switch name
                 case 'IsoFit'
-                    module = IsoFitPreview([],parent.Visible);
+                    module = IsoFit([],parent.Visible);
                 case 'HeatFit'
-                    module = HeatFitPreview([],parent.Visible);
+                    module = HeatFit([],parent.Visible);
                 case 'MixPred'
-                    module = MixPredPreview([],parent.Visible);
+                    module = MixPred([],parent.Visible);
                 case 'BreakLab'
-                    module = BreakLabPreview([],parent.Visible);
+                    module = BreakLab([],parent.Visible);
             end
         else
             module = windows(1).UserData;

@@ -8,15 +8,15 @@
       <file>${PROJECT_ROOT}\AIM_Build_resources\icon_24.png</file>
       <file>${PROJECT_ROOT}\AIM_Build_resources\icon_16.png</file>
     </param.icons>
-    <param.version>1.0</param.version>
+    <param.version>1.1.0</param.version>
     <param.authnamewatermark>Muhammad Hassan</param.authnamewatermark>
     <param.email>hassanaz.14@outlook.com</param.email>
     <param.company>Pusan National University</param.company>
-    <param.summary>AIM: GUI tools for adsorption isotherm based fixed bed process modelling</param.summary>
-    <param.description>AIM GUI tools provide an integrated workflow for adsorption isotherm fitting, heat of adsorption prediction, mixture adsorption isotherm, and multicomponent breakhtrough simulation. AIM has been developed at Chung Researach Group, Pusan National University.</param.description>
+    <param.summary>AIM - Adsorption Integrated Modules</param.summary>
+    <param.description>AIM provides a graphical environment for adsorption isotherm fitting, isosteric heat estimation, mixture adsorption prediction and multicomponent fixed-bed breakthrough simulation. Developed by the Chung Research Group at Pusan National University.</param.description>
     <param.screenshot>${PROJECT_ROOT}\src\AIM_logo.png</param.screenshot>
     <param.guid />
-    <param.installpath.string>\Pusan National University\AIM\</param.installpath.string>
+    <param.installpath.string>\AIM\1.1.0\</param.installpath.string>
     <param.installpath.combo>option.installpath.programfiles</param.installpath.combo>
     <param.logo />
     <param.install.notes />
@@ -32,7 +32,7 @@
     <param.web.mcr>true</param.web.mcr>
     <param.package.mcr>false</param.package.mcr>
     <param.no.mcr>false</param.no.mcr>
-    <param.web.mcr.name>AIM_Installer_v_1.0</param.web.mcr.name>
+    <param.web.mcr.name>AIM_Installer_v_1.1.0</param.web.mcr.name>
     <param.package.mcr.name>MyAppInstaller_mcr</param.package.mcr.name>
     <param.no.mcr.name>MyAppInstaller_app</param.no.mcr.name>
     <param.windows.command.prompt>true</param.windows.command.prompt>
@@ -48,9 +48,7 @@
 	 -?  print help on how to use the application 
 	 input arguments</param.help.text>
     <unset>
-      <param.version />
       <param.guid />
-      <param.installpath.string />
       <param.installpath.combo />
       <param.logo />
       <param.install.notes />
@@ -75,9 +73,9 @@
       <file>${PROJECT_ROOT}\src\Main_app.mlapp</file>
     </fileset.main>
     <fileset.resources>
-      <file>${PROJECT_ROOT}\input-files\CO2_MOF-801_273.csv</file>
-      <file>${PROJECT_ROOT}\input-files\CO2_MOF-801_298.csv</file>
-      <file>${PROJECT_ROOT}\input-files\CO2_MOF-801_323.csv</file>
+      <file>${PROJECT_ROOT}\examples\isotherm-data\CO2_MOF-801_273.csv</file>
+      <file>${PROJECT_ROOT}\examples\isotherm-data\CO2_MOF-801_298.csv</file>
+      <file>${PROJECT_ROOT}\examples\isotherm-data\CO2_MOF-801_323.csv</file>
       <file>${PROJECT_ROOT}\manuscript_data\Section-8.2-BreakLab Isothermal Case Study\BreakLab Breaktrhough Simulation\CO2_CH4_He_BreakLabSimConfig.json</file>
       <file>${PROJECT_ROOT}\manuscript_data\Section-8.2-BreakLab Isothermal Case Study\IsoFit Isotherm Fitting\CH4.bliso</file>
       <file>${PROJECT_ROOT}\manuscript_data\Section-8.2-BreakLab Isothermal Case Study\IsoFit Isotherm Fitting\CO2.bliso</file>
@@ -86,30 +84,42 @@
       <file>${PROJECT_ROOT}\src\+aim\+breaklab\isotherm.m</file>
       <file>${PROJECT_ROOT}\src\+aim\+breaklab\overview.m</file>
       <file>${PROJECT_ROOT}\src\+aim\+breaklab\settings.m</file>
+      <file>${PROJECT_ROOT}\src\+aim\+breaklab\simulate_breakthrough.m</file>
       <file>${PROJECT_ROOT}\src\+aim\+fit\check_isofit_pressure.m</file>
+      <file>${PROJECT_ROOT}\src\+aim\+fit\heatfit_defaults.m</file>
       <file>${PROJECT_ROOT}\src\+aim\+fit\heatfit_parameters.m</file>
+      <file>${PROJECT_ROOT}\src\+aim\+fit\run_heatfit.m</file>
+      <file>${PROJECT_ROOT}\src\+aim\+fit\isofit_algorithms.m</file>
+      <file>${PROJECT_ROOT}\src\+aim\+fit\isofit_defaults.m</file>
       <file>${PROJECT_ROOT}\src\+aim\+fit\isofit_parameters.m</file>
-      <file>${PROJECT_ROOT}\src\+aim\+fit\isofit_settings_preview.m</file>
+      <file>${PROJECT_ROOT}\src\+aim\+fit\run_isofit.m</file>
+      <file>${PROJECT_ROOT}\src\+aim\+fit\isofit_settings.m</file>
       <file>${PROJECT_ROOT}\src\+aim\+fit\isofit_workspace.m</file>
       <file>${PROJECT_ROOT}\src\+aim\+fit\isotherm_layers.m</file>
+      <file>${PROJECT_ROOT}\src\+aim\+fit\multistart_available.m</file>
       <file>${PROJECT_ROOT}\src\+aim\+io\read_bliso.m</file>
       <file>${PROJECT_ROOT}\src\+aim\+io\read_breaklab_config.m</file>
       <file>${PROJECT_ROOT}\src\+aim\+io\read_isofit_data.m</file>
       <file>${PROJECT_ROOT}\src\+aim\+io\write_bliso.m</file>
+      <file>${PROJECT_ROOT}\src\+aim\+io\write_blmix.m</file>
+      <file>${PROJECT_ROOT}\src\+aim\+io\write_breaklab_config.m</file>
       <file>${PROJECT_ROOT}\src\+aim\+io\write_table.m</file>
       <file>${PROJECT_ROOT}\src\+aim\+ui\file_dialog.m</file>
       <file>${PROJECT_ROOT}\src\+aim\+ui\finish_layout.m</file>
       <file>${PROJECT_ROOT}\src\+aim\+ui\make_grid.m</file>
       <file>${PROJECT_ROOT}\src\+aim\+ui\pin.m</file>
-      <file>${PROJECT_ROOT}\src\+aim\+ui\preview_help.m</file>
+      <file>${PROJECT_ROOT}\src\+aim\+ui\module_help.m</file>
       <file>${PROJECT_ROOT}\src\+aim\+ui\restore_window.m</file>
       <file>${PROJECT_ROOT}\src\+aim\+ui\result_formats.m</file>
       <file>${PROJECT_ROOT}\src\+aim\+ui\result_state.m</file>
       <file>${PROJECT_ROOT}\src\+aim\+ui\result_text.m</file>
       <file>${PROJECT_ROOT}\src\+aim\+ui\save_results.m</file>
       <file>${PROJECT_ROOT}\src\+aim\+ui\workspace.m</file>
+      <file>${PROJECT_ROOT}\src\+aim\app_version.m</file>
       <file>${PROJECT_ROOT}\src\+aim\examples.m</file>
       <file>${PROJECT_ROOT}\src\+aim\isotherm_models.m</file>
+      <file>${PROJECT_ROOT}\src\+aim\mixture_parameter_issue.m</file>
+      <file>${PROJECT_ROOT}\src\+aim\predict_mixture.m</file>
       <file>${PROJECT_ROOT}\src\+aim\paths.m</file>
       <file>${PROJECT_ROOT}\src\+aim\recent_files.m</file>
       <file>${PROJECT_ROOT}\src\Adsorption_Breakthrough_case.m</file>
@@ -120,8 +130,8 @@
       <file>${PROJECT_ROOT}\src\Adsorption_step_IAST_Non_Iso.m</file>
       <file>${PROJECT_ROOT}\src\aim_launcher.m</file>
       <file>${PROJECT_ROOT}\src\AIM_logo.png</file>
-      <file>${PROJECT_ROOT}\src\AIMModulePreview.m</file>
-      <file>${PROJECT_ROOT}\src\BreakLabPreview.m</file>
+      <file>${PROJECT_ROOT}\src\AIMModule.m</file>
+      <file>${PROJECT_ROOT}\src\BreakLab.m</file>
       <file>${PROJECT_ROOT}\src\calculate_fit_uncertainty.m</file>
       <file>${PROJECT_ROOT}\src\calculate_heatfit_uncertainty.m</file>
       <file>${PROJECT_ROOT}\src\confidence_limits.m</file>
@@ -132,7 +142,7 @@
       <file>${PROJECT_ROOT}\src\EDSL_func_mix_pred_app.m</file>
       <file>${PROJECT_ROOT}\src\get_intro_string.m</file>
       <file>${PROJECT_ROOT}\src\heat_plot.m</file>
-      <file>${PROJECT_ROOT}\src\HeatFitPreview.m</file>
+      <file>${PROJECT_ROOT}\src\HeatFit.m</file>
       <file>${PROJECT_ROOT}\src\IAST_func_mix_pred_app_NR.m</file>
       <file>${PROJECT_ROOT}\src\IAST_func_NR.m</file>
       <file>${PROJECT_ROOT}\src\icons\BreakLab.svg</file>
@@ -143,7 +153,7 @@
       <file>${PROJECT_ROOT}\src\iso_fit_settings.mlapp</file>
       <file>${PROJECT_ROOT}\src\iso_info.mlapp</file>
       <file>${PROJECT_ROOT}\src\iso_params_parsing.m</file>
-      <file>${PROJECT_ROOT}\src\IsoFitPreview.m</file>
+      <file>${PROJECT_ROOT}\src\IsoFit.m</file>
       <file>${PROJECT_ROOT}\src\Isotherm_fit_GUI.mlapp</file>
       <file>${PROJECT_ROOT}\src\Isotherm_fit_GUI_diffT.mlapp</file>
       <file>${PROJECT_ROOT}\src\isotherm_derivatives.m</file>
@@ -155,7 +165,7 @@
       <file>${PROJECT_ROOT}\src\isotherm_plots.m</file>
       <file>${PROJECT_ROOT}\src\Jacobian.m</file>
       <file>${PROJECT_ROOT}\src\Main_app.mlapp</file>
-      <file>${PROJECT_ROOT}\src\MixPredPreview.m</file>
+      <file>${PROJECT_ROOT}\src\MixPred.m</file>
       <file>${PROJECT_ROOT}\src\mixture_plots.m</file>
       <file>${PROJECT_ROOT}\src\mixture_prediction.mlapp</file>
       <file>${PROJECT_ROOT}\src\molebalances.m</file>

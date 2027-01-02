@@ -1,4 +1,4 @@
-function partial_loadings = IAST_func_NR(num_components, isotherm_params_array, Pressure, gas_phase_mol_fraction, T_array, T_flag, ~)
+function [partial_loadings, fictitious_pressure] = IAST_func_NR(num_components, isotherm_params_array, Pressure, gas_phase_mol_fraction, T_array, T_flag, ~)
     global cached_p0;
     global Henry_Coeff;
     global cached_p0_local;

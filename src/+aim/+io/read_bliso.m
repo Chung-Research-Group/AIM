@@ -1,4 +1,4 @@
-function [params,model] = read_bliso(filename)
+function [params,model,names] = read_bliso(filename)
 %READ_BLISO Read the estimates in a single IsoFit or HeatFit parameter file.
     lines = strip(readlines(filename));
     header = find(startsWith(lines,'Isotherm Model:'),1);
@@ -20,6 +20,7 @@ function [params,model] = read_bliso(filename)
     end
     rows = lines(start+1:end);
     rows(rows=="" | startsWith(rows,'*')) = [];
+    names = {};
     count = 0;
     for k = 1:numel(rows)
         tokens = split(rows(k));
@@ -28,9 +29,12 @@ function [params,model] = read_bliso(filename)
         end
         if tokens(1)=="dH"
             params(8) = str2double(tokens(2));
-        elseif count < info.num_params
+        else
             count = count+1;
-            params(count+1) = str2double(tokens(2));
+            names{count} = char(tokens(1));
+            if count <= info.num_params
+                params(count+1) = str2double(tokens(2));
+            end
         end
     end
     if any(~isfinite(params(2:1+info.num_params)))

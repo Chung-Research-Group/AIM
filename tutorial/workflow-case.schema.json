@@ -1,0 +1,69 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AIM workflow, version 1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "module", "adsorbent", "components"],
+  "anyOf": [{ "required": ["mixture"] }, { "required": ["breakthrough"] }],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "module": { "const": "Workflow" },
+    "adsorbent": { "type": "string", "minLength": 1 },
+    "components": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "selected_model"],
+        "properties": {
+          "name": { "type": "string", "minLength": 1 },
+          "selected_model": { "$ref": "heatfit-case.schema.json#/$defs/model" },
+          "run_id": { "$ref": "breaklab-case.schema.json#/properties/resume_from" },
+          "feed_fraction": { "type": "number", "minimum": 0 },
+          "fit": {
+            "oneOf": [
+              { "$ref": "isofit-case.schema.json" },
+              {
+                "allOf": [
+                  { "$ref": "heatfit-case.schema.json" },
+                  { "properties": { "method": { "const": "Clausius-Clapeyron" } } }
+                ]
+              }
+            ]
+          }
+        },
+        "oneOf": [{ "required": ["fit"] }, { "required": ["run_id"] }]
+      }
+    },
+    "mixture": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["method", "pressure"],
+      "properties": {
+        "method": { "$ref": "mixpred-case.schema.json#/properties/method" },
+        "pressure": { "$ref": "mixpred-case.schema.json#/properties/pressure" },
+        "normalize": { "$ref": "mixpred-case.schema.json#/properties/normalize" },
+        "outputs": { "$ref": "mixpred-case.schema.json#/properties/outputs" }
+      }
+    },
+    "breakthrough": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["data"],
+      "properties": {
+        "data": { "$ref": "breaklab-case.schema.json#/properties/data" },
+        "duration_s": { "$ref": "breaklab-case.schema.json#/properties/duration_s" },
+        "feed_temperature_K": { "$ref": "breaklab-case.schema.json#/properties/feed_temperature_K" },
+        "outputs": { "$ref": "breaklab-case.schema.json#/properties/outputs" }
+      }
+    }
+  },
+  "if": { "required": ["mixture"] },
+  "then": {
+    "properties": { "components": { "minItems": 2, "items": { "required": ["feed_fraction"] } } }
+  },
+  "else": {
+    "properties": { "components": { "items": { "properties": { "feed_fraction": false } } } }
+  }
+}

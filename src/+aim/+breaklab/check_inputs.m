@@ -1,4 +1,4 @@
-function issues = check_inputs(s)
+function issues = check_inputs(s,from_fits)
 %CHECK_INPUTS Identify the section, field and component to revisit.
     rows = aim.breaklab.settings(s);
     issues = cell(0,4);
@@ -8,7 +8,10 @@ function issues = check_inputs(s)
         field = rows{k,3};
         index = rows{k,4};
         value = s.(field)(index);
-        if strcmp(field,'ColBed') && ismember(index,[10 12 17])
+        if strcmp(field,'ColBed') && index==3 && ~s.CalcMode && ~s.FeedFlowType && isnan(value)
+            % Isothermal operation with a specified velocity needs no flow conversion.
+            continue
+        elseif strcmp(field,'ColBed') && ismember(index,[10 12 17])
             if ~isfinite(value) || value<0
                 add(section,label,'Enter a nonnegative value.',0);
             end
@@ -40,6 +43,10 @@ function issues = check_inputs(s)
     end
     if any(~isfinite(s.MTC) | s.MTC<0)
         add('Mass transfer','Mass transfer','Enter a nonnegative coefficient for each adsorbate.',0);
+    end
+    if nargin>1 && from_fits
+        % Check the selected fits after they have been mapped to the bed.
+        return
     end
     models = aim.isotherm_models();
     for k = 1:s.CompNum-1

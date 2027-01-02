@@ -1,0 +1,87 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AIM IsoFit case, version 1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "module", "data", "models"],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "module": { "const": "IsoFit" },
+    "data": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["file", "pressure_basis"],
+      "properties": {
+        "file": { "type": "string", "minLength": 1, "pattern": "\\.[Cc][Ss][Vv]$|\\.[Tt][Xx][Tt]$|\\.[Dd][Aa][Tt]$" },
+        "pressure_basis": { "enum": ["absolute", "relative"] },
+        "columns": { "enum": ["P,q", "P,q,error"], "default": "P,q" },
+        "component": { "type": "string", "minLength": 1 },
+        "adsorbent": { "type": "string", "minLength": 1 },
+        "pressure_unit": { "type": "string", "minLength": 1 },
+        "uptake_unit": { "type": "string", "minLength": 1 },
+        "temperature_K": { "type": "number", "exclusiveMinimum": 0 },
+        "saturation_pressure": { "type": "number", "exclusiveMinimum": 0 }
+      }
+    },
+    "models": {
+      "oneOf": [
+        { "$ref": "#/$defs/model" },
+        { "enum": ["Auto", ["Auto"]] },
+        { "type": "array", "items": { "$ref": "#/$defs/model" }, "minItems": 1, "uniqueItems": true }
+      ]
+    },
+    "solver": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "algorithm": {
+          "enum": ["auto", "trust-region-reflective", "levenberg-marquardt", "interior-point"],
+          "default": "auto"
+        },
+        "weighting": { "enum": ["Uniform", "Biased"], "default": "Uniform" },
+        "multistart": { "type": "boolean", "default": false },
+        "seed": { "type": "integer", "minimum": 0, "maximum": 4294967295 }
+      },
+      "dependentSchemas": {
+        "seed": { "required": ["multistart"], "properties": { "multistart": { "const": true } } }
+      }
+    },
+    "parameters": {
+      "oneOf": [
+        { "$ref": "#/$defs/parameter" },
+        { "type": "array", "items": { "$ref": "#/$defs/parameter" }, "minItems": 1 }
+      ]
+    },
+    "outputs": {
+      "oneOf": [
+        { "$ref": "#/$defs/output" },
+        { "type": "array", "items": { "$ref": "#/$defs/output" }, "minItems": 1, "uniqueItems": true }
+      ]
+    }
+  },
+  "if": { "properties": { "models": { "enum": ["Auto", ["Auto"]] } } },
+  "then": { "properties": { "solver": { "properties": { "multistart": { "const": false } } } } },
+  "$defs": {
+    "model": {
+      "enum": [
+        "SS-Langmuir", "DS-Langmuir", "SS-Langmuir-Freundlich", "DS-Langmuir-Freundlich",
+        "Quadratic", "Temkin", "BET", "Sips", "Toth", "Structural-Transition-Adsorption",
+        "Dubinin-Astakhov", "Klotz", "Do-Do"
+      ]
+    },
+    "parameter": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["model", "name"],
+      "minProperties": 3,
+      "properties": {
+        "model": { "$ref": "#/$defs/model" },
+        "name": { "type": "string", "minLength": 1 },
+        "guess": { "type": "number" },
+        "lower": { "type": "number" },
+        "upper": { "type": "number" }
+      }
+    },
+    "output": { "enum": ["parameters", "residuals", "pointwise_ci", "bliso"] }
+  }
+}

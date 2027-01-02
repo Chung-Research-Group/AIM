@@ -1,0 +1,100 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AIM HeatFit case, version 1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "module", "method", "data"],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "module": { "const": "HeatFit" },
+    "method": { "enum": ["Clausius-Clapeyron", "Virial"] },
+    "data": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["files", "pressure_basis"],
+      "properties": {
+        "files": {
+          "type": "array",
+          "minItems": 2,
+          "uniqueItems": true,
+          "items": { "type": "string", "pattern": "\\.([Cc][Ss][Vv]|[Tt][Xx][Tt]|[Dd][Aa][Tt])$" }
+        },
+        "pressure_basis": { "const": "absolute" },
+        "columns": { "enum": ["P,q", "P,q,error"], "default": "P,q" },
+        "component": { "type": "string", "minLength": 1 },
+        "adsorbent": { "type": "string", "minLength": 1 },
+        "pressure_unit": { "type": "string", "minLength": 1 },
+        "uptake_unit": { "type": "string", "minLength": 1 },
+        "temperatures_K": { "type": "array", "minItems": 2, "items": { "type": "number", "exclusiveMinimum": 0 } }
+      }
+    },
+    "reference_temperature_K": { "type": "number", "exclusiveMinimum": 0 },
+    "models": {
+      "oneOf": [
+        { "$ref": "#/$defs/model" },
+        { "type": "array", "items": { "$ref": "#/$defs/model" }, "minItems": 1, "uniqueItems": true }
+      ]
+    },
+    "num_a": { "type": "integer", "minimum": 1, "default": 7 },
+    "num_b": { "type": "integer", "minimum": 1, "default": 3 },
+    "solver": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "algorithm": { "enum": ["auto", "trust-region-reflective", "levenberg-marquardt", "interior-point"] },
+        "weighting": { "enum": ["Uniform", "Biased"] },
+        "multistart": { "type": "boolean", "default": false },
+        "seed": { "type": "integer", "minimum": 0, "maximum": 4294967295 }
+      },
+      "dependentSchemas": {
+        "seed": { "required": ["multistart"], "properties": { "multistart": { "const": true } } }
+      }
+    },
+    "parameters": {
+      "oneOf": [
+        { "$ref": "#/$defs/parameter" },
+        { "type": "array", "items": { "$ref": "#/$defs/parameter" }, "minItems": 1 }
+      ]
+    },
+    "outputs": {
+      "oneOf": [
+        { "$ref": "#/$defs/output" },
+        { "type": "array", "items": { "$ref": "#/$defs/output" }, "minItems": 1, "uniqueItems": true }
+      ]
+    }
+  },
+  "if": { "properties": { "method": { "const": "Clausius-Clapeyron" } } },
+  "then": {
+    "required": ["models", "reference_temperature_K"],
+    "properties": { "num_a": false, "num_b": false }
+  },
+  "else": {
+    "properties": {
+      "models": false,
+      "reference_temperature_K": false,
+      "solver": { "properties": { "algorithm": { "const": "auto" }, "weighting": { "const": "Uniform" } } }
+    }
+  },
+  "$defs": {
+    "model": {
+      "enum": [
+        "SS-Langmuir", "DS-Langmuir", "SS-Langmuir-Freundlich", "DS-Langmuir-Freundlich",
+        "Quadratic", "Temkin", "BET", "Sips", "Toth"
+      ]
+    },
+    "parameter": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["model", "name"],
+      "minProperties": 3,
+      "properties": {
+        "model": { "anyOf": [{ "$ref": "#/$defs/model" }, { "enum": ["Heat and multiplier", "Virial"] }] },
+        "name": { "type": "string", "minLength": 1 },
+        "guess": { "type": "number" },
+        "lower": { "type": "number" },
+        "upper": { "type": "number" }
+      }
+    },
+    "output": { "enum": ["heat", "parameters", "residuals", "pointwise_ci", "bliso"] }
+  }
+}

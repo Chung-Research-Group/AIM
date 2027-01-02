@@ -20,6 +20,22 @@ html[data-theme="dark"] {
   max-height: 44px;
 }
 
+/* Keep the navigation and search button on one row on smaller laptops. */
+@media (min-width: 960px) and (max-width: 1199.98px) {
+  .bd-header .search-button-field > span {
+    display: none;
+  }
+
+  .bd-header .navbar-header-items__end {
+    column-gap: 0.5rem;
+    flex-wrap: nowrap;
+  }
+
+  .bd-header .bd-navbar-elements {
+    font-size: clamp(0.875rem, 1.46vw, 1rem);
+  }
+}
+
 .bd-main .bd-content .bd-article-container {
   max-width: 58rem;
 }
@@ -85,4 +101,63 @@ table.docutils {
 .math-wrapper {
   overflow-x: auto;
   padding-block: 0.4rem;
+}
+
+/* Keep prompts and study examples readable on narrow screens. */
+.aim-prompt pre,
+#preparing-your-own-case pre,
+#saved-results-and-exports pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* Follow the study from the agent to MATLAB to the saved results. */
+ol.aim-study-flow {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2rem;
+  padding: 0;
+  list-style: none;
+}
+
+ol.aim-study-flow > li {
+  position: relative;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--pst-color-border);
+  border-radius: 0.55rem;
+  background: var(--pst-color-surface);
+}
+
+ol.aim-study-flow > li:not(:last-child)::after {
+  content: "→";
+  position: absolute;
+  left: 100%;
+  top: calc(50% - 1rem);
+  width: 2rem;
+  line-height: 2rem;
+  font-size: 1.3rem;
+  color: var(--pst-color-primary);
+  text-align: center;
+}
+
+ol.aim-study-flow > li > p {
+  margin: 0;
+}
+
+ol.aim-study-flow strong {
+  display: block;
+  margin-bottom: 0.3rem;
+  color: var(--pst-color-primary);
+}
+
+@media (max-width: 760px) {
+  ol.aim-study-flow {
+    grid-template-columns: 1fr;
+  }
+
+  ol.aim-study-flow > li:not(:last-child)::after {
+    content: "↓";
+    top: 100%;
+    left: calc(50% - 1rem);
+  }
 }

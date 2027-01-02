@@ -1,7 +1,7 @@
 function items = examples(module)
 %EXAMPLES Input selections shared by the launcher and each workspace.
     folders = aim.paths();
-    data = fullfile(folders.root,'input-files');
+    data = fullfile(folders.root,'examples','isotherm-data');
     cases = fullfile(folders.root,'manuscript_data');
     iso = fullfile(cases,'Section-8.2-BreakLab Isothermal Case Study');
     thermal = fullfile(cases,'Section-8.4-BreakLab NonIsothermal Case Study');

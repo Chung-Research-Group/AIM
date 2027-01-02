@@ -18,30 +18,32 @@ results when available.
 
 ## [Unreleased]
 
-Run AIM from source to use these changes. The bundled Windows installer
-has not changed since [1.0.0].
+## [1.1.0] — 2027-01-02
+
+The [Windows installer](bin/README.md) (`bin/AIM_Installer_v_1.1.0.exe`)
+includes all four desktop modules and downloads any missing MATLAB Runtime
+R2025b components. For the MATLAB API and the `aim-adsorption` skill,
+use the [source distribution](README.md#run-from-source).
 
 ### Added
 
 - The AIM launcher opens each workspace in one click. Load an example,
   reopen recent input files from this session or access the documentation,
   tutorials and paper citation. Closing the launcher leaves open modules running.
-- [Source previews](README.md#run-from-source) for all four modules place
-  setup, results and export controls in one window. Run the previews from
-  MATLAB with the examples included in the repository.
-- All four previews retain the displayed results after edits and
-  warn when results and exports refer to earlier inputs.
-- **MixPred** and **BreakLab** previews let you choose the results and gases
+- Each module brings inputs, results and export controls together in one
+  window. After you edit an input, the results stay visible with a warning
+  that they refer to earlier inputs.
+- **MixPred** and **BreakLab** let you choose the results and gases
   to save in CSV, TXT or XLSX. MixPred also retains `.blmix` export.
-- **IsoFit** and **HeatFit** previews show model equations, residuals,
+- **IsoFit** and **HeatFit** show model equations, residuals,
   parameter estimates, standard errors and model comparisons. HeatFit also
   shows how the pressure multiplier varies with temperature.
-- The **MixPred** preview shows the proposed feed fractions before
+- **MixPred** shows the proposed feed fractions before
   normalization and the actual pressure range for logarithmic grids.
 - **MixPred** lets you combine manually entered components and imported
   `.bliso` files. In **Data**, select a gas to view its equation and
   edit its isotherm model and parameters without changing the original file.
-- The **BreakLab** preview opens and saves JSON configurations, links input
+- **BreakLab** opens and saves JSON configurations, links input
   checks to the relevant sections and displays outlet and column profiles.
 - **BreakLab** can display and export partial results when you stop a run
   or the solver returns early. Use **Resume** after a manual stop to
@@ -53,6 +55,15 @@ has not changed since [1.0.0].
   and the isosteric heat of adsorption. On the isotherm plot, vertical limits
   show uncertainty in loading for a Clausius–Clapeyron fit. Horizontal limits
   show uncertainty in pressure for a virial fit.
+- The [MATLAB API](tutorial/READme.md) runs individual modules and connected
+  workflows. Use `aim.capabilities` to check available features,
+  `aim.validate_case` to review inputs, `aim.run_case` to run a case and
+  `aim.get_result` to reopen saved results. You can reuse earlier fits
+  when predicting a mixture or simulating a breakthrough curve.
+- The [AIM skill](.agents/skills/aim-adsorption/SKILL.md) helps your own AI
+  agent prepare a case from measurements and flag missing or conflicting
+  inputs. If you pass the review ID to `aim.run_case`, AIM checks for
+  changes to the case, data or settings before it starts the calculation.
 - Eight [comparison plots] show the simulated outlet compositions and
   temperatures before and after the **BreakLab** energy balance correction,
   alongside the measurements from Section 8.4 of the [original AIM paper].
@@ -63,8 +74,12 @@ has not changed since [1.0.0].
 ### Changed
 
 - Running or building AIM from source now requires MATLAB R2025a or newer.
-  Use MATLAB Compiler R2025b to create a Windows installer that downloads
-  MATLAB Runtime R2025b during installation.
+  Use MATLAB Compiler R2025b to build the Windows installer for this version.
+- To open a module directly from MATLAB, run `IsoFit`, `HeatFit`, `MixPred`
+  or `BreakLab`. Remove the `Preview` suffix from development scripts.
+- The desktop isotherm samples moved from `input-files/` to
+  [examples/isotherm-data](examples/isotherm-data/). Copy the six
+  [API examples](examples/api/) together with their own `input-files/` folder.
 - The four workspaces show results to four or five decimal places and use
   scientific notation for small values. Exports use the full-precision data.
 - **IsoFit** now requires a saturation pressure or an explicit relative
@@ -137,7 +152,8 @@ studies described by Hassan et al. in *Computer Physics Communications*
 Use the [1.0.0 source code] and [1.0.0 case study files] as the reference
 when comparing later AIM results with Sections 8.1–8.4 of the paper.
 
-[Unreleased]: https://github.com/Chung-Research-Group/AIM/compare/v1.0.0...main
+[Unreleased]: https://github.com/Chung-Research-Group/AIM/compare/v1.1.0...main
+[1.1.0]: https://github.com/Chung-Research-Group/AIM/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/Chung-Research-Group/AIM/releases/tag/v1.0.0
 [1.0.0 source code]: https://github.com/Chung-Research-Group/AIM/tree/v1.0.0/src
 [1.0.0 case study files]: https://github.com/Chung-Research-Group/AIM/tree/v1.0.0/manuscript_data

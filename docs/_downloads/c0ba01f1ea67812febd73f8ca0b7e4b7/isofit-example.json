@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "module": "IsoFit",
+  "data": {
+    "file": "input-files/CO2_MOF-801_298.csv",
+    "pressure_basis": "absolute",
+    "pressure_unit": "Pa",
+    "uptake_unit": "mol/kg",
+    "temperature_K": 298
+  },
+  "models": ["SS-Langmuir", "Toth"],
+  "solver": {
+    "algorithm": "trust-region-reflective",
+    "weighting": "Uniform",
+    "multistart": false
+  },
+  "outputs": ["parameters", "residuals", "pointwise_ci", "bliso"]
+}

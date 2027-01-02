@@ -1,0 +1,904 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="./" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Run HeatFit, MixPred and BreakLab from MATLAB &#8212; AIM documentation</title>
+
+
+
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+
+  <!-- Loaded before other Sphinx assets -->
+  <link href="_static/styles/theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+<link href="_static/styles/pydata-sphinx-theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="_static/aim.css?v=e76bf932" />
+
+  <!-- So that users can add custom icons -->
+  <script src="_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf" />
+<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf" />
+
+    <script src="_static/documentation_options.js?v=8a448e45"></script>
+    <script src="_static/doctools.js?v=9bcbadda"></script>
+    <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="_static/design-tabs.js?v=f930bc37"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'module-cases';</script>
+    <link rel="icon" href="_static/AIM_logo.png"/>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Connect pure-component fits to MixPred and BreakLab" href="workflow.html" />
+    <link rel="prev" title="Run IsoFit from MATLAB" href="isofit-api.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  </head>
+
+
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+
+
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  <div id="pst-scroll-pixel-helper"></div>
+
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+
+  <dialog id="pst-search-dialog">
+
+<form class="bd-search d-flex align-items-center"
+      action="search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+
+
+  <div class=" navbar-header-items__start">
+
+      <div class="navbar-item">
+
+
+
+
+
+<a class="navbar-brand logo" href="index.html">
+
+
+
+
+
+
+
+
+
+
+    <img src="_static/AIM_logo.png" class="logo__image only-light" alt="AIM documentation - Home"/>
+    <img src="_static/AIM_logo.png" class="logo__image only-dark pst-js-only" alt="AIM documentation - Home"/>
+
+
+</a></div>
+
+  </div>
+
+  <div class=" navbar-header-items">
+
+    <div class="me-auto navbar-header-items__center">
+
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="getting-started.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="modules.html">
+    Desktop application
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="ai-assistants.html">
+    Use AIM with agents
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="matlab-api.html">
+    MATLAB API
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="examples.html">
+    Scientific examples
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="development.html">
+    Development and validation
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="citation.html">
+    Citation and license
+  </a>
+</li>
+
+                </ul>
+            </li>
+
+  </ul>
+</nav></div>
+
+    </div>
+
+
+    <div class="navbar-header-items__end">
+
+        <div class="navbar-item navbar-persistent--container">
+
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+
+
+        <div class="navbar-item">
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button></div>
+
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+
+
+
+
+
+
+
+
+          <a href="https://github.com/Chung-Research-Group/AIM" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i>
+            <span class="sr-only">GitHub</span></a>
+        </li>
+</ul></div>
+
+    </div>
+
+  </div>
+
+
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+
+
+
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+
+</div>
+
+    </header>
+
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+
+
+
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+
+
+
+  <div class="sidebar-header-items sidebar-primary__section">
+
+
+      <div class="sidebar-header-items__center">
+
+
+
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="getting-started.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="modules.html">
+    Desktop application
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="ai-assistants.html">
+    Use AIM with agents
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="matlab-api.html">
+    MATLAB API
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="examples.html">
+    Scientific examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="development.html">
+    Development and validation
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="citation.html">
+    Citation and license
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+
+
+      </div>
+
+
+
+      <div class="sidebar-header-items__end">
+
+          <div class="navbar-item">
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button></div>
+
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+
+
+
+
+
+
+
+
+          <a href="https://github.com/Chung-Research-Group/AIM" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i>
+            <span class="sr-only">GitHub</span></a>
+        </li>
+</ul></div>
+
+      </div>
+
+  </div>
+
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="prepare-case.html">Preparing your own case</a></li>
+<li class="toctree-l1"><a class="reference internal" href="api-examples.html">Examples and downloads</a></li>
+<li class="toctree-l1"><a class="reference internal" href="isofit-api.html">IsoFit</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">HeatFit, MixPred and BreakLab</a></li>
+<li class="toctree-l1"><a class="reference internal" href="workflow.html">Connected workflows</a></li>
+<li class="toctree-l1"><a class="reference internal" href="saved-results.html">Saved results and exports</a></li>
+<li class="toctree-l1"><a class="reference internal" href="api-reference.html">MATLAB API reference</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+
+
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+
+      <main id="main-content" class="bd-main" role="main">
+
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+
+    <div class="header-article-items__start">
+
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+
+    <li class="breadcrumb-item"><a href="matlab-api.html" class="nav-link">MATLAB API</a></li>
+
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Run HeatFit, MixPred and BreakLab from MATLAB</span></li>
+  </ul>
+</nav>
+</div>
+
+    </div>
+
+
+</div>
+</div>
+
+
+
+
+<div id="searchbox"></div>
+                <article class="bd-article">
+
+  <section class="tex2jax_ignore mathjax_ignore" id="run-heatfit-mixpred-and-breaklab-from-matlab">
+<h1>Run HeatFit, MixPred and BreakLab from MATLAB<a class="headerlink" href="#run-heatfit-mixpred-and-breaklab-from-matlab" title="Link to this heading">#</a></h1>
+<p>Choose an example below to estimate the heat of adsorption, predict
+mixture uptake or simulate a breakthrough curve. You can run each one
+from MATLAB without opening the desktop app. All four AIM modules accept
+a version 1 JSON case file or a MATLAB structure.</p>
+<p>The examples use the AIM source files and MATLAB R2025b. To fit data,
+you’ll need Optimization Toolbox. MultiStart also needs Global Optimization
+Toolbox. For a single temperature, see the <a class="reference internal" href="isofit-api.html"><span class="std std-doc">IsoFit guide</span></a>.
+To use fitted isotherms in MixPred and BreakLab, follow the
+<a class="reference internal" href="workflow.html"><span class="std std-doc">CALF-20 example</span></a>.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>File</p></th>
+<th class="head"><p>What it runs</p></th>
+<th class="head"><p>Format</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference download internal" download="" href="_downloads/26a2070e210ec868a8f48af6f5a88e29/heatfit-example.json"><span class="xref download myst">heatfit-example.json</span></a></p></td>
+<td><p>Clausius–Clapeyron with a 298 K reference</p></td>
+<td><p><a class="reference download internal" download="" href="_downloads/318f4d81a83bbb9fd0b2729af579a9b9/heatfit-case.schema.json"><span class="xref download myst">HeatFit schema</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference download internal" download="" href="_downloads/b210fec6c0ac4b527ddcde04356cac0a/virial-example.json"><span class="xref download myst">virial-example.json</span></a></p></td>
+<td><p>Virial on the same three isotherms</p></td>
+<td><p><a class="reference download internal" download="" href="_downloads/318f4d81a83bbb9fd0b2729af579a9b9/heatfit-case.schema.json"><span class="xref download myst">HeatFit schema</span></a></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference download internal" download="" href="_downloads/da6306d655fea683965aa39651198445/mixpred-example.json"><span class="xref download myst">mixpred-example.json</span></a></p></td>
+<td><p>IAST for CH₄ and CO₂</p></td>
+<td><p><a class="reference download internal" download="" href="_downloads/70da61bb18f9dbc199d339927a84f812/mixpred-case.schema.json"><span class="xref download myst">MixPred schema</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference download internal" download="" href="_downloads/24ab7704e2344fafeee9d00b3967d513/breaklab-example.json"><span class="xref download myst">breaklab-example.json</span></a></p></td>
+<td><p>A three-second isothermal simulation</p></td>
+<td><p><a class="reference download internal" download="" href="_downloads/d712a02481a2e5ec527e8eaa8da51cd0/breaklab-case.schema.json"><span class="xref download myst">BreakLab schema</span></a></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<section id="review-a-case-and-run-it">
+<h2>Review a case and run it<a class="headerlink" href="#review-a-case-and-run-it" title="Link to this heading">#</a></h2>
+<p>In MATLAB, start in the AIM folder that contains <code class="docutils literal notranslate"><span class="pre">src</span></code>. Run these two
+commands once to open the examples.</p>
+<div class="highlight-matlab notranslate"><div class="highlight"><pre><span></span><span class="nb">addpath</span><span class="p">(</span><span class="nb">fullfile</span><span class="p">(</span><span class="nb">pwd</span><span class="p">,</span><span class="s">'src'</span><span class="p">))</span>
+<span class="nb">cd</span><span class="p">(</span><span class="nb">fullfile</span><span class="p">(</span><span class="s">'examples'</span><span class="p">,</span><span class="s">'api'</span><span class="p">))</span>
+</pre></div>
+</div>
+<p>The script below checks the HeatFit case. To try another case, stay
+in <code class="docutils literal notranslate"><span class="pre">examples/api</span></code> and change <code class="docutils literal notranslate"><span class="pre">file</span></code> to another filename in the table.</p>
+<div class="highlight-matlab notranslate"><div class="highlight"><pre><span></span><span class="n">file</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">'heatfit-example.json'</span><span class="p">;</span>
+<span class="n">review</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">aim</span><span class="p">.</span><span class="n">validate_case</span><span class="p">(</span><span class="n">file</span><span class="p">);</span>
+<span class="k">if</span><span class="w"> </span><span class="n">review</span><span class="p">.</span><span class="n">valid</span>
+<span class="w">    </span><span class="nb">disp</span><span class="p">(</span><span class="n">review</span><span class="p">.</span><span class="n">resolved</span><span class="p">)</span>
+<span class="w">    </span><span class="nb">disp</span><span class="p">(</span><span class="n">review</span><span class="p">.</span><span class="n">warnings</span><span class="p">)</span>
+<span class="k">else</span>
+<span class="w">    </span><span class="nb">disp</span><span class="p">(</span><span class="n">review</span><span class="p">.</span><span class="n">issues</span><span class="p">)</span>
+<span class="k">end</span>
+</pre></div>
+</div>
+<p>Check the settings in <code class="docutils literal notranslate"><span class="pre">review.resolved</span></code>, including the defaults AIM
+filled in. Read any warnings and check the number of solver starts or
+estimated simulation size. If AIM reports an error, correct it and try
+again. Validation stops before AIM runs the solver or creates a folder.</p>
+<div class="highlight-matlab notranslate"><div class="highlight"><pre><span></span><span class="nb">assert</span><span class="p">(</span><span class="n">review</span><span class="p">.</span><span class="n">valid</span><span class="p">)</span>
+<span class="p">[</span><span class="n">result</span><span class="p">,</span><span class="w"> </span><span class="nb">values</span><span class="p">]</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">aim</span><span class="p">.</span><span class="n">run_case</span><span class="p">(</span><span class="n">file</span><span class="p">,</span><span class="n">review</span><span class="p">.</span><span class="n">review_id</span><span class="p">);</span>
+<span class="nb">disp</span><span class="p">(</span><span class="n">result</span><span class="p">.</span><span class="n">status</span><span class="p">)</span>
+<span class="nb">disp</span><span class="p">(</span><span class="n">result</span><span class="p">.</span><span class="n">run_directory</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>When you pass <code class="docutils literal notranslate"><span class="pre">review.review_id</span></code>, AIM compares the case, data,
+configuration and settings with what you reviewed. If something changed,
+AIM reports <code class="docutils literal notranslate"><span class="pre">AIM:StaleReview</span></code>. Check the changes and validate again.
+To check and run a case in one step, use <code class="docutils literal notranslate"><span class="pre">aim.run_case(file)</span></code>.</p>
+<p>For your own study, put the case and its inputs in a separate folder
+where AIM can save results. You can give MATLAB the full path to the case file.
+Inside the file, use paths relative to that folder and keep all inputs
+within it. If you pass a MATLAB structure, paths start at <code class="docutils literal notranslate"><span class="pre">pwd</span></code>.</p>
+<p>A schema checks the structure of the JSON file. MATLAB also checks the
+values, contents of the data files, parameter names, units and solvers.</p>
+<section id="find-the-results">
+<h3>Find the results<a class="headerlink" href="#find-the-results" title="Link to this heading">#</a></h3>
+<p>Open <code class="docutils literal notranslate"><span class="pre">aim-runs/&lt;run_id&gt;/</span></code> in the study folder. Each run has its own
+folder, so editing the case file won’t overwrite earlier results. Keep
+<code class="docutils literal notranslate"><span class="pre">request.json</span></code>, <code class="docutils literal notranslate"><span class="pre">resolved.json</span></code>, <code class="docutils literal notranslate"><span class="pre">summary.json</span></code> and <code class="docutils literal notranslate"><span class="pre">run.log</span></code> with the
+exported data. The paths in <code class="docutils literal notranslate"><span class="pre">request.json</span></code> still start at the original
+study folder.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Status</p></th>
+<th class="head"><p>How to interpret it</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">needs_input</span></code></p></td>
+<td><p>No calculation started. Read <code class="docutils literal notranslate"><span class="pre">issues</span></code>, including the field and message.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">completed</span></code></p></td>
+<td><p>The requested calculation finished. Inspect warnings and uncertainty separately.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">partial</span></code></p></td>
+<td><p>Inspect the per-model statuses or simulation termination and achieved time.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">failed</span></code></p></td>
+<td><p>Look for the diagnostic in <code class="docutils literal notranslate"><span class="pre">issues</span></code>, each model’s <code class="docutils literal notranslate"><span class="pre">error</span></code> and the run log.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>For a fit, <code class="docutils literal notranslate"><span class="pre">result.models(k)</span></code> gives the status, solver messages and output
+files for model <code class="docutils literal notranslate"><span class="pre">k</span></code>. For MixPred and BreakLab, look in <code class="docutils literal notranslate"><span class="pre">result.files</span></code>.
+Each path starts at <code class="docutils literal notranslate"><span class="pre">result.run_directory</span></code>. If you also want the arrays
+in MATLAB, request the second output, <code class="docutils literal notranslate"><span class="pre">values</span></code>.</p>
+<p>AIM writes up to 17 significant digits to CSV files. Missing numerical
+estimates appear as <code class="docutils literal notranslate"><span class="pre">null</span></code> in JSON and <code class="docutils literal notranslate"><span class="pre">NaN</span></code> in MATLAB.</p>
+</section>
+</section>
+<section id="heatfit">
+<h2>HeatFit<a class="headerlink" href="#heatfit" title="Link to this heading">#</a></h2>
+<p>Prepare one file for each temperature. Put pressure in the first column
+and uptake in the second. Follow the <a class="reference internal" href="isofit-api.html"><span class="std std-doc">IsoFit data format</span></a>
+for CSV, TXT and DAT files. HeatFit needs measurements at two or more
+distinct temperatures above 0 K. The files can have different numbers
+of rows, but keep each pressure paired with its measured uptake.</p>
+<p>Set <code class="docutils literal notranslate"><span class="pre">data.pressure_basis</span></code> to <code class="docutils literal notranslate"><span class="pre">absolute</span></code>. Use the same pressure and uptake
+units in every file. If a header omits temperature, supply
+<code class="docutils literal notranslate"><span class="pre">data.temperatures_K</span></code> in the same order as <code class="docutils literal notranslate"><span class="pre">data.files</span></code>. Supply
+<code class="docutils literal notranslate"><span class="pre">data.pressure_unit</span></code> and <code class="docutils literal notranslate"><span class="pre">data.uptake_unit</span></code> when known. HeatFit warns
+if unit labels are missing and stops if declared units conflict.</p>
+<p>For a third column of measurement errors, set <code class="docutils literal notranslate"><span class="pre">data.columns</span></code> to
+<code class="docutils literal notranslate"><span class="pre">P,q,error</span></code>. AIM checks the errors but leaves them out of the fit.
+If you want to reuse the fit by run ID, include <code class="docutils literal notranslate"><span class="pre">data.component</span></code> and
+<code class="docutils literal notranslate"><span class="pre">data.adsorbent</span></code> so AIM can match the gas and material later.</p>
+<section id="clausiusclapeyron">
+<h3>Clausius–Clapeyron<a class="headerlink" href="#clausiusclapeyron" title="Link to this heading">#</a></h3>
+<p>Set <code class="docutils literal notranslate"><span class="pre">method</span></code> to <code class="docutils literal notranslate"><span class="pre">Clausius-Clapeyron</span></code>. Choose a <code class="docutils literal notranslate"><span class="pre">reference_temperature_K</span></code>
+that matches exactly one of your files. You can try one or more of the
+nine models listed by <code class="docutils literal notranslate"><span class="pre">aim.isotherm_models()</span></code>.</p>
+<p>HeatFit fits each model at the reference temperature. It then finds
+the pressure multiplier for each temperature and uses the multipliers
+to estimate the heat of adsorption. The last step combines the data
+from all temperatures into a single fit, called the pooled fit.</p>
+<ul class="simple">
+<li><p>The reference and pooled fits use <code class="docutils literal notranslate"><span class="pre">auto</span></code>. The <code class="docutils literal notranslate"><span class="pre">solver.algorithm</span></code>
+setting applies to the multiplier and heat fits. It defaults to <code class="docutils literal notranslate"><span class="pre">auto</span></code>,
+but you can select an algorithm such as <code class="docutils literal notranslate"><span class="pre">levenberg-marquardt</span></code>. The
+default weighting is <code class="docutils literal notranslate"><span class="pre">Uniform</span></code>.</p></li>
+<li><p>MultiStart applies to the reference and pooled fits. Each selected
+optimizer uses 1,000 starts. Check <code class="docutils literal notranslate"><span class="pre">review.solver_starts</span></code> before you
+run the case. Set <code class="docutils literal notranslate"><span class="pre">solver.seed</span></code> only when <code class="docutils literal notranslate"><span class="pre">solver.multistart</span></code> is true.</p></li>
+<li><p>To change a guess or bound, follow the
+<a class="reference internal" href="isofit-api.html"><span class="std std-doc">IsoFit example</span></a>. For settings shared across models,
+use <code class="docutils literal notranslate"><span class="pre">Heat</span> <span class="pre">and</span> <span class="pre">multiplier</span></code> as the model name. Enter <code class="docutils literal notranslate"><span class="pre">dH</span></code> in J/mol.
+The multiplier <code class="docutils literal notranslate"><span class="pre">Theta</span></code> is dimensionless.</p></li>
+</ul>
+<p>Check the units before comparing the outputs. The summary reports signed
+ΔH in <strong>kJ/mol</strong> under <code class="docutils literal notranslate"><span class="pre">result.models(k).fit.heat.dH</span></code>. The second MATLAB
+output, <code class="docutils literal notranslate"><span class="pre">values{k}.dH</span></code>, gives the same quantity in J/mol. The plot shows
+−ΔH. If the signed limits are [L, U], the plotted limits are [−U, −L].</p>
+<p>The pooled RMSE and R² use a separate pressure multiplier fitted at each
+temperature. For the plot, HeatFit calculates the multipliers from ΔH.
+The residuals and uptake bands follow those plotted curves, so the
+residuals can differ from the ones used for RMSE.</p>
+<p>For the unweighted root mean square of the plotted residuals over all
+observations, see <code class="docutils literal notranslate"><span class="pre">displayed_curve_rms</span></code>. Check the solver flags for
+each stage, including the reference and intermediate fits.</p>
+</section>
+<section id="virial">
+<h3>Virial<a class="headerlink" href="#virial" title="Link to this heading">#</a></h3>
+<p>Set <code class="docutils literal notranslate"><span class="pre">method</span></code> to <code class="docutils literal notranslate"><span class="pre">Virial</span></code>. Pressure and uptake must both be positive.
+HeatFit fits ln(P), so each residual is ln(P observed) minus ln(P fitted).
+The solver uses <code class="docutils literal notranslate"><span class="pre">auto</span></code> with <code class="docutils literal notranslate"><span class="pre">Uniform</span></code> weighting.</p>
+<p>By default, the first sum has 7 coefficients (<code class="docutils literal notranslate"><span class="pre">num_a</span></code>) and the second
+has 3 (<code class="docutils literal notranslate"><span class="pre">num_b</span></code>). To change a guess or bound, use the model name <code class="docutils literal notranslate"><span class="pre">Virial</span></code>.
+AIM numbers each set of coefficients from zero. The first two names
+in each set are <code class="docutils literal notranslate"><span class="pre">a_0</span></code> and <code class="docutils literal notranslate"><span class="pre">a_1</span></code>, and <code class="docutils literal notranslate"><span class="pre">b_0</span></code> and <code class="docutils literal notranslate"><span class="pre">b_1</span></code>.</p>
+<p>The Virial heat estimate varies with uptake. For each observation the
+heat CSV gives both the signed and plotted values in kJ/mol. See
+<code class="docutils literal notranslate"><span class="pre">fit.heat.zero_uptake_dH</span></code> for the limit at zero uptake.</p>
+<p>Virial fits pressure at a given uptake, so the confidence limits run
+horizontally on the isotherm plot. HeatFit converts the limits from
+ln(P) to pressure by exponentiating them.</p>
+<p>You can’t compare the two methods by RMSE. Virial measures error in
+ln(P) and Clausius–Clapeyron measures error in uptake.</p>
+<p>Both methods export <code class="docutils literal notranslate"><span class="pre">heat</span></code>, <code class="docutils literal notranslate"><span class="pre">parameters</span></code>, <code class="docutils literal notranslate"><span class="pre">residuals</span></code>, <code class="docutils literal notranslate"><span class="pre">pointwise_ci</span></code>
+and <code class="docutils literal notranslate"><span class="pre">bliso</span></code> by default. To save fewer files, list the ones you want in
+<code class="docutils literal notranslate"><span class="pre">outputs</span></code>. Check <code class="docutils literal notranslate"><span class="pre">fit.confidence</span></code> and <code class="docutils literal notranslate"><span class="pre">fit.heat.limits_available</span></code> even
+if the fit converged. The 95% limits may be unavailable. When present,
+they apply at each measurement separately and don’t guarantee coverage
+of the entire curve.</p>
+</section>
+</section>
+<section id="mixpred">
+<h2>MixPred<a class="headerlink" href="#mixpred" title="Link to this heading">#</a></h2>
+<p>Use isotherms for at least two gases on the same adsorbent at the same
+temperature. Give each gas a unique name and specify <code class="docutils literal notranslate"><span class="pre">temperature_K</span></code>.
+Set <code class="docutils literal notranslate"><span class="pre">pressure_unit</span></code> to <code class="docutils literal notranslate"><span class="pre">Pa</span></code> and <code class="docutils literal notranslate"><span class="pre">uptake_unit</span></code> to <code class="docutils literal notranslate"><span class="pre">mol/kg</span></code>. Use absolute
+pressure. If you’re using older files, check the adsorbent and units
+against the original measurements.</p>
+<p>For each gas, set <code class="docutils literal notranslate"><span class="pre">file</span></code> to the path of a <code class="docutils literal notranslate"><span class="pre">.bliso</span></code> file or enter the
+<code class="docutils literal notranslate"><span class="pre">model</span></code> and named <code class="docutils literal notranslate"><span class="pre">parameters</span></code> yourself. You can mix both approaches.
+Here’s how to enter methane by hand in the
+<a class="reference download internal" download="" href="_downloads/da6306d655fea683965aa39651198445/mixpred-example.json"><span class="xref download myst">CH₄ and CO₂ example</span></a>.</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">  </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"CH4"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"feed_fraction"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.5</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"temperature_K"</span><span class="p">:</span><span class="w"> </span><span class="mi">298</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"pressure_unit"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Pa"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"uptake_unit"</span><span class="p">:</span><span class="w"> </span><span class="s2">"mol/kg"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"pressure_range_Pa"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">1000000</span><span class="p">],</span>
+<span class="w">  </span><span class="nt">"model"</span><span class="p">:</span><span class="w"> </span><span class="s2">"SS-Langmuir"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"parameters"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"q_sat"</span><span class="p">:</span><span class="w"> </span><span class="mf">2.871151</span><span class="p">,</span><span class="w"> </span><span class="nt">"b"</span><span class="p">:</span><span class="w"> </span><span class="mf">2.080557e-5</span><span class="w"> </span><span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>Use <code class="docutils literal notranslate"><span class="pre">iso_params_parsing(model,[]).name_params</span></code> to find the coefficient
+names. MixPred matches the coefficients you enter by name. In a file,
+the order of the rows matters. MixPred also recognizes the older
+DS-Langmuir order <code class="docutils literal notranslate"><span class="pre">q_b_sat,</span> <span class="pre">b,</span> <span class="pre">q_d_sat,</span> <span class="pre">d</span></code>.</p>
+<p>Keep the fitting run’s <code class="docutils literal notranslate"><span class="pre">summary.json</span></code> beside its parameter files. When
+that summary is present, AIM checks the model, values, temperature,
+units and pressure range against the saved fit. HeatFit coefficients
+apply at the reference temperature. MixPred doesn’t adjust them for
+temperature or accept a Virial heat curve as an isotherm.</p>
+<ul class="simple">
+<li><p>Choose <code class="docutils literal notranslate"><span class="pre">IAST</span></code> for any of the nine mixture models. For <code class="docutils literal notranslate"><span class="pre">EDSL</span></code>, each
+gas must use SS-Langmuir or DS-Langmuir.</p></li>
+<li><p>Enter nonnegative feed fractions that sum to one within 1e−10. To
+let AIM divide each fraction by the total, set <code class="docutils literal notranslate"><span class="pre">normalize:</span> <span class="pre">true</span></code>.
+The total must be positive. AIM saves both sets of fractions.</p></li>
+<li><p>Enter pressures in Pa for <code class="docutils literal notranslate"><span class="pre">pressure.start_Pa</span></code> and <code class="docutils literal notranslate"><span class="pre">pressure.end_Pa</span></code>,
+even for <code class="docutils literal notranslate"><span class="pre">log</span></code> spacing. Use at least two points. A linear grid must
+start at 1 Pa or higher. A logarithmic grid must end at or below
+10¹⁰ Pa. Both grids include the endpoints. If you omit <code class="docutils literal notranslate"><span class="pre">points</span></code>,
+AIM uses 100. If you omit <code class="docutils literal notranslate"><span class="pre">spacing</span></code>, AIM uses a linear grid for
+starts at 1 Pa or above and a logarithmic grid below 1 Pa.
+Check <code class="docutils literal notranslate"><span class="pre">review.warnings</span></code> for any defaults applied.</p></li>
+<li><p>In <code class="docutils literal notranslate"><span class="pre">outputs</span></code>, select <code class="docutils literal notranslate"><span class="pre">mixture</span></code>, <code class="docutils literal notranslate"><span class="pre">blmix</span></code> or both. The file <code class="docutils literal notranslate"><span class="pre">mixture.csv</span></code>
+gives the total pressure, component loadings and adsorbed fractions
+<code class="docutils literal notranslate"><span class="pre">x</span></code>. For the feed composition, see <code class="docutils literal notranslate"><span class="pre">result.data.composition</span></code>.
+The AIM file <code class="docutils literal notranslate"><span class="pre">mixture.blmix</span></code> stores the loadings. To work with the
+arrays in MATLAB, use <code class="docutils literal notranslate"><span class="pre">values{1}</span></code>.</p></li>
+<li><p>If you know the measured pressure range for a gas, give it in
+<code class="docutils literal notranslate"><span class="pre">pressure_range_Pa</span></code>. Then check <code class="docutils literal notranslate"><span class="pre">result.mixture.coverage</span></code> to see how
+often IAST used a fictitious pressure or EDSL used a partial pressure
+outside that range. The count stays empty for an inactive gas or an
+unknown range. Check the warnings and <code class="docutils literal notranslate"><span class="pre">max_closure_error</span></code> before
+interpreting the predictions.</p></li>
+</ul>
+</section>
+<section id="breaklab">
+<h2>BreakLab<a class="headerlink" href="#breaklab" title="Link to this heading">#</a></h2>
+<p>In <code class="docutils literal notranslate"><span class="pre">data.file</span></code>, give the path to a configuration you saved in BreakLab.
+MATLAB runs one simulation and waits for it to finish. The example
+sets <code class="docutils literal notranslate"><span class="pre">duration_s</span></code> to 3 for a quick check. Enter a whole number of seconds,
+or omit <code class="docutils literal notranslate"><span class="pre">duration_s</span></code> to use the duration in the configuration file.</p>
+<p>To change the feed temperature for this run, set <code class="docutils literal notranslate"><span class="pre">feed_temperature_K</span></code>.
+The wall and ambient temperatures stay as specified in the configuration.
+Check the inputs before starting a long simulation. If the configuration
+omits one or both trailing <code class="docutils literal notranslate"><span class="pre">NumPar</span></code> tolerances, AIM reports the defaults
+it uses. In an isothermal bed, you can omit the trailing thermal entries
+after <code class="docutils literal notranslate"><span class="pre">ColBed(10)</span></code>. Inner diameter is needed for SCCM flow conversion
+and for a nonisothermal bed. Keep array positions intact.</p>
+<ul class="simple">
+<li><p>In <code class="docutils literal notranslate"><span class="pre">review.resolved.data</span></code>, check the feed composition, operating
+pressure, flow in m/s or SCCM and numerical settings. The carrier
+comes first. The isotherms follow the order of the remaining gases.</p></li>
+<li><p>For a nonisothermal bed, check the initial wall and ambient temperatures,
+the reference temperatures and the signed heats in kJ/mol. Use a
+negative ΔH for exothermic adsorption.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">review.resolved.config</span></code> shows the configuration BreakLab will use.
+<code class="docutils literal notranslate"><span class="pre">review.profile_bytes_estimate</span></code> estimates how much memory 13
+double-precision fields would occupy if sampled once per second.
+The solver’s memory use and sample count depend on the steps it takes
+and when it stops.</p></li>
+</ul>
+<p>By default, <code class="docutils literal notranslate"><span class="pre">outlet.csv</span></code> records time in seconds, gas mole fractions
+(carrier first), adsorbate molar loadings, pressure, gas temperature and
+wall temperature at the outlet. To save profiles along the bed, set
+<code class="docutils literal notranslate"><span class="pre">outputs</span></code> to <code class="docutils literal notranslate"><span class="pre">[&quot;outlet&quot;,&quot;profiles&quot;]</span></code>. The file <code class="docutils literal notranslate"><span class="pre">profiles.mat</span></code> and the
+optional MATLAB output <code class="docutils literal notranslate"><span class="pre">values{1}</span></code> cover only the current part of the
+simulation.</p>
+<section id="stop-and-resume">
+<h3>Stop and resume<a class="headerlink" href="#stop-and-resume" title="Link to this heading">#</a></h3>
+<p>Run this example from <code class="docutils literal notranslate"><span class="pre">examples/api</span></code>. Here <code class="docutils literal notranslate"><span class="pre">c</span></code> is a MATLAB structure,
+so AIM uses the current folder to find the bed configuration and the
+saved checkpoint. BreakLab passes the elapsed time in seconds to
+<code class="docutils literal notranslate"><span class="pre">&#64;(t)</span> <span class="pre">t</span> <span class="pre">&gt;=</span> <span class="pre">0.62</span></code>. When the function returns true, it asks the solver
+to stop.</p>
+<div class="highlight-matlab notranslate"><div class="highlight"><pre><span></span><span class="n">c</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nb">jsondecode</span><span class="p">(</span><span class="nb">fileread</span><span class="p">(</span><span class="s">'breaklab-example.json'</span><span class="p">));</span>
+<span class="n">review</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">aim</span><span class="p">.</span><span class="n">validate_case</span><span class="p">(</span><span class="n">c</span><span class="p">);</span>
+<span class="nb">assert</span><span class="p">(</span><span class="n">review</span><span class="p">.</span><span class="n">valid</span><span class="p">)</span>
+<span class="n">stopped</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">aim</span><span class="p">.</span><span class="n">run_case</span><span class="p">(</span><span class="n">c</span><span class="p">,</span><span class="n">review</span><span class="p">.</span><span class="n">review_id</span><span class="p">,@(</span><span class="n">t</span><span class="p">)</span><span class="w"> </span><span class="n">t</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mf">0.62</span><span class="p">);</span>
+<span class="k">if</span><span class="w"> </span><span class="nb">strcmp</span><span class="p">(</span><span class="n">stopped</span><span class="p">.</span><span class="n">status</span><span class="p">,</span><span class="s">'partial'</span><span class="p">)</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">stopped</span><span class="p">.</span><span class="n">simulation</span><span class="p">.</span><span class="n">can_resume</span>
+<span class="w">    </span><span class="n">c</span><span class="p">.</span><span class="n">resume_from</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">stopped</span><span class="p">.</span><span class="n">run_id</span><span class="p">;</span>
+<span class="w">    </span><span class="n">review</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">aim</span><span class="p">.</span><span class="n">validate_case</span><span class="p">(</span><span class="n">c</span><span class="p">);</span>
+<span class="w">    </span><span class="nb">assert</span><span class="p">(</span><span class="n">review</span><span class="p">.</span><span class="n">valid</span><span class="p">)</span>
+<span class="w">    </span><span class="n">resumed</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">aim</span><span class="p">.</span><span class="n">run_case</span><span class="p">(</span><span class="n">c</span><span class="p">,</span><span class="n">review</span><span class="p">.</span><span class="n">review_id</span><span class="p">);</span>
+<span class="w">    </span><span class="nb">disp</span><span class="p">(</span><span class="n">resumed</span><span class="p">.</span><span class="n">simulation</span><span class="p">)</span>
+<span class="k">end</span>
+</pre></div>
+</div>
+<p>The stop time may differ from 0.62 seconds. In <code class="docutils literal notranslate"><span class="pre">result.simulation</span></code>,
+<code class="docutils literal notranslate"><span class="pre">achieved_s</span></code> is the last time the solver reached. The value of
+<code class="docutils literal notranslate"><span class="pre">requested_s</span></code> is the full duration of the case, three seconds here.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Termination</p></th>
+<th class="head"><p>What AIM keeps</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">completed</span></code></p></td>
+<td><p>Outlet history through the requested end time.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">manual_stop</span></code></p></td>
+<td><p>Partial outlet history and a small binary checkpoint with time, solver state and pressure guesses.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">solver_stopped</span></code></p></td>
+<td><p>Available samples when the solver returns early. No resumable checkpoint.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Failure before useful output or a thrown solver error</p></td>
+<td><p>A failed run with diagnostics. No results from another simulation are substituted.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Set <code class="docutils literal notranslate"><span class="pre">resume_from</span></code> to the stopped run’s ID and use the same study folder,
+duration and MATLAB version. Leave the configuration file unchanged,
+down to the last byte. Keep the summary, checkpoint and outlet history
+in place. AIM can’t resume a completed run, a run with changed inputs
+or one with damaged files.</p>
+<p>The new outlet file includes the earlier samples and lists the restart
+time once. Each run keeps its own profiles. The solver may take slightly
+different steps after a restart than it would in an uninterrupted run.</p>
+</section>
+</section>
+</section>
+
+
+                </article>
+
+
+
+
+
+                <footer class="prev-next-footer d-print-none">
+
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="isofit-api.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Run IsoFit from MATLAB</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="workflow.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Connect pure-component fits to MixPred and BreakLab</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+
+            </div>
+
+
+
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav class="bd-toc-nav page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#review-a-case-and-run-it">Review a case and run it</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#find-the-results">Find the results</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#heatfit">HeatFit</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#clausiusclapeyron">Clausius–Clapeyron</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#virial">Virial</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#mixpred">MixPred</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#breaklab">BreakLab</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#stop-and-resume">Stop and resume</a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+  <div role="note" aria-label="source link">
+    <h3>This Page</h3>
+    <ul class="this-page-menu">
+      <li><a href="_sources/module-cases.md.txt"
+            rel="nofollow">Show Source</a></li>
+    </ul>
+   </div></div>
+
+</div></div>
+
+
+          </div>
+          <footer class="bd-footer-content">
+
+          </footer>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf"></script>
+<script defer src="_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+
+    <div class="footer-items__start">
+
+        <div class="footer-item">
+
+  <p class="copyright">
+
+      © Copyright 2025–2026, Muhammad Hassan and Chung Research Group.
+      <br/>
+
+  </p>
+</div>
+
+    </div>
+
+
+
+    <div class="footer-items__end">
+
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 8.2.3.
+    <br/>
+  </p>
+</div>
+
+    </div>
+
+</div>
+
+  </footer>
+  </body>
+</html>

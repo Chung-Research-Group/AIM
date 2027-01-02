@@ -60,6 +60,9 @@ function [dH, dH_RMSE, theta_iso_array, theta_RMSE_array, Isotherm_struc_ref_2] 
 
     fitting_quantity = 'theta';
     T_array = temperature_data;
+    multipliers = struct('temperature_K',num2cell(T_array),'algorithm','fixed', ...
+        'exitflag',[],'trial_flags',[]);
+    heat = [];
     for i = 1:length(temperature_data)
         current_T = temperature_data(i);
         if ~has_data(i) || current_T == T_ref
@@ -67,7 +70,11 @@ function [dH, dH_RMSE, theta_iso_array, theta_RMSE_array, Isotherm_struc_ref_2] 
         end
         current_pressure = pressure_data(valid(:,i), i);
         current_loading = loading_data(valid(:,i), i);
-        [final_fit, final_RMSE, exitflag] = fit_diff_algo(fitting_algo_mode, fitting_algorithm_array, fitting_quantity);
+        [final_fit,final_RMSE,exitflag,algorithm,flags] = ...
+            fit_diff_algo(fitting_algo_mode,fitting_algorithm_array,fitting_quantity);
+        multipliers(i).algorithm = algorithm;
+        multipliers(i).exitflag = exitflag;
+        multipliers(i).trial_flags = flags;
         if exitflag <= 0 || ~isfinite(final_fit)
             error('AIM:MultiplierFitFailed', ...
                 'Could not fit the pressure multiplier at %g K. Check its initial guess and bounds or try Auto.', current_T)
@@ -79,7 +86,8 @@ function [dH, dH_RMSE, theta_iso_array, theta_RMSE_array, Isotherm_struc_ref_2] 
     %% Predict dH
     % At the reference temperature theta is one for every possible dH.
     if any(T_array(has_data) ~= T_ref)
-        [dH, dH_RMSE] = fit_diff_algo(fitting_algo_mode, fitting_algorithm_array, 'dH');
+        [dH,dH_RMSE,flag,algorithm,flags] = fit_diff_algo(fitting_algo_mode,fitting_algorithm_array,'dH');
+        heat = struct('algorithm',algorithm,'exitflag',flag,'trial_flags',flags);
     else
         warning('AIM:InsufficientTemperatures', ...
             'Heat of adsorption requires data at two or more distinct temperatures.')
@@ -100,6 +108,15 @@ function [dH, dH_RMSE, theta_iso_array, theta_RMSE_array, Isotherm_struc_ref_2] 
     Isotherm_struc_ref_2.dH = dH;
     Isotherm_struc_ref_2.dH_RMSE = dH_RMSE;
     Isotherm_struc_ref_2.T_ref = T_ref;
+    % Retain the algorithms used at each stage of the sequential fit.
+    reference.algorithm = Isotherm_struc_ref.algorithm;
+    reference.exitflag = Isotherm_struc_ref.EF;
+    reference.rank = Isotherm_struc_ref.jacobian_rank;
+    reference.trials = Isotherm_struc_ref.trials;
+    Isotherm_struc_ref_2.reference = reference;
+    Isotherm_struc_ref_2.multipliers = multipliers;
+    Isotherm_struc_ref_2.heat_solver = heat;
+    Isotherm_struc_ref_2.stage_algorithms = fitting_algorithm_array;
     
     %% Confidence limits for the fitted isotherms and heat of adsorption
     % The model bounds follow the selected column. Heat and theta use column one.
@@ -252,7 +269,7 @@ function [dH, dH_RMSE, theta_iso_array, theta_RMSE_array, Isotherm_struc_ref_2] 
     end
     
     %% Function for fitting theta/dH for different fitting algorithm
-    function [final_fit, min_RMSE, exitflag_best, best_algorithm] = fit_diff_algo(fitting_algo_mode, fitting_algorithm_array, fitting_quantity)
+    function [final_fit, min_RMSE, exitflag_best, best_algorithm, exit_flag_diff_algo] = fit_diff_algo(fitting_algo_mode, fitting_algorithm_array, fitting_quantity)
         % Fitting using different algorithms
         if fitting_algo_mode  
             RMSE_diff_algo = zeros(1, length(fitting_algorithm_array));
@@ -299,6 +316,7 @@ function [dH, dH_RMSE, theta_iso_array, theta_RMSE_array, Isotherm_struc_ref_2] 
             final_fit = fitted_quantity_current_algo;
             exitflag_best = exitflag;
             best_algorithm = current_algo;
+            exit_flag_diff_algo = exitflag;
         end
     end
 end

@@ -1,0 +1,838 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="./" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Preparing your own case &#8212; AIM documentation</title>
+
+
+
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+
+  <!-- Loaded before other Sphinx assets -->
+  <link href="_static/styles/theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+<link href="_static/styles/pydata-sphinx-theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="_static/aim.css?v=e76bf932" />
+
+  <!-- So that users can add custom icons -->
+  <script src="_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf" />
+<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf" />
+
+    <script src="_static/documentation_options.js?v=8a448e45"></script>
+    <script src="_static/doctools.js?v=9bcbadda"></script>
+    <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="_static/design-tabs.js?v=f930bc37"></script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'prepare-case';</script>
+    <link rel="icon" href="_static/AIM_logo.png"/>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Examples and downloads" href="api-examples.html" />
+    <link rel="prev" title="MATLAB API" href="matlab-api.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  </head>
+
+
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+
+
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  <div id="pst-scroll-pixel-helper"></div>
+
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+
+  <dialog id="pst-search-dialog">
+
+<form class="bd-search d-flex align-items-center"
+      action="search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+
+
+  <div class=" navbar-header-items__start">
+
+      <div class="navbar-item">
+
+
+
+
+
+<a class="navbar-brand logo" href="index.html">
+
+
+
+
+
+
+
+
+
+
+    <img src="_static/AIM_logo.png" class="logo__image only-light" alt="AIM documentation - Home"/>
+    <img src="_static/AIM_logo.png" class="logo__image only-dark pst-js-only" alt="AIM documentation - Home"/>
+
+
+</a></div>
+
+  </div>
+
+  <div class=" navbar-header-items">
+
+    <div class="me-auto navbar-header-items__center">
+
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="getting-started.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="modules.html">
+    Desktop application
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="ai-assistants.html">
+    Use AIM with agents
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="matlab-api.html">
+    MATLAB API
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="examples.html">
+    Scientific examples
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="development.html">
+    Development and validation
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="citation.html">
+    Citation and license
+  </a>
+</li>
+
+                </ul>
+            </li>
+
+  </ul>
+</nav></div>
+
+    </div>
+
+
+    <div class="navbar-header-items__end">
+
+        <div class="navbar-item navbar-persistent--container">
+
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+
+
+        <div class="navbar-item">
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button></div>
+
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+
+
+
+
+
+
+
+
+          <a href="https://github.com/Chung-Research-Group/AIM" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i>
+            <span class="sr-only">GitHub</span></a>
+        </li>
+</ul></div>
+
+    </div>
+
+  </div>
+
+
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+
+
+
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+
+</div>
+
+    </header>
+
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+
+
+
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+
+
+
+  <div class="sidebar-header-items sidebar-primary__section">
+
+
+      <div class="sidebar-header-items__center">
+
+
+
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="getting-started.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="modules.html">
+    Desktop application
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="ai-assistants.html">
+    Use AIM with agents
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="matlab-api.html">
+    MATLAB API
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="examples.html">
+    Scientific examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="development.html">
+    Development and validation
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="citation.html">
+    Citation and license
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+
+
+      </div>
+
+
+
+      <div class="sidebar-header-items__end">
+
+          <div class="navbar-item">
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button></div>
+
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+
+
+
+
+
+
+
+
+          <a href="https://github.com/Chung-Research-Group/AIM" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i>
+            <span class="sr-only">GitHub</span></a>
+        </li>
+</ul></div>
+
+      </div>
+
+  </div>
+
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">Preparing your own case</a></li>
+<li class="toctree-l1"><a class="reference internal" href="api-examples.html">Examples and downloads</a></li>
+<li class="toctree-l1"><a class="reference internal" href="isofit-api.html">IsoFit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="module-cases.html">HeatFit, MixPred and BreakLab</a></li>
+<li class="toctree-l1"><a class="reference internal" href="workflow.html">Connected workflows</a></li>
+<li class="toctree-l1"><a class="reference internal" href="saved-results.html">Saved results and exports</a></li>
+<li class="toctree-l1"><a class="reference internal" href="api-reference.html">MATLAB API reference</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+
+
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+
+      <main id="main-content" class="bd-main" role="main">
+
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+
+    <div class="header-article-items__start">
+
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+
+    <li class="breadcrumb-item"><a href="matlab-api.html" class="nav-link">MATLAB API</a></li>
+
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Preparing your own case</span></li>
+  </ul>
+</nav>
+</div>
+
+    </div>
+
+
+</div>
+</div>
+
+
+
+
+<div id="searchbox"></div>
+                <article class="bd-article">
+
+  <section id="preparing-your-own-case">
+<h1>Preparing your own case<a class="headerlink" href="#preparing-your-own-case" title="Link to this heading">#</a></h1>
+<section id="ask-your-agent-to-prepare-the-case">
+<span id="ask-an-assistant-to-prepare-a-case"></span><h2>Ask your agent to prepare the case<a class="headerlink" href="#ask-your-agent-to-prepare-the-case" title="Link to this heading">#</a></h2>
+<p>Give <a class="reference internal" href="ai-assistants.html"><span class="doc">your AI agent</span></a> access to the AIM source
+folder and a study folder containing a copy of your measurements.
+The agent can write a JSON <em>case</em> that tells AIM which files to read,
+which models to fit and which results to save.</p>
+<p>In your agent’s workspace, adapt this prompt to your file, gas,
+adsorbent, temperature, units and models.</p>
+<div class="aim-prompt highlight-text notranslate"><div class="highlight"><pre><span></span>Use the aim-adsorption skill to prepare an IsoFit case.
+My file is my-study/input-files/CO2_MOF-801_298.csv.
+I measured CO₂ on MOF-801 at 298 K. Pressure is absolute
+in Pa and uptake is in mol/kg. Compare SS-Langmuir and Toth.
+
+Save the case as my-study/isofit-example.json. Leave the
+measurements unchanged. Flag missing optional details and continue.
+Ask me if a required value is missing or the data disagree.
+Show me the JSON before fitting.
+
+If you can run MATLAB, validate the case and report the file,
+units, measurement count, models and warnings. Otherwise,
+give me the commands to validate it myself. Stop before fitting.
+</pre></div>
+</div>
+<p><strong>Before you run the fit</strong>, check the agent’s summary against your
+experiment. If the agent ran <a class="reference internal" href="api-reference.html#api-validate"><span class="std std-ref">aim.validate_case</span></a>,
+ask for the review ID. Otherwise, <a class="reference internal" href="#validate-own-case"><span class="std std-ref">validate the case in MATLAB</span></a>. The <a class="reference internal" href="ai-assistants.html#prompts-to-try"><span class="std std-ref">CO₂ walkthrough</span></a>
+shows how to ask the agent to run a reviewed case.</p>
+<p>To write the case yourself, start with <a class="reference internal" href="#manual-case"><span class="std std-ref">the study folder</span></a> or choose a <a class="reference internal" href="#module-templates"><span class="std std-ref">template for another study</span></a>. In the desktop app, you can
+<a class="reference internal" href="input-output.html"><span class="doc">open measurements directly</span></a>.</p>
+</section>
+<section id="create-a-study-folder">
+<span id="manual-case"></span><h2>1. Create a study folder<a class="headerlink" href="#create-a-study-folder" title="Link to this heading">#</a></h2>
+<p>Create <code class="docutils literal notranslate"><span class="pre">my-study</span></code> beside your AIM source folder. Keep a copy of the
+measurements in <code class="docutils literal notranslate"><span class="pre">input-files</span></code> and the case one level above it. Keep
+the original data unchanged.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>AIM/
+    src/
+my-study/
+    isofit-example.json
+    input-files/
+        CO2_MOF-801_298.csv
+</pre></div>
+</div>
+<p>To follow the example exactly, save the
+<a class="reference download internal" download="" href="_downloads/1d9d4c4dfe8265f9d09f0a3455579268/CO2_MOF-801_298.csv"><code class="xref download docutils literal notranslate"><span class="pre">CO₂</span> <span class="pre">measurements</span></code></a>
+in <code class="docutils literal notranslate"><span class="pre">input-files</span></code> and the
+<a class="reference download internal" download="" href="_downloads/c0ba01f1ea67812febd73f8ca0b7e4b7/isofit-example.json"><code class="xref download docutils literal notranslate"><span class="pre">IsoFit</span> <span class="pre">template</span></code></a> in <code class="docutils literal notranslate"><span class="pre">my-study</span></code>.
+With your own data you can use any filename. Update <code class="docutils literal notranslate"><span class="pre">data.file</span></code> in
+the template to match.</p>
+<p>The JSON file’s folder is the study folder. You can give MATLAB the full
+path to the JSON file. Paths <strong>inside</strong> it must stay within the study
+folder. Use relative paths such as <code class="docutils literal notranslate"><span class="pre">input-files/measurements.csv</span></code> and
+omit <code class="docutils literal notranslate"><span class="pre">..</span></code>. For a MATLAB structure, AIM uses the current folder instead.</p>
+</section>
+<section id="prepare-the-measurements">
+<span id="api-measurements"></span><h2>2. Prepare the measurements<a class="headerlink" href="#prepare-the-measurements" title="Link to this heading">#</a></h2>
+<p>IsoFit and HeatFit read UTF-8 CSV, TXT and DAT files. If your data are in
+Excel or AIF, export the pressure and uptake for the branch you want
+as text. Check the values and units after conversion.</p>
+<p>The first lines of the supplied file look like this.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>#units_pressure Pa
+#units_loading mol/kg
+#units_temperature K
+#temperature 298
+1,0.000033326
+3,0.00013905
+5,0.000217193
+7,0.000303381
+</pre></div>
+</div>
+<ul class="simple">
+<li><p><strong>Two columns</strong> — Put pressure first and uptake second. Use commas
+or whitespace, a decimal point and no column headings.</p></li>
+<li><p><strong>Three columns</strong> — Set <code class="docutils literal notranslate"><span class="pre">data.columns</span></code> to <code class="docutils literal notranslate"><span class="pre">&quot;P,q,error&quot;</span></code>. Use commas
+and either omit the header or write it exactly as <code class="docutils literal notranslate"><span class="pre">P,q,error</span></code>.
+Errors must be finite and nonnegative. They do not set the fit weights.</p></li>
+<li><p><strong>Temperature</strong> — IsoFit can fit pressure and loading pairs without
+knowing the temperature. Leave <code class="docutils literal notranslate"><span class="pre">temperature_K</span></code> out and expect a
+warning. HeatFit needs the temperature of <strong>every series</strong>, with at
+least two distinct temperatures. Give positive values in kelvin.
+In a file, pair <code class="docutils literal notranslate"><span class="pre">#temperature</span></code> with <code class="docutils literal notranslate"><span class="pre">#units_temperature</span> <span class="pre">K</span></code>.</p></li>
+<li><p><strong>Units</strong> — Include pressure and uptake units when known. Missing
+labels produce warnings. AIM fits the numbers as supplied, so check
+that all HeatFit files use the same scales. Use each tag once.
+Values supplied in both the file and the case must agree.</p></li>
+</ul>
+<section id="which-pressure-did-you-measure">
+<span id="api-pressure-basis"></span><h3>Which pressure did you measure?<a class="headerlink" href="#which-pressure-did-you-measure" title="Link to this heading">#</a></h3>
+<p>For absolute pressure set <code class="docutils literal notranslate"><span class="pre">pressure_basis</span></code> to <code class="docutils literal notranslate"><span class="pre">&quot;absolute&quot;</span></code> and give the
+physical unit if known. For Dubinin–Astakhov, Klotz and Do–Do, also give the
+saturation pressure at the measurement temperature in that same unit.
+Use <code class="docutils literal notranslate"><span class="pre">data.saturation_pressure</span></code> or the file tag <code class="docutils literal notranslate"><span class="pre">#sat_pressure</span></code>.</p>
+<p>If your column already contains <span class="math notranslate nohighlight">\(P/P_0\)</span>, use <code class="docutils literal notranslate"><span class="pre">&quot;relative&quot;</span></code> and
+<code class="docutils literal notranslate"><span class="pre">&quot;P/P0&quot;</span></code> in IsoFit. Values must lie between zero and one. Omit the
+saturation pressure. A maximum below one by itself does not establish
+that the pressure is relative. HeatFit requires absolute pressure.</p>
+</section>
+</section>
+<section id="edit-the-json-case">
+<h2>3. Edit the JSON case<a class="headerlink" href="#edit-the-json-case" title="Link to this heading">#</a></h2>
+<p>Open <code class="docutils literal notranslate"><span class="pre">isofit-example.json</span></code> in a text editor. The template fits
+SS-Langmuir and Toth to the same measurements.</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">  </span><span class="nt">"schema_version"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"module"</span><span class="p">:</span><span class="w"> </span><span class="s2">"IsoFit"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"data"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"file"</span><span class="p">:</span><span class="w"> </span><span class="s2">"input-files/CO2_MOF-801_298.csv"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"pressure_basis"</span><span class="p">:</span><span class="w"> </span><span class="s2">"absolute"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"pressure_unit"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Pa"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"uptake_unit"</span><span class="p">:</span><span class="w"> </span><span class="s2">"mol/kg"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"temperature_K"</span><span class="p">:</span><span class="w"> </span><span class="mi">298</span>
+<span class="w">  </span><span class="p">},</span>
+<span class="w">  </span><span class="nt">"models"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"SS-Langmuir"</span><span class="p">,</span><span class="w"> </span><span class="s2">"Toth"</span><span class="p">],</span>
+<span class="w">  </span><span class="nt">"solver"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"algorithm"</span><span class="p">:</span><span class="w"> </span><span class="s2">"trust-region-reflective"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"weighting"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Uniform"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"multistart"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span>
+<span class="w">  </span><span class="p">},</span>
+<span class="w">  </span><span class="nt">"outputs"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"parameters"</span><span class="p">,</span><span class="w"> </span><span class="s2">"residuals"</span><span class="p">,</span><span class="w"> </span><span class="s2">"pointwise_ci"</span><span class="p">,</span><span class="w"> </span><span class="s2">"bliso"</span><span class="p">]</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p><strong>What you need to set</strong></p>
+<ul class="simple">
+<li><p>Keep <code class="docutils literal notranslate"><span class="pre">schema_version</span></code> at <code class="docutils literal notranslate"><span class="pre">1</span></code>. The <code class="docutils literal notranslate"><span class="pre">module</span></code> and field names are
+case-sensitive. Use double quotes for text and JSON numbers for
+numerical values.</p></li>
+<li><p>Under <code class="docutils literal notranslate"><span class="pre">data</span></code>, change the file path, pressure basis, units and
+temperature to match your measurements. If the file supplies the
+units or temperature, you can omit those fields from the case.
+Remove any sample values that you cannot confirm.</p></li>
+<li><p>Run <code class="docutils literal notranslate"><span class="pre">info</span> <span class="pre">=</span> <span class="pre">aim.capabilities();</span></code> and choose <code class="docutils literal notranslate"><span class="pre">models</span></code> from
+<code class="docutils literal notranslate"><span class="pre">info.isofit_models</span></code>. Name each model you want to keep.
+<code class="docutils literal notranslate"><span class="pre">&quot;Auto&quot;</span></code> alone retains the selected fit and a comparison table.</p></li>
+</ul>
+<p><strong>What you can change or omit</strong></p>
+<ul class="simple">
+<li><p>Without <code class="docutils literal notranslate"><span class="pre">solver</span></code>, IsoFit tries the available algorithms with uniform
+weighting and MultiStart off. This template selects one algorithm.
+Use <a class="reference internal" href="isofit-api.html"><span class="doc">the IsoFit guide</span></a> for initial guesses and bounds.</p></li>
+<li><p>Without <code class="docutils literal notranslate"><span class="pre">outputs</span></code>, IsoFit requests all four exports shown above.
+To use a fit by run ID in a <a class="reference internal" href="workflow.html"><span class="doc">connected workflow</span></a>,
+include its temperature and units, keep <code class="docutils literal notranslate"><span class="pre">&quot;bliso&quot;</span></code> and add
+<code class="docutils literal notranslate"><span class="pre">component</span></code> and <code class="docutils literal notranslate"><span class="pre">adsorbent</span></code> inside <code class="docutils literal notranslate"><span class="pre">data</span></code>.
+For this sample the values are <code class="docutils literal notranslate"><span class="pre">&quot;CO2&quot;</span></code> and <code class="docutils literal notranslate"><span class="pre">&quot;MOF-801&quot;</span></code>.</p></li>
+</ul>
+</section>
+<section id="validate-before-running">
+<span id="validate-own-case"></span><h2>4. Validate before running<a class="headerlink" href="#validate-before-running" title="Link to this heading">#</a></h2>
+<p>Start MATLAB in the AIM source folder and check the
+<a class="reference internal" href="matlab-api.html#api-requirements"><span class="std std-ref">toolbox requirements</span></a>. Change the path below
+if you used a different study folder or case filename.</p>
+<div class="highlight-matlab notranslate"><div class="highlight"><pre><span></span><span class="nb">addpath</span><span class="p">(</span><span class="s">'src'</span><span class="p">)</span>
+<span class="n">study</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nb">fullfile</span><span class="p">(</span><span class="nb">fileparts</span><span class="p">(</span><span class="nb">pwd</span><span class="p">),</span><span class="s">'my-study'</span><span class="p">);</span>
+<span class="n">file</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nb">fullfile</span><span class="p">(</span><span class="n">study</span><span class="p">,</span><span class="s">'isofit-example.json'</span><span class="p">);</span>
+<span class="n">review</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">aim</span><span class="p">.</span><span class="n">validate_case</span><span class="p">(</span><span class="n">file</span><span class="p">);</span>
+<span class="nb">disp</span><span class="p">(</span><span class="n">review</span><span class="p">.</span><span class="n">issues</span><span class="p">)</span>
+<span class="nb">disp</span><span class="p">(</span><span class="n">review</span><span class="p">.</span><span class="n">warnings</span><span class="p">)</span>
+<span class="k">if</span><span class="w"> </span><span class="n">review</span><span class="p">.</span><span class="n">valid</span>
+<span class="w">    </span><span class="nb">disp</span><span class="p">(</span><span class="n">review</span><span class="p">.</span><span class="n">resolved</span><span class="p">.</span><span class="n">data</span><span class="p">)</span>
+<span class="w">    </span><span class="nb">disp</span><span class="p">(</span><span class="n">review</span><span class="p">.</span><span class="n">resolved</span><span class="p">.</span><span class="n">candidates</span><span class="p">)</span>
+<span class="w">    </span><span class="nb">disp</span><span class="p">(</span><span class="n">review</span><span class="p">.</span><span class="n">solver_starts</span><span class="p">)</span>
+<span class="k">end</span>
+</pre></div>
+</div>
+<p>Check the file, units, observation count and models against your records.
+For the supplied CSV, expect <strong>35 measurements at 298 K</strong> and <strong>two
+solver starts</strong>. If validation fails, correct the case and repeat this
+step. Validation alone creates no results folder.</p>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">What if validation fails?</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<p class="sd-card-text">Read the field, error code and message in <code class="docutils literal notranslate"><span class="pre">review.issues</span></code>.</p>
+<ul class="simple">
+<li><p class="sd-card-text"><code class="docutils literal notranslate"><span class="pre">AIM:MissingFile</span></code> — Check the filename relative to the JSON
+file. A path that leaves the study folder can give <code class="docutils literal notranslate"><span class="pre">AIM:InvalidPath</span></code>.</p></li>
+<li><p class="sd-card-text"><code class="docutils literal notranslate"><span class="pre">AIM:MissingMetadata</span></code> — Supply the temperature for the HeatFit
+series or workflow component named in the message.
+If the case and the CSV disagree, resolve <code class="docutils literal notranslate"><span class="pre">AIM:MetadataConflict</span></code>
+against the original measurement record.</p></li>
+<li><p class="sd-card-text"><code class="docutils literal notranslate"><span class="pre">AIM:InvalidRow</span></code> — Check the reported line and the number of
+columns. For three columns, declare <code class="docutils literal notranslate"><span class="pre">P,q,error</span></code>.</p></li>
+<li><p class="sd-card-text"><code class="docutils literal notranslate"><span class="pre">AIM:MissingSaturationPressure</span></code> — Check the
+<a class="reference internal" href="#api-pressure-basis"><span class="std std-ref">pressure basis</span></a>. The largest pressure
+in a file does not establish the saturation pressure.</p></li>
+</ul>
+</div>
+</details></section>
+<section id="run-and-inspect-the-fit">
+<h2>5. Run and inspect the fit<a class="headerlink" href="#run-and-inspect-the-fit" title="Link to this heading">#</a></h2>
+<p>When the review matches your study, run this block in the same session.</p>
+<div class="highlight-matlab notranslate"><div class="highlight"><pre><span></span><span class="k">if</span><span class="w"> </span><span class="n">review</span><span class="p">.</span><span class="n">valid</span>
+<span class="w">    </span><span class="n">result</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">aim</span><span class="p">.</span><span class="n">run_case</span><span class="p">(</span><span class="n">file</span><span class="p">,</span><span class="n">review</span><span class="p">.</span><span class="n">review_id</span><span class="p">);</span>
+<span class="w">    </span><span class="nb">disp</span><span class="p">(</span><span class="n">result</span><span class="p">.</span><span class="n">status</span><span class="p">)</span>
+<span class="w">    </span><span class="nb">disp</span><span class="p">(</span><span class="n">result</span><span class="p">.</span><span class="n">issues</span><span class="p">)</span>
+<span class="w">    </span><span class="nb">disp</span><span class="p">(</span><span class="n">result</span><span class="p">.</span><span class="n">warnings</span><span class="p">)</span>
+<span class="w">    </span><span class="nb">disp</span><span class="p">(</span><span class="n">result</span><span class="p">.</span><span class="n">run_directory</span><span class="p">)</span>
+<span class="k">end</span>
+</pre></div>
+</div>
+<p>If the data or settings changed, AIM can return <code class="docutils literal notranslate"><span class="pre">AIM:StaleReview</span></code>.
+Check the changes and validate again. For a completed run, keep the
+study folder and <code class="docutils literal notranslate"><span class="pre">result.run_id</span></code>. See <a class="reference internal" href="saved-results.html"><span class="doc">Saved results and exports</span></a> to reopen
+the fit and read its residuals.</p>
+</section>
+<section id="templates-for-other-studies">
+<span id="module-templates"></span><h2>Templates for other studies<a class="headerlink" href="#templates-for-other-studies" title="Link to this heading">#</a></h2>
+<p>Copy a template into your study folder and replace its sample paths
+and settings. The downloads contain the case only. Supply the measurements,
+parameter files or bed configuration that the case refers to.</p>
+<div class="sd-tab-set docutils">
+<input checked="checked" id="sd-tab-item-0" name="sd-tab-set-0" type="radio">
+<label class="sd-tab-label" for="sd-tab-item-0">
+HeatFit</label><div class="sd-tab-content docutils">
+<p>Download the <a class="reference download internal" download="" href="_downloads/26a2070e210ec868a8f48af6f5a88e29/heatfit-example.json"><code class="xref download docutils literal notranslate"><span class="pre">Clausius–Clapeyron</span> <span class="pre">case</span></code></a>
+or the <a class="reference download internal" download="" href="_downloads/b210fec6c0ac4b527ddcde04356cac0a/virial-example.json"><code class="xref download docutils literal notranslate"><span class="pre">Virial</span> <span class="pre">case</span></code></a>.</p>
+<p>Use one file per temperature, at least two distinct temperatures,
+absolute pressure and common units. If the files omit temperature,
+list <code class="docutils literal notranslate"><span class="pre">data.temperatures_K</span></code> in the same order as <code class="docutils literal notranslate"><span class="pre">data.files</span></code>.</p>
+<p>For Clausius–Clapeyron choose <code class="docutils literal notranslate"><span class="pre">models</span></code> and a
+<code class="docutils literal notranslate"><span class="pre">reference_temperature_K</span></code> that matches one series. Omit both
+fields for Virial and use strictly positive pressures and uptakes.
+Virial defaults to seven a coefficients and three b coefficients.</p>
+</div>
+<input id="sd-tab-item-1" name="sd-tab-set-0" type="radio">
+<label class="sd-tab-label" for="sd-tab-item-1">
+MixPred</label><div class="sd-tab-content docutils">
+<p>Download the <a class="reference download internal" download="" href="_downloads/da6306d655fea683965aa39651198445/mixpred-example.json"><code class="xref download docutils literal notranslate"><span class="pre">MixPred</span> <span class="pre">case</span></code></a>.</p>
+<p>Choose <code class="docutils literal notranslate"><span class="pre">IAST</span></code> or <code class="docutils literal notranslate"><span class="pre">EDSL</span></code>. Give the pressure range in Pa. If you
+omit point count or spacing, check the <a class="reference internal" href="api-reference.html"><span class="doc">grid defaults</span></a>
+in the review. Use at least two gases on the same adsorbent
+at a common temperature. For each gas, set its name, feed fraction,
+temperature and units (Pa and mol/kg). Supply a compatible
+<a class="reference internal" href="input-output.html#bliso-format"><span class="std std-ref">parameter file</span></a> or a model with named
+coefficients. By default the feed fractions must sum to one.</p>
+</div>
+<input id="sd-tab-item-2" name="sd-tab-set-0" type="radio">
+<label class="sd-tab-label" for="sd-tab-item-2">
+BreakLab</label><div class="sd-tab-content docutils">
+<p>Download the <a class="reference download internal" download="" href="_downloads/24ab7704e2344fafeee9d00b3967d513/breaklab-example.json"><code class="xref download docutils literal notranslate"><span class="pre">BreakLab</span> <span class="pre">case</span></code></a>.</p>
+<p>Use <strong>Save JSON</strong> in <a class="reference internal" href="breaklab.html"><span class="doc">BreakLab</span></a> to create a separate bed
+configuration called <code class="docutils literal notranslate"><span class="pre">bed.json</span></code>. Put it beside your API case.
+The following complete case uses the temperature and duration
+saved in the bed configuration.</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">  </span><span class="nt">"schema_version"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"module"</span><span class="p">:</span><span class="w"> </span><span class="s2">"BreakLab"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"data"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"file"</span><span class="p">:</span><span class="w"> </span><span class="s2">"bed.json"</span><span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>Pass the case file to MATLAB. To override a value for this
+run, add <code class="docutils literal notranslate"><span class="pre">duration_s</span></code> or <code class="docutils literal notranslate"><span class="pre">feed_temperature_K</span></code> at the top level.</p>
+</div>
+<input id="sd-tab-item-3" name="sd-tab-set-0" type="radio">
+<label class="sd-tab-label" for="sd-tab-item-3">
+Connected workflow</label><div class="sd-tab-content docutils">
+<p>Download the <a class="reference download internal" download="" href="_downloads/52819488be6dfd169c8591938b2de18c/workflow-example.json"><code class="xref download docutils literal notranslate"><span class="pre">workflow</span> <span class="pre">case</span></code></a>.</p>
+<p>Name one adsorbent and each gas. Select a compatible model and
+supply a new fit or a saved fit ID for each component. Include
+<code class="docutils literal notranslate"><span class="pre">mixture</span></code>, <code class="docutils literal notranslate"><span class="pre">breakthrough</span></code> or both. Supply feed fractions for
+mixture prediction. Keep the carrier in the bed configuration.
+See <a class="reference internal" href="workflow.html"><span class="doc">Connect pure-component fits to MixPred and BreakLab</span></a> for the file and temperature checks.</p>
+</div>
+</div>
+<p>The <a class="reference internal" href="api-examples.html#case-examples"><span class="std std-ref">example library</span></a> includes five JSON schemas
+for checking field names and types. MATLAB also checks the files,
+measurements and solver settings.</p>
+</section>
+</section>
+
+
+                </article>
+
+
+
+
+
+                <footer class="prev-next-footer d-print-none">
+
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="matlab-api.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">MATLAB API</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="api-examples.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Examples and downloads</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+
+            </div>
+
+
+
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav class="bd-toc-nav page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ask-your-agent-to-prepare-the-case">Ask your agent to prepare the case</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#create-a-study-folder">1. Create a study folder</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#prepare-the-measurements">2. Prepare the measurements</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#which-pressure-did-you-measure">Which pressure did you measure?</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#edit-the-json-case">3. Edit the JSON case</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#validate-before-running">4. Validate before running</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#run-and-inspect-the-fit">5. Run and inspect the fit</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#templates-for-other-studies">Templates for other studies</a></li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+  <div role="note" aria-label="source link">
+    <h3>This Page</h3>
+    <ul class="this-page-menu">
+      <li><a href="_sources/prepare-case.rst.txt"
+            rel="nofollow">Show Source</a></li>
+    </ul>
+   </div></div>
+
+</div></div>
+
+
+          </div>
+          <footer class="bd-footer-content">
+
+          </footer>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf"></script>
+<script defer src="_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+
+    <div class="footer-items__start">
+
+        <div class="footer-item">
+
+  <p class="copyright">
+
+      © Copyright 2025–2026, Muhammad Hassan and Chung Research Group.
+      <br/>
+
+  </p>
+</div>
+
+    </div>
+
+
+
+    <div class="footer-items__end">
+
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 8.2.3.
+    <br/>
+  </p>
+</div>
+
+    </div>
+
+</div>
+
+  </footer>
+  </body>
+</html>

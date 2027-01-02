@@ -52,7 +52,7 @@ function isotherm_struc = Isotherm_fitting(isotherm_model, pressure_data, loadin
     end
 
     % Checking if all fitting algorithms are to be used
-    algorithms_available = {'trust-region-reflective', 'levenberg-marquardt', 'interior-point'};
+    [algorithms_available, num_trials] = aim.fit.isofit_algorithms();
     if strcmpi(algorithm_id, 'auto')
         fitting_algorithm_array = algorithms_available;
     else
@@ -61,7 +61,6 @@ function isotherm_struc = Isotherm_fitting(isotherm_model, pressure_data, loadin
 
     % Initialize and problem and multistart object structures if multistart is used
     if use_multi
-        num_trials = 1000;
         multi_problem = createOptimProblem('lsqnonlin');
         multistart_object = MultiStart("UseParallel", false, "Display","final",...
                                    "FunctionTolerance",1e-10, "MaxTime", Inf,...
@@ -74,6 +73,8 @@ function isotherm_struc = Isotherm_fitting(isotherm_model, pressure_data, loadin
     exitflag_diff_iso = NaN(1, numel(iso_model_array));
     skipped = false(1, numel(iso_model_array));
     best_fit = [];
+    % Keep each algorithm's own stopping reason, including unsuccessful trials.
+    trials = cell(numel(fitting_algorithm_array),numel(iso_model_array));
 
     for i = 1:numel(iso_model_array)
         current_model = char(iso_model_array(i));
@@ -89,7 +90,7 @@ function isotherm_struc = Isotherm_fitting(isotherm_model, pressure_data, loadin
         isotherm_opt.lb = lb_matrix(1:num_params, idx)';
         isotherm_opt.ub = ub_matrix(1:num_params, idx)';
 
-        current_fit = fit_isotherm_diff_algo(isotherm_opt);
+        current_fit = fit_isotherm_diff_algo(isotherm_opt,i);
         RMSE_diff_iso(i) = current_fit.RMSE;
         r2_diff_iso(i) = current_fit.r2;
         exitflag_diff_iso(i) = current_fit.exitflag;
@@ -107,9 +108,13 @@ function isotherm_struc = Isotherm_fitting(isotherm_model, pressure_data, loadin
             '%s. Supply a positive saturation pressure in the data units, or pass 1 for P/P0 data.', ...
             pressure_issue)
     end
+    trials = [trials{:}];
     if best_fit.exitflag < 0
-        error(['Failed to fit the isotherm. Try another isotherm model or ' ...
-               'use better initial guesses...!']);
+        failure = MException('AIM:IsoFitFailed','No algorithm converged. Check the model and initial guesses.');
+        for t = trials
+            failure = addCause(failure,MException(t.code,'%s (%s)\n%s',t.model,t.algorithm,t.message));
+        end
+        throw(failure)
     end
 
     %% Confidence bands at the measured pressures
@@ -133,6 +138,8 @@ function isotherm_struc = Isotherm_fitting(isotherm_model, pressure_data, loadin
     isotherm_struc.RMSE = best_fit.RMSE;
     isotherm_struc.r2 = best_fit.r2;
     isotherm_struc.EF = best_fit.exitflag;
+    isotherm_struc.algorithm = best_fit.algorithm;
+    isotherm_struc.trials = trials;
     isotherm_struc.T_flag = best_opt.T_flag;
     isotherm_struc.p_sat = best_opt.p_sat;
     if best_opt.p_sat
@@ -176,7 +183,7 @@ function isotherm_struc = Isotherm_fitting(isotherm_model, pressure_data, loadin
     end
 
     %% Isotherm Fitting Function
-    function [fitted_params, resnorm, exitflag, RMSE, r2] = fit_isotherm(isotherm_opt, current_options, current_algo)
+    function [fitted_params, resnorm, exitflag, RMSE, r2, info] = fit_isotherm(isotherm_opt, current_options, current_algo)
         
         % Extracting data from isotherm options structure
         current_model = isotherm_opt.name;
@@ -196,9 +203,11 @@ function isotherm_struc = Isotherm_fitting(isotherm_model, pressure_data, loadin
             fit_function = @(x)residual_func(x, isotherm_fun, pressure_data, loading_data, weight_vector);
         end
 
+        info = struct('model',current_model,'algorithm',current_algo, ...
+            'exitflag',NaN,'code','','message','');
         try
             if ~use_multi
-                [fitted_params, resnorm, ~, exitflag] = ...
+                [fitted_params, resnorm, ~, exitflag, output] = ...
                     lsqnonlin(fit_function, initial_guess, params_lb, params_ub, current_options);
             
             else
@@ -209,15 +218,18 @@ function isotherm_struc = Isotherm_fitting(isotherm_model, pressure_data, loadin
                 multi_problem.ub = params_ub;
                 multi_problem.options = current_options;
 
-                [fitted_params, resnorm, exitflag, ~] = run(multistart_object, multi_problem, num_trials);
+                [fitted_params, resnorm, exitflag, output] = run(multistart_object, multi_problem, num_trials);
             end
 
+            info.exitflag = exitflag;
+            info.message = output.message;
+            if isfield(output,'algorithm')
+                info.algorithm = output.algorithm;
+            end
             if exitflag == 0
-                error("Maximum Iterations for isotherm model %s and algorithm %s reached! Terminating the solution...", ...
-                        current_model, current_algo);
+                error('AIM:SolverLimit','%s (%s) reached the solver limit.',current_model,current_algo)
             elseif exitflag < 0
-                error("Solver failed to find the isotherm parameters for isotherm model %s and algorithm %s",...
-                        current_model, current_algo);
+                error('AIM:SolverFailed','%s (%s) failed to converge.',current_model,current_algo)
             end
 
             % Root Mean Square Error
@@ -236,6 +248,13 @@ function isotherm_struc = Isotherm_fitting(isotherm_model, pressure_data, loadin
             end
             
         catch ME1
+            info.code = ME1.identifier;
+            if isempty(info.code)
+                info.code = 'AIM:SolverFailed';
+            end
+            if isempty(info.message)
+                info.message = ME1.message;
+            end
             disp(ME1.message);
             fitted_params = NaN(size(initial_guess));
             RMSE = 1e05;
@@ -247,14 +266,16 @@ function isotherm_struc = Isotherm_fitting(isotherm_model, pressure_data, loadin
     end
     
     %% Fitting using the selected algorithms
-    function result = fit_isotherm_diff_algo(opt)
+    function result = fit_isotherm_diff_algo(opt,model_index)
         for k = 1:numel(fitting_algorithm_array)
             algorithm = fitting_algorithm_array{k};
             options = optimset('Display', 'off', 'Diagnostics', 'off', 'MaxIter', 100000, ...
                                'Algorithm', algorithm, 'TolFun', 1e-12, 'TolX', 1e-12, ...
                                'MaxFunEvals', 10000);
-            [trial.params, trial.resnorm, trial.exitflag, trial.RMSE, trial.r2] = ...
+            [trial.params, trial.resnorm, trial.exitflag, trial.RMSE, trial.r2, info] = ...
                 fit_isotherm(opt, options, algorithm);
+            trials{k,model_index} = info;
+            trial.algorithm = info.algorithm;
 
             if k == 1 || (trial.exitflag > 0 && ...
                     (result.exitflag < 0 || trial.resnorm < result.resnorm))

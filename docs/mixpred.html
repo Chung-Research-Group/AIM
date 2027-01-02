@@ -32,7 +32,7 @@
 
     <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
-    <link rel="stylesheet" type="text/css" href="_static/aim.css?v=bfeae38e" />
+    <link rel="stylesheet" type="text/css" href="_static/aim.css?v=e76bf932" />
 
   <!-- So that users can add custom icons -->
   <script src="_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
@@ -44,7 +44,8 @@
     <script src="_static/doctools.js?v=9bcbadda"></script>
     <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="_static/design-tabs.js?v=f930bc37"></script>
-    <script async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'mixpred';</script>
     <link rel="icon" href="_static/AIM_logo.png"/>
     <link rel="index" title="Index" href="genindex.html" />
@@ -136,43 +137,36 @@
   <ul class="bd-navbar-elements navbar-nav">
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="installation.html">
-    Installation
+  <a class="nav-link nav-internal" href="getting-started.html">
+    Getting started
   </a>
 </li>
 
 
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="tutorials.html">
-    Video tutorials
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="input-output.html">
-    Input and output data files
-  </a>
-</li>
-
-
-<li class="nav-item ">
+<li class="nav-item current active">
   <a class="nav-link nav-internal" href="modules.html">
-    Module previews
+    Desktop application
   </a>
 </li>
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="isofit.html">
-    IsoFit
+  <a class="nav-link nav-internal" href="ai-assistants.html">
+    Use AIM with agents
   </a>
 </li>
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="heatfit.html">
-    HeatFit
+  <a class="nav-link nav-internal" href="matlab-api.html">
+    MATLAB API
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="examples.html">
+    Scientific examples
   </a>
 </li>
 
@@ -183,27 +177,6 @@
                     More
                 </button>
                 <ul id="pst-nav-more-links" class="dropdown-menu">
-
-<li class=" current active">
-  <a class="nav-link dropdown-item nav-internal" href="#">
-    MixPred
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="breaklab.html">
-    BreakLab
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="examples.html">
-    Example and publication data
-  </a>
-</li>
-
 
 <li class=" ">
   <a class="nav-link dropdown-item nav-internal" href="development.html">
@@ -295,7 +268,7 @@
 
 
       <dialog id="pst-primary-sidebar-modal"></dialog>
-      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
 
 
 
@@ -311,64 +284,36 @@
   <ul class="bd-navbar-elements navbar-nav">
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="installation.html">
-    Installation
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="tutorials.html">
-    Video tutorials
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="input-output.html">
-    Input and output data files
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="modules.html">
-    Module previews
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="isofit.html">
-    IsoFit
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="heatfit.html">
-    HeatFit
+  <a class="nav-link nav-internal" href="getting-started.html">
+    Getting started
   </a>
 </li>
 
 
 <li class="nav-item current active">
-  <a class="nav-link nav-internal" href="#">
-    MixPred
+  <a class="nav-link nav-internal" href="modules.html">
+    Desktop application
   </a>
 </li>
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="breaklab.html">
-    BreakLab
+  <a class="nav-link nav-internal" href="ai-assistants.html">
+    Use AIM with agents
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="matlab-api.html">
+    MATLAB API
   </a>
 </li>
 
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="examples.html">
-    Example and publication data
+    Scientific examples
   </a>
 </li>
 
@@ -424,6 +369,22 @@
 
   </div>
 
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="input-output.html">Desktop input and output files</a></li>
+<li class="toctree-l1"><a class="reference internal" href="isofit.html">IsoFit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="heatfit.html">HeatFit</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">MixPred</a></li>
+<li class="toctree-l1"><a class="reference internal" href="breaklab.html">BreakLab</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+
 
   <div class="sidebar-primary-items__end sidebar-primary__section">
       <div class="sidebar-primary-item">
@@ -459,6 +420,9 @@
         <i class="fa-solid fa-home"></i>
       </a>
     </li>
+
+    <li class="breadcrumb-item"><a href="modules.html" class="nav-link">Desktop application</a></li>
+
     <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">MixPred</span></li>
   </ul>
 </nav>
@@ -485,7 +449,7 @@ with equal mole fractions of CH₄ and CO₂.</p>
 <input checked="checked" id="sd-tab-item-0" name="sd-tab-set-0" type="radio">
 <label class="sd-tab-label" for="sd-tab-item-0">
 Uptake</label><div class="sd-tab-content docutils">
-<a class="reference internal image-reference" href="_images/MixPred.png"><img alt="MixPred pressure grid and plot controls beside the CH₄ and CO₂ uptake curves and the results at each pressure." src="_images/MixPred.png" style="width: 100%;" />
+<a class="reference internal image-reference" href="_images/MixPred.png"><img alt="MixPred pressure grid, CH₄ and CO₂ uptake curves and results. Predict spans the left panel above Reset and Save results." src="_images/MixPred.png" style="width: 100%;" />
 </a>
 <p>Choose <strong>IAST</strong> and <strong>Log (exponents)</strong>. Set the start to 0, the end
 to 6 and <strong>Points</strong> to 100. This gives 100 pressures from 1 to
@@ -498,20 +462,22 @@ adsorbed mole fractions.</p>
 Data</label><div class="sd-tab-content docutils">
 <a class="reference internal image-reference" href="_images/MixPred_input.png"><img alt="The Data tab shows the CH₄ and CO₂ feed, the selected CO₂ isotherm, its equation and four editable DS-Langmuir coefficients." src="_images/MixPred_input.png" style="width: 100%;" />
 </a>
-<p>You can mix imported and manually entered isotherms in the same feed.</p>
+<p>In this example, MixPred reads the CH₄ isotherm from a file. For
+CO₂, enter the four DS-Langmuir coefficients shown above.</p>
 <ol class="arabic simple">
-<li><p>Choose <strong>Add component</strong> to enter a gas manually. To add gases
-from <a class="reference internal" href="isofit.html"><span class="doc">IsoFit</span></a> or <a class="reference internal" href="heatfit.html"><span class="doc">HeatFit</span></a> files, open <strong>Data</strong> and
-choose <strong>Import .bliso</strong> next to the model list. Each file adds
-one component.</p></li>
-<li><p>In <strong>Feed composition</strong>, edit the component names and feed
-fractions. If the total differs from one, check <strong>Preview</strong> and
-select <strong>Normalize</strong> to apply the proposed fractions.</p></li>
-<li><p>In <strong>Isotherm specification</strong>, select a gas and its model. Check
-the equation and edit the <strong>Value</strong> column using the units shown.
-Changing the model clears only that gas’s coefficients. Editing
-an imported gas leaves its original file unchanged.</p></li>
-<li><p>Choose <strong>Predict</strong> to update the results.</p></li>
+<li><p>On the <strong>Data</strong> tab, choose <strong>Import .bliso</strong> next to the model
+list to load a fit from <a class="reference internal" href="isofit.html"><span class="doc">IsoFit</span></a> or <a class="reference internal" href="heatfit.html"><span class="doc">HeatFit</span></a>. Each file
+adds one gas. To enter the coefficients yourself, choose
+<strong>Add component</strong>.</p></li>
+<li><p>Enter the gas names and mole fractions under <strong>Feed composition</strong>.
+If the fractions don’t add up to one, <strong>Preview</strong> shows how they
+would change. Select <strong>Normalize</strong> to accept those values.</p></li>
+<li><p>Under <strong>Isotherm specification</strong>, select the gas and model.
+Check the equation, then enter the coefficients in the <strong>Value</strong>
+column using the units shown. Changing the model clears only
+that gas’s coefficients. Edits to an imported fit leave your
+original file unchanged.</p></li>
+<li><p>Select <strong>Predict</strong> to update the plot and results table.</p></li>
 </ol>
 </div>
 <input id="sd-tab-item-2" name="sd-tab-set-0" type="radio">
@@ -525,7 +491,19 @@ fractions or both as CSV, Excel or tab-delimited text. Choose
 </div>
 </div>
 <p>See the <a class="reference internal" href="tutorials.html#mixpred-label"><span class="std std-ref">MixPred video tutorial</span></a> for the original
-interface. The two prediction methods are described below.</p>
+interface.</p>
+<section id="checking-pressure-coverage">
+<h2>Checking pressure coverage<a class="headerlink" href="#checking-pressure-coverage" title="Link to this heading">#</a></h2>
+<p>Use isotherms measured at the same temperature for all gases. Express
+absolute pressure in Pa and uptake in mol/kg.</p>
+<p>With <strong>Log (exponents)</strong>, enter 0 and 6 for a range of 1 to 1,000,000 Pa.
+Before choosing the upper limit, check how far the measurements for
+each pure gas extend.</p>
+<p>Extended Langmuir evaluates each isotherm at the gas’s partial pressure.
+IAST uses a fictitious pressure that can exceed the total mixture
+pressure. A prediction can therefore require extrapolation even when
+the total pressure is within the range you measured.</p>
+</section>
 <section id="extended-dual-site-langmuir-model-edsl">
 <h2>Extended Dual-site Langmuir Model (EDSL)<a class="headerlink" href="#extended-dual-site-langmuir-model-edsl" title="Link to this heading">#</a></h2>
 <p>The extended dual-site Langmuir (EDSL) model is a generalization of the Langmuir model for multi-component mixture adsorption. The model is expressed as,</p>
@@ -541,7 +519,8 @@ Note that the EDSL model is thermodynamically consistent only when the saturatio
 q_{sat, 2, 1}=q_{sat, 2, 2}=q_{sat, 2, 3}= ... q_{sat, 2, N}\end{split}\]</div>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>The EDSL model in <strong>MixPred</strong> is applicable only when the isotherm of each individual component is described using the Langmuir isotherm model.</p>
+<p>To use <strong>Extended Langmuir</strong>, choose SS-Langmuir or DS-Langmuir
+for each gas.</p>
 </div>
 </section>
 <section id="ideal-adsorbed-solution-theory-iast">
@@ -565,7 +544,11 @@ for component <span class="math notranslate nohighlight">\(i\)</span> at which i
 <p>IAST states that adsorption equilibrium is achieved when the reduced grand potential of each component is same,</p>
 <div class="math notranslate nohighlight">
 \[\psi_{1}^{*} = \psi_{2}^{*} = \psi_{3}^{*} = ... \psi_{N}^{*}\]</div>
-<p>In <strong>MixPred</strong>, the IAST equations above are solved for <span class="math notranslate nohighlight">\(2N\)</span> unknowns, <span class="math notranslate nohighlight">\(P_{i}^{*}\)</span> and <span class="math notranslate nohighlight">\(x_{i}\)</span>. The mixture adsorption loading for each component is then calculated using</p>
+<p>For two or more active gases, MixPred uses Newton’s method to find the
+fictitious pressures. It then calculates the adsorbed mole fraction of
+each gas as <span class="math notranslate nohighlight">\(x_i = P_i/P_i^*\)</span>. If only one gas is active, its
+fictitious pressure equals its partial pressure. MixPred calculates
+the total uptake and each component’s uptake as follows.</p>
 <div class="math notranslate nohighlight">
 \[\begin{split}q_{tot} = \frac{1}{\sum_{i}^{N}\,\left(\frac{x_{i}}{q_{i}^{*}(P_{i}^{*})}\right)} \\
 q_{mix, i}^{*} = x_{i}\,q_{tot}\end{split}\]</div>
@@ -623,6 +606,7 @@ q_{mix, i}^{*} = x_{i}\,q_{tot}\end{split}\]</div>
   </div>
   <nav class="bd-toc-nav page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#checking-pressure-coverage">Checking pressure coverage</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#extended-dual-site-langmuir-model-edsl">Extended Dual-site Langmuir Model (EDSL)</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ideal-adsorbed-solution-theory-iast">Ideal Adsorbed Solution Theory (IAST)</a></li>
 </ul>
