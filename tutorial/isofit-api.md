@@ -120,7 +120,7 @@ settings work together. Names and units are case-sensitive.
 | `data.pressure_unit`, `data.uptake_unit` | Include known units in the request or file. Missing labels produce warnings. IsoFit fits the supplied numbers without converting units. |
 | `data.temperature_K` | Optional for a standalone fit. Supply a positive value in kelvin when known. Values in the file and case must agree. |
 | `data.saturation_pressure` | For absolute pressure, supply a positive value in the measured pressure unit when a model requires P₀. The file can supply it instead. |
-| `models` | Use one name or a list from `aim.isotherm_models('IsoFit')`. Use `"Auto"` alone for the preview's model selection. |
+| `models` | Use one name or a list from `aim.isotherm_models('IsoFit')`. Use `"Auto"` alone to let IsoFit select the model. |
 | `solver.algorithm` | Choose `"trust-region-reflective"`, `"levenberg-marquardt"`, `"interior-point"` or `"auto"`. The default `"auto"` tries all three algorithms for each eligible model. |
 | `solver.weighting` | Choose `"Uniform"` (default) or `"Biased"`. Biased weighting requires nonzero uptake values and mean. |
 | `solver.multistart`, `solver.seed` | MultiStart defaults to false. When enabled, it uses 1,000 starts per algorithm and a Twister seed of 0 unless supplied. It restores the caller's random state. Choose individual models for MultiStart. |

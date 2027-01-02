@@ -13,8 +13,8 @@ The repository contains a Windows installer at
 3. Install MATLAB Runtime R2024a if prompted by this version 1.0 installer.
 
 The compiled application runs on Windows without a MATLAB license. The
-version 1.0 installer has the original interface. To follow the annotated
-:doc:`module previews <modules>`, run the current MATLAB source.
+version 1.0 installer has the original interface. To use the interface
+shown in the :doc:`module guides <modules>`, run AIM from source.
 
 .. _run-from-source:
 
@@ -53,6 +53,10 @@ To open the launcher, run the following command in the same session.
 .. code-block:: matlab
 
    Main_app
+
+To open a module directly, enter ``IsoFit``, ``HeatFit``, ``MixPred`` or
+``BreakLab`` in the Command Window. If an older script opens a module
+by name, remove the ``Preview`` suffix from that call.
 
 .. figure:: _static/AIM_launcher.png
    :width: 940px

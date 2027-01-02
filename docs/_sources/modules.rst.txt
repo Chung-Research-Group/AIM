@@ -11,7 +11,7 @@ Module overview
 ---------------
 
 Select a module to open its guide, then select any screenshot to enlarge it.
-These previews show AIM :ref:`running from source <run-from-source>` in
+The screenshots show AIM :ref:`running from source <run-from-source>` in
 MATLAB R2025b. The version 1.0 Windows installer uses the earlier interface.
 
 .. grid:: 1 2 2 2

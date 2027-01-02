@@ -2,7 +2,7 @@ Video tutorials
 ===============
 
 These videos show the original interface. For the current MATLAB workspaces,
-see the :doc:`annotated module previews <modules>`. If a video does not play
+see the :doc:`illustrated module guides <modules>`. If a video does not play
 in your browser, use the Dropbox link below it.
 
 .. _IsoFit-label:

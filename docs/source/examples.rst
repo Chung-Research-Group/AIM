@@ -4,7 +4,7 @@ Scientific examples
 ===================
 
 For a desktop example, select **Try example** in a module. The
-:doc:`module previews <modules>` show how to reproduce the plots.
+:doc:`module guides <modules>` show how to reproduce the plots.
 You can also :doc:`compare isotherms with your own AI agent <ai-assistants>`
 or :doc:`run a supplied case in MATLAB <api-examples>`.
 

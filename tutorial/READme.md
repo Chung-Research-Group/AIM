@@ -27,5 +27,5 @@ Keep the [IsoFit](isofit-case.schema.json), [HeatFit](heatfit-case.schema.json),
 and [workflow](workflow-case.schema.json) schemas together. The workflow
 schema references the other four by filename.
 
-For the desktop app, see the [module previews](https://chung-research-group.github.io/AIM/modules.html)
+For the desktop app, see the [module guides](https://chung-research-group.github.io/AIM/modules.html)
 and [original video tutorials](https://chung-research-group.github.io/AIM/tutorials.html).
