@@ -457,6 +457,9 @@ with any module or connected workflow.</p>
 <span id="api-capabilities"></span><h2>aim.capabilities<a class="headerlink" href="#aim-capabilities" title="Link to this heading">#</a></h2>
 <p>Find the models and solvers available in this MATLAB session.</p>
 <div class="highlight-matlab notranslate"><div class="highlight"><pre><span></span><span class="n">info</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">aim</span><span class="p">.</span><span class="n">capabilities</span><span class="p">();</span>
+<span class="nb">disp</span><span class="p">(</span><span class="n">info</span><span class="p">.</span><span class="n">aim_version</span><span class="p">)</span>
+<span class="nb">disp</span><span class="p">(</span><span class="n">info</span><span class="p">.</span><span class="n">release</span><span class="p">)</span>
+<span class="nb">disp</span><span class="p">(</span><span class="n">info</span><span class="p">.</span><span class="n">schema_version</span><span class="p">)</span>
 <span class="nb">disp</span><span class="p">(</span><span class="n">info</span><span class="p">.</span><span class="n">modules</span><span class="p">)</span>
 <span class="nb">disp</span><span class="p">(</span><span class="n">info</span><span class="p">.</span><span class="n">isofit_models</span><span class="p">)</span>
 <span class="nb">disp</span><span class="p">(</span><span class="n">info</span><span class="p">.</span><span class="n">loading_models</span><span class="p">)</span>
@@ -466,8 +469,14 @@ with any module or connected workflow.</p>
 <p><strong>Inputs</strong></p>
 <p>This command takes no arguments.</p>
 <p><strong>Returns</strong></p>
-<p>The returned structure <code class="docutils literal notranslate"><span class="pre">info</span></code> includes the MATLAB release, schema version,
-modules, methods, algorithms and number of MultiStart points.</p>
+<p>Record these three values with your results so you can repeat the study.</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">info.aim_version</span></code> gives the AIM software version, for example <code class="docutils literal notranslate"><span class="pre">1.1.0</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">info.release</span></code> gives the MATLAB release, for example <code class="docutils literal notranslate"><span class="pre">2025b</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">info.schema_version</span></code> gives the case file format version, currently <code class="docutils literal notranslate"><span class="pre">1</span></code>.</p></li>
+</ul>
+<p>The structure also lists the modules, methods, solver algorithms and number
+of MultiStart points. Use the model lists to check your choices.</p>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">info.isofit_models</span></code> lists the models you can fit in IsoFit.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">info.loading_models</span></code> lists the models IAST accepts.</p></li>

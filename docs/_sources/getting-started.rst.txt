@@ -10,11 +10,10 @@ current desktop app, the MATLAB API and the AIM skill. IsoFit and
 HeatFit need Optimization Toolbox. MultiStart also needs Global
 Optimization Toolbox.
 
-**I use Windows without MATLAB.** Follow the :doc:`installation`
-instructions for the standalone application. The version 1.0
-installer provides the original desktop interface. To run API
-cases, including those prepared by an agent, you need the MATLAB
-source setup.
+**I use Windows without MATLAB.** :doc:`Install AIM 1.1.0 <installation>`
+to use all four desktop modules. The installer downloads any missing
+MATLAB Runtime R2025b components. Running API cases, including those
+prepared by an agent, requires the MATLAB source setup.
 
 Try a first study
 -----------------
