@@ -105,6 +105,11 @@ Look up individual commands in the
 
 ## Example data
 
+For IsoFit and HeatFit, open a CSV file from
+[examples/isotherm-data](examples/isotherm-data/). The **Try example**
+button loads CO₂ measurements on MOF-801 at 298 K in IsoFit and at 273,
+298 and 323 K in HeatFit.
+
 Reproducibility inputs used in the associated publication are in [`manuscript_data`](manuscript_data/README.md). They include IsoFit and HeatFit datasets, saved isotherm parameters, mixture-prediction inputs, and BreakLab case configurations.
 
 ## Development and validation

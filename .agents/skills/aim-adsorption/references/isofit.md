@@ -18,7 +18,7 @@ so MATLAB can run from a trusted location.
 Start with [case preparation](case-preparation.md). See
 `tutorial/isofit-case.schema.json` and `tutorial/isofit-api.md` in the
 checkout for details. To reproduce the portable example, copy
-`input-files/CO2_MOF-801_298.csv` from AIM and
+`examples/api/input-files/CO2_MOF-801_298.csv` from AIM and
 [the skill example](../examples/isofit-example.json) to the same study folder.
 It reads units and temperature from the CSV and selects one solver.
 For a user's own data, record known `data.component` and `data.adsorbent`

@@ -19,8 +19,8 @@
   to the MATLAB path. The folders under `src/+aim` are package namespaces
   and `private` holds implementation details.
 - Keep studies and generated `aim-runs/` results separate from source
-  changes. The desktop examples use the original files in
-  `input-files/` and `manuscript_data/`.
+  changes. IsoFit and HeatFit load their desktop examples from
+  `examples/isotherm-data/`. MixPred and BreakLab use `manuscript_data/`.
 
 ## Working on the MATLAB API
 

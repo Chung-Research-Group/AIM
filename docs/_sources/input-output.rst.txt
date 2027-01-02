@@ -91,8 +91,11 @@ limits treat the supplied saturation pressure as fixed.
      - #units_temperature
      - _units_temperature
 
-Sample files are available in the repository's
-`input-files directory <https://github.com/Chung-Research-Group/AIM/tree/main/input-files>`_.
+You can open any CSV file in
+`examples/isotherm-data <https://github.com/Chung-Research-Group/AIM/tree/main/examples/isotherm-data>`_
+in IsoFit. For HeatFit, choose files for the same gas and adsorbent at
+different temperatures.
+
 To prepare your own file, copy an example with the same format. Replace
 the measurements and update the units and temperature to match your data.
 

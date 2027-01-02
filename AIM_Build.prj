@@ -75,9 +75,9 @@
       <file>${PROJECT_ROOT}\src\Main_app.mlapp</file>
     </fileset.main>
     <fileset.resources>
-      <file>${PROJECT_ROOT}\input-files\CO2_MOF-801_273.csv</file>
-      <file>${PROJECT_ROOT}\input-files\CO2_MOF-801_298.csv</file>
-      <file>${PROJECT_ROOT}\input-files\CO2_MOF-801_323.csv</file>
+      <file>${PROJECT_ROOT}\examples\isotherm-data\CO2_MOF-801_273.csv</file>
+      <file>${PROJECT_ROOT}\examples\isotherm-data\CO2_MOF-801_298.csv</file>
+      <file>${PROJECT_ROOT}\examples\isotherm-data\CO2_MOF-801_323.csv</file>
       <file>${PROJECT_ROOT}\manuscript_data\Section-8.2-BreakLab Isothermal Case Study\BreakLab Breaktrhough Simulation\CO2_CH4_He_BreakLabSimConfig.json</file>
       <file>${PROJECT_ROOT}\manuscript_data\Section-8.2-BreakLab Isothermal Case Study\IsoFit Isotherm Fitting\CH4.bliso</file>
       <file>${PROJECT_ROOT}\manuscript_data\Section-8.2-BreakLab Isothermal Case Study\IsoFit Isotherm Fitting\CO2.bliso</file>
