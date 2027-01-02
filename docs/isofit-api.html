@@ -455,13 +455,18 @@ below were tested in MATLAB R2025b. The standalone installer includes the
 desktop app only.</p>
 <section id="compare-two-isotherms">
 <h2>Compare two isotherms<a class="headerlink" href="#compare-two-isotherms" title="Link to this heading">#</a></h2>
-<p>In MATLAB, open the AIM folder that contains <code class="docutils literal notranslate"><span class="pre">src</span></code>. The
-<a class="reference download internal" download="" href="_downloads/4936e116f6997ea85b5bffaeb9d889cc/isofit-example.json"><span class="xref download myst">example case</span></a> fits SS-Langmuir and Toth to
-<a class="reference download internal" download="" href="_downloads/25e81c2b2c029daf1241efc2447b3dc6/CO2_MOF-801_298.csv"><span class="xref download myst">35 measurements of CO₂ uptake on MOF-801</span></a>
+<p>The <a class="reference download internal" download="" href="_downloads/c0ba01f1ea67812febd73f8ca0b7e4b7/isofit-example.json"><span class="xref download myst">example case</span></a> fits SS-Langmuir and Toth to
+<a class="reference download internal" download="" href="_downloads/1d9d4c4dfe8265f9d09f0a3455579268/CO2_MOF-801_298.csv"><span class="xref download myst">35 measurements of CO₂ uptake on MOF-801</span></a>
 at 298 K. Both fits use the trust-region-reflective algorithm and give
 every measurement the same weight.</p>
-<div class="highlight-matlab notranslate"><div class="highlight"><pre><span></span><span class="nb">addpath</span><span class="p">(</span><span class="s">'src'</span><span class="p">)</span>
-<span class="n">file</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">'isofit-example.json'</span><span class="p">;</span>
+<p>In MATLAB, start in the AIM folder that contains <code class="docutils literal notranslate"><span class="pre">src</span></code>. Add the source
+folder to the path, then open the folder with the example cases.</p>
+<div class="highlight-matlab notranslate"><div class="highlight"><pre><span></span><span class="nb">addpath</span><span class="p">(</span><span class="nb">fullfile</span><span class="p">(</span><span class="nb">pwd</span><span class="p">,</span><span class="s">'src'</span><span class="p">))</span>
+<span class="nb">cd</span><span class="p">(</span><span class="nb">fullfile</span><span class="p">(</span><span class="s">'examples'</span><span class="p">,</span><span class="s">'api'</span><span class="p">))</span>
+</pre></div>
+</div>
+<p>Keep <code class="docutils literal notranslate"><span class="pre">examples/api</span></code> as the current folder while you try the example.</p>
+<div class="highlight-matlab notranslate"><div class="highlight"><pre><span></span><span class="n">file</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">'isofit-example.json'</span><span class="p">;</span>
 <span class="n">review</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">aim</span><span class="p">.</span><span class="n">validate_case</span><span class="p">(</span><span class="n">file</span><span class="p">);</span>
 <span class="k">if</span><span class="w"> </span><span class="o">~</span><span class="n">review</span><span class="p">.</span><span class="n">valid</span>
 <span class="w">    </span><span class="nb">disp</span><span class="p">(</span><span class="n">review</span><span class="p">.</span><span class="n">issues</span><span class="p">)</span>
@@ -499,7 +504,8 @@ It hasn’t fitted a model or written any files.</p>
 <p>Passing <code class="docutils literal notranslate"><span class="pre">review.review_id</span></code> lets AIM check that the case still matches
 the one you reviewed. Validate again if you change a measurement, model,
 setting or study folder. To validate and run in one step, call
-<code class="docutils literal notranslate"><span class="pre">aim.run_case(file)</span></code>. Each run has its own folder.</p>
+<code class="docutils literal notranslate"><span class="pre">aim.run_case(file)</span></code>. Each example run has its own folder under
+<code class="docutils literal notranslate"><span class="pre">examples/api/aim-runs/</span></code>.</p>
 <p>If you only need the summary, you can omit the second output, <code class="docutils literal notranslate"><span class="pre">fits</span></code>.
 For each successful model, <code class="docutils literal notranslate"><span class="pre">fits{k}</span></code> contains <code class="docutils literal notranslate"><span class="pre">fitted_params</span></code>, <code class="docutils literal notranslate"><span class="pre">predicted</span></code>,
 <code class="docutils literal notranslate"><span class="pre">residuals</span></code>, <code class="docutils literal notranslate"><span class="pre">covariance</span></code>, <code class="docutils literal notranslate"><span class="pre">CI_lower</span></code> and <code class="docutils literal notranslate"><span class="pre">CI_upper</span></code>. If that model failed,
@@ -543,7 +549,7 @@ regression test allows an absolute RMSE difference of <code class="docutils lite
 </section>
 <section id="prepare-your-own-study">
 <h2>Prepare your own study<a class="headerlink" href="#prepare-your-own-study" title="Link to this heading">#</a></h2>
-<p>Save the JSON case in your study folder. If your measurements are in
+<p>Save your JSON case in a separate study folder. If your measurements are in
 a subfolder named <code class="docutils literal notranslate"><span class="pre">input-files</span></code>, for example, set <code class="docutils literal notranslate"><span class="pre">data.file</span></code> to a path
 such as <code class="docutils literal notranslate"><span class="pre">input-files/CO2_MOF-801_298.csv</span></code>. If you pass a MATLAB structure
 instead, MATLAB’s current folder becomes the study folder.</p>
@@ -651,7 +657,8 @@ P₀ before fitting. Correct any conflicting or invalid values first.</p>
 <section id="change-an-initial-guess-or-bound">
 <h3>Change an initial guess or bound<a class="headerlink" href="#change-an-initial-guess-or-bound" title="Link to this heading">#</a></h3>
 <p>The example below changes the guess and bounds for the SS-Langmuir
-affinity parameter <code class="docutils literal notranslate"><span class="pre">b</span></code>. Run it from the AIM folder. Look in
+affinity parameter <code class="docutils literal notranslate"><span class="pre">b</span></code>. Run it from <code class="docutils literal notranslate"><span class="pre">examples/api</span></code> so MATLAB can find
+the measurements listed in the structure. Look in
 <code class="docutils literal notranslate"><span class="pre">review.resolved.candidates</span></code> for parameter names, units and defaults.
 Group all changes to a parameter in one entry and keep the guess
 within the bounds.</p>
@@ -757,7 +764,7 @@ model makes physical sense over that range.</p>
 <p>Open a terminal in the AIM folder and run the command below on Windows.
 MATLAB writes the result to the job log as JSON. An invalid, partial
 or failed run returns a nonzero exit code. On Linux, omit <code class="docutils literal notranslate"><span class="pre">-wait</span></code>.</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>matlab -wait -batch "addpath('src'); r = aim.run_case('isofit-example.json'); disp(jsonencode(r)); assert(strcmp(r.status,'completed'))"
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>matlab -wait -batch "addpath('src'); r = aim.run_case(fullfile('examples','api','isofit-example.json')); disp(jsonencode(r)); assert(strcmp(r.status,'completed'))"
 </pre></div>
 </div>
 </section>

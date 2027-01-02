@@ -11,7 +11,7 @@
         "schema_version": 1,
         "module": "IsoFit",
         "data": {
-          "file": "manuscript_data/Section-8.2-BreakLab Isothermal Case Study/IsoFit Isotherm Fitting/CALF_20_methane_298K.csv",
+          "file": "input-files/CALF_20_methane_298K.csv",
           "columns": "P,q,error",
           "pressure_basis": "absolute",
           "pressure_unit": "Pa",
@@ -38,9 +38,9 @@
         "method": "Clausius-Clapeyron",
         "data": {
           "files": [
-            "manuscript_data/Section-8.3-Heatfit Case Study/CALF_20_CO2_273K.csv",
-            "manuscript_data/Section-8.3-Heatfit Case Study/CALF_20_CO2_298K.csv",
-            "manuscript_data/Section-8.3-Heatfit Case Study/CALF_20_CO2_323K.csv"
+            "input-files/CALF_20_CO2_273K.csv",
+            "input-files/CALF_20_CO2_298K.csv",
+            "input-files/CALF_20_CO2_323K.csv"
           ],
           "columns": "P,q,error",
           "pressure_basis": "absolute",
@@ -75,7 +75,7 @@
   },
   "breakthrough": {
     "data": {
-      "file": "manuscript_data/Section-8.2-BreakLab Isothermal Case Study/BreakLab Breaktrhough Simulation/CO2_CH4_He_BreakLabSimConfig.json"
+      "file": "input-files/CO2_CH4_He_BreakLabSimConfig.json"
     },
     "duration_s": 3,
     "feed_temperature_K": 298

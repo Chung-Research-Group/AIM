@@ -44,11 +44,13 @@ requested and identify which step is waiting for which input.
 
 ## Choose the case
 
-Start with the example in the module guide or the matching JSON in AIM.
+Start with the module guide or the matching JSON in `examples/api/`.
+To run a supplied example elsewhere, copy its JSON file and the adjacent
+`input-files/` folder into the same study folder.
 Check field names and allowed values in `tutorial/<module>-case.schema.json`
 using the lowercase module name. Both HeatFit methods use the HeatFit schema.
 
-| Requested calculation | Module guide | Example in the checkout |
+| Requested calculation | Module guide | File in `examples/api/` |
 |---|---|---|
 | Fit one isotherm | [IsoFit](isofit.md) | `isofit-example.json` |
 | Estimate heat from multiple temperatures | [HeatFit](modules.md#heatfit) | `heatfit-example.json` or `virial-example.json` |

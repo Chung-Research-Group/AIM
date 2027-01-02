@@ -7,9 +7,9 @@ after evaluating the fits. If model choice depends on results, first fit
 the candidates with explicit `data.component` and `data.adsorbent` labels.
 Inspect the fits, then reuse their run IDs with the chosen models.
 
-Read `tutorial/workflow.md` and `workflow-example.json` in a trusted AIM
-checkout. They describe CALF-20 at 298 K. Do not substitute those material,
-feed or bed settings for another experiment.
+Read `tutorial/workflow.md` and `examples/api/workflow-example.json` in a
+trusted AIM checkout. They describe CALF-20 at 298 K. Do not substitute
+those material, feed or bed settings for another experiment.
 
 1. Set `adsorbent` once. For each entry in `components` give `name`,
    `selected_model` and either `fit` (an embedded IsoFit or

@@ -23,8 +23,8 @@ and follow the links for your module.
 
 .. dropdown:: What if my agent can't find the skill or run MATLAB?
 
-   * **Skill missing.** Check that the folder contains ``src`` and
-     ``isofit-example.json``. The ``.agents`` folder may be hidden.
+   * **Skill missing.** Check that you opened the AIM folder containing
+     ``src`` and ``examples/api/``. The ``.agents`` folder may be hidden.
      Ask the agent to open the path above and name the file it read.
    * **Files only.** The agent can prepare a case and give you the
      :doc:`MATLAB commands <isofit-api>`. Ask it to mark any checks
@@ -67,14 +67,15 @@ Can you use that model with Extended Langmuir in MixPred?
 .. code-block:: text
    :class: aim-prompt
 
-   Use the AIM skill to validate ./isofit-example.json for CO₂ on
-   MOF-801 at 298 K. Show me the source file, units, number of
+   Use the AIM skill to validate examples/api/isofit-example.json
+   for CO₂ on MOF-801 at 298 K. Show me the source file, units, number of
    measurements, models and warnings. Stop before fitting.
    If you cannot run MATLAB, tell me what remains unchecked.
 
-AIM should find **35 measurements** in ``input-files/CO2_MOF-801_298.csv``.
-Pressure is absolute in Pa and uptake is in mol/kg. Both SS-Langmuir
-and Toth should use uniform weights.
+AIM should find **35 measurements** in
+``examples/api/input-files/CO2_MOF-801_298.csv``. Pressure is absolute in
+Pa and uptake is in mol/kg. Both SS-Langmuir and Toth should use uniform
+weights.
 
 Ask for the **review ID** returned by :ref:`aim.validate_case <api-validate>`.
 If validation fails, correct the reported input and repeat this step.
@@ -124,7 +125,8 @@ feed fractions and a pressure range.
    overestimate uptake? Show me the rows from both residual files.
    Do not run the fit again.
 
-The **run ID** and study folder let the agent reopen the
+The **run ID** and study folder (``examples/api/`` for this example)
+let the agent reopen the
 :doc:`saved results <saved-results>` with
 :ref:`aim.get_result <api-get-result>`. Check the ``residual`` column
 in ``SS-Langmuir_residuals.csv`` and ``Toth_residuals.csv``. At that
@@ -153,9 +155,9 @@ use the :ref:`supplied cases <case-examples>`.
       .. code-block:: text
          :class: aim-prompt
 
-         Use the AIM skill to run heatfit-example.json. Report the
-         signed heat of adsorption, its uncertainty and any failed
-         solver trials. What does the sign mean?
+         Use the AIM skill to run examples/api/heatfit-example.json.
+         Report the signed heat of adsorption, its uncertainty and
+         any failed solver trials. What does the sign mean?
 
       Check the individual trials even if the fit completes. In the
       R2025b example one trial reached the solver limit and two converged.
@@ -165,8 +167,8 @@ use the :ref:`supplied cases <case-examples>`.
       .. code-block:: text
          :class: aim-prompt
 
-         Run mixpred-example.json with the AIM skill. Which IAST
-         pressures fall outside the measured range for each gas?
+         Run examples/api/mixpred-example.json with the AIM skill.
+         Which IAST pressures fall outside the measured range for each gas?
          Show me the coverage report.
 
       Check each gas separately. IAST can require pure-component
@@ -177,9 +179,9 @@ use the :ref:`supplied cases <case-examples>`.
       .. code-block:: text
          :class: aim-prompt
 
-         Use the AIM skill to run breaklab-example.json. Compare the
-         final recorded time with the requested duration and show
-         me the outlet data. Did either gas break through?
+         Use the AIM skill to run examples/api/breaklab-example.json.
+         Compare the final recorded time with the requested duration
+         and show me the outlet data. Did either gas break through?
 
       The three-second example checks that the simulation runs.
       A longer run may be needed to observe breakthrough.
@@ -189,9 +191,9 @@ use the :ref:`supplied cases <case-examples>`.
       .. code-block:: text
          :class: aim-prompt
 
-         Review workflow-example.json with the AIM skill. Which fit
-         will each gas use in MixPred and BreakLab? Wait for my
-         approval before running the study.
+         Review examples/api/workflow-example.json with the AIM skill.
+         Which fit will each gas use in MixPred and BreakLab?
+         Wait for my approval before running the study.
 
       The :doc:`CALF-20 workflow <workflow>` shows how to reuse
       saved fits at a different set of pressures. Keep the run ID,

@@ -442,7 +442,7 @@
 
   <section class="tex2jax_ignore mathjax_ignore" id="connect-pure-component-fits-to-mixpred-and-breaklab">
 <h1>Connect pure-component fits to MixPred and BreakLab<a class="headerlink" href="#connect-pure-component-fits-to-mixpred-and-breaklab" title="Link to this heading">#</a></h1>
-<p>The <a class="reference download internal" download="" href="_downloads/7b7e73597fd9cd92dc22e03fb9babcc1/workflow-example.json"><span class="xref download myst">CALF-20 example</span></a> uses the same pair of
+<p>The <a class="reference download internal" download="" href="_downloads/52819488be6dfd169c8591938b2de18c/workflow-example.json"><span class="xref download myst">CALF-20 example</span></a> uses the same pair of
 isotherms to predict mixture uptake and simulate a fixed bed. IsoFit
 fits the methane data at 298 K. HeatFit uses the CO₂ measurements at
 three temperatures. MixPred and BreakLab then use the model you selected
@@ -455,12 +455,17 @@ its own run ID. You can use those IDs to look up a fit or try a different
 pressure grid without fitting the isotherms again.</p>
 <section id="review-the-study">
 <h2>Review the study<a class="headerlink" href="#review-the-study" title="Link to this heading">#</a></h2>
-<p>Open the AIM folder in MATLAB. You’ll need the source files and
-Optimization Toolbox. The example was tested on Windows with MATLAB
-R2025b. If you later work in a separate study folder, add only AIM’s
-<code class="docutils literal notranslate"><span class="pre">src</span></code> folder to the MATLAB path.</p>
-<div class="highlight-matlab notranslate"><div class="highlight"><pre><span></span><span class="nb">addpath</span><span class="p">(</span><span class="s">'src'</span><span class="p">)</span>
-<span class="n">info</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">aim</span><span class="p">.</span><span class="n">capabilities</span><span class="p">();</span>
+<p>You’ll need the AIM source files and Optimization Toolbox. The example
+was tested on Windows with MATLAB R2025b. Start in the AIM folder that
+contains <code class="docutils literal notranslate"><span class="pre">src</span></code> and run these commands once.</p>
+<div class="highlight-matlab notranslate"><div class="highlight"><pre><span></span><span class="nb">addpath</span><span class="p">(</span><span class="nb">fullfile</span><span class="p">(</span><span class="nb">pwd</span><span class="p">,</span><span class="s">'src'</span><span class="p">))</span>
+<span class="nb">cd</span><span class="p">(</span><span class="nb">fullfile</span><span class="p">(</span><span class="s">'examples'</span><span class="p">,</span><span class="s">'api'</span><span class="p">))</span>
+</pre></div>
+</div>
+<p>Keep <code class="docutils literal notranslate"><span class="pre">examples/api</span></code> as the current folder throughout the example.
+The workflow reads its measurements and bed configuration from
+<code class="docutils literal notranslate"><span class="pre">input-files/</span></code> and saves each run under <code class="docutils literal notranslate"><span class="pre">aim-runs/</span></code>.</p>
+<div class="highlight-matlab notranslate"><div class="highlight"><pre><span></span><span class="n">info</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">aim</span><span class="p">.</span><span class="n">capabilities</span><span class="p">();</span>
 <span class="nb">disp</span><span class="p">(</span><span class="n">info</span><span class="p">.</span><span class="n">fitting_available</span><span class="p">)</span>
 <span class="n">file</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">'workflow-example.json'</span><span class="p">;</span>
 <span class="n">review</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">aim</span><span class="p">.</span><span class="n">validate_case</span><span class="p">(</span><span class="n">file</span><span class="p">);</span>
@@ -605,8 +610,9 @@ breakthrough simulation and may fall outside those ranges.</p>
 <section id="reuse-the-fits">
 <h2>Reuse the fits<a class="headerlink" href="#reuse-the-fits" title="Link to this heading">#</a></h2>
 <p>Suppose you want the same mixture prediction at 120 pressures instead
-of 60. Stay in the original study folder and replace each <code class="docutils literal notranslate"><span class="pre">fit</span></code> with
-the run ID of that gas’s fit. This example also leaves out BreakLab.
+of 60. Replace each <code class="docutils literal notranslate"><span class="pre">fit</span></code> with the run ID of that gas’s fit. The new
+case is a MATLAB structure, so AIM looks for the saved fits in the
+current folder (<code class="docutils literal notranslate"><span class="pre">examples/api</span></code> here). This example also leaves out BreakLab.
 The check for <code class="docutils literal notranslate"><span class="pre">solver_starts==0</span></code> confirms that AIM won’t repeat either fit.</p>
 <div class="highlight-matlab notranslate"><div class="highlight"><pre><span></span><span class="n">next</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nb">jsondecode</span><span class="p">(</span><span class="nb">fileread</span><span class="p">(</span><span class="n">file</span><span class="p">));</span>
 <span class="n">next</span><span class="p">.</span><span class="n">components</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nb">rmfield</span><span class="p">(</span><span class="n">next</span><span class="p">.</span><span class="n">components</span><span class="p">,</span><span class="s">'fit'</span><span class="p">);</span>
@@ -634,7 +640,8 @@ after checking it, validate it again before running it.</p>
 </section>
 <section id="prepare-a-different-workflow">
 <h2>Prepare a different workflow<a class="headerlink" href="#prepare-a-different-workflow" title="Link to this heading">#</a></h2>
-<p>Keep the <a class="reference download internal" download="" href="_downloads/682fa084c3c7463e03ae0638f9eacf06/workflow-case.schema.json"><span class="xref download myst">version 1 workflow schema</span></a> in the
+<p>Put your own workflow and its inputs in a separate study folder.
+Keep the <a class="reference download internal" download="" href="_downloads/682fa084c3c7463e03ae0638f9eacf06/workflow-case.schema.json"><span class="xref download myst">version 1 workflow schema</span></a> in the
 same folder as the four module schemas. MATLAB also checks that the data
 and settings in the files agree.</p>
 <ol class="arabic">

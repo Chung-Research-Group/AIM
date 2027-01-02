@@ -8,7 +8,9 @@
   [HeatFit, MixPred and BreakLab guide](tutorial/module-cases.md).
   All four modules and [connected workflows](tutorial/workflow.md) use
   `aim.validate_case` and `aim.run_case`. Reopen a run with `aim.get_result`.
-  Their version 1 JSON schemas and examples are linked from the guides.
+  The six [example cases](tutorial/READme.md) are in `examples/api/`.
+  Keep their `input-files/` folder beside the JSON files when copying
+  them. The version 1 schemas are in `tutorial/`.
 - For a source change, start at the repository root in MATLAB with
   `addpath('src')`. Use `Main_app` for the launcher. The programmatic
   workspaces are `IsoFitPreview`, `HeatFitPreview`, `MixPredPreview` and
@@ -17,8 +19,8 @@
   to the MATLAB path. The folders under `src/+aim` are package namespaces
   and `private` holds implementation details.
 - Keep studies and generated `aim-runs/` results separate from source
-  changes. The repository's example inputs live in `input-files/` and
-  `manuscript_data/`.
+  changes. The desktop examples use the original files in
+  `input-files/` and `manuscript_data/`.
 
 ## Working on the MATLAB API
 

@@ -488,9 +488,9 @@ my-study/
 </pre></div>
 </div>
 <p>To follow the example exactly, save the
-<a class="reference download internal" download="" href="_downloads/25e81c2b2c029daf1241efc2447b3dc6/CO2_MOF-801_298.csv"><code class="xref download docutils literal notranslate"><span class="pre">CO₂</span> <span class="pre">measurements</span></code></a>
+<a class="reference download internal" download="" href="_downloads/1d9d4c4dfe8265f9d09f0a3455579268/CO2_MOF-801_298.csv"><code class="xref download docutils literal notranslate"><span class="pre">CO₂</span> <span class="pre">measurements</span></code></a>
 in <code class="docutils literal notranslate"><span class="pre">input-files</span></code> and the
-<a class="reference download internal" download="" href="_downloads/4936e116f6997ea85b5bffaeb9d889cc/isofit-example.json"><code class="xref download docutils literal notranslate"><span class="pre">IsoFit</span> <span class="pre">template</span></code></a> in <code class="docutils literal notranslate"><span class="pre">my-study</span></code>.
+<a class="reference download internal" download="" href="_downloads/c0ba01f1ea67812febd73f8ca0b7e4b7/isofit-example.json"><code class="xref download docutils literal notranslate"><span class="pre">IsoFit</span> <span class="pre">template</span></code></a> in <code class="docutils literal notranslate"><span class="pre">my-study</span></code>.
 With your own data you can use any filename. Update <code class="docutils literal notranslate"><span class="pre">data.file</span></code> in
 the template to match.</p>
 <p>The JSON file’s folder is the study folder. You can give MATLAB the full
@@ -658,8 +658,8 @@ parameter files or bed configuration that the case refers to.</p>
 <input checked="checked" id="sd-tab-item-0" name="sd-tab-set-0" type="radio">
 <label class="sd-tab-label" for="sd-tab-item-0">
 HeatFit</label><div class="sd-tab-content docutils">
-<p>Download the <a class="reference download internal" download="" href="_downloads/b9613c0dccd9d9f6ca4093637cffac1f/heatfit-example.json"><code class="xref download docutils literal notranslate"><span class="pre">Clausius–Clapeyron</span> <span class="pre">case</span></code></a>
-or the <a class="reference download internal" download="" href="_downloads/457fda7506ab1d6afb880c84007cad1f/virial-example.json"><code class="xref download docutils literal notranslate"><span class="pre">Virial</span> <span class="pre">case</span></code></a>.</p>
+<p>Download the <a class="reference download internal" download="" href="_downloads/26a2070e210ec868a8f48af6f5a88e29/heatfit-example.json"><code class="xref download docutils literal notranslate"><span class="pre">Clausius–Clapeyron</span> <span class="pre">case</span></code></a>
+or the <a class="reference download internal" download="" href="_downloads/b210fec6c0ac4b527ddcde04356cac0a/virial-example.json"><code class="xref download docutils literal notranslate"><span class="pre">Virial</span> <span class="pre">case</span></code></a>.</p>
 <p>Use one file per temperature, at least two distinct temperatures,
 absolute pressure and common units. If the files omit temperature,
 list <code class="docutils literal notranslate"><span class="pre">data.temperatures_K</span></code> in the same order as <code class="docutils literal notranslate"><span class="pre">data.files</span></code>.</p>
@@ -671,7 +671,7 @@ Virial defaults to seven a coefficients and three b coefficients.</p>
 <input id="sd-tab-item-1" name="sd-tab-set-0" type="radio">
 <label class="sd-tab-label" for="sd-tab-item-1">
 MixPred</label><div class="sd-tab-content docutils">
-<p>Download the <a class="reference download internal" download="" href="_downloads/3f3910d4a46120af97a805c6d5201b9d/mixpred-example.json"><code class="xref download docutils literal notranslate"><span class="pre">MixPred</span> <span class="pre">case</span></code></a>.</p>
+<p>Download the <a class="reference download internal" download="" href="_downloads/da6306d655fea683965aa39651198445/mixpred-example.json"><code class="xref download docutils literal notranslate"><span class="pre">MixPred</span> <span class="pre">case</span></code></a>.</p>
 <p>Choose <code class="docutils literal notranslate"><span class="pre">IAST</span></code> or <code class="docutils literal notranslate"><span class="pre">EDSL</span></code>. Give the pressure range in Pa. If you
 omit point count or spacing, check the <a class="reference internal" href="api-reference.html"><span class="doc">grid defaults</span></a>
 in the review. Use at least two gases on the same adsorbent
@@ -683,7 +683,7 @@ coefficients. By default the feed fractions must sum to one.</p>
 <input id="sd-tab-item-2" name="sd-tab-set-0" type="radio">
 <label class="sd-tab-label" for="sd-tab-item-2">
 BreakLab</label><div class="sd-tab-content docutils">
-<p>Download the <a class="reference download internal" download="" href="_downloads/816cd0cae37121ddf327389998648bed/breaklab-example.json"><code class="xref download docutils literal notranslate"><span class="pre">BreakLab</span> <span class="pre">case</span></code></a>.</p>
+<p>Download the <a class="reference download internal" download="" href="_downloads/24ab7704e2344fafeee9d00b3967d513/breaklab-example.json"><code class="xref download docutils literal notranslate"><span class="pre">BreakLab</span> <span class="pre">case</span></code></a>.</p>
 <p>Use <strong>Save JSON</strong> in <a class="reference internal" href="breaklab.html"><span class="doc">BreakLab</span></a> to create a separate bed
 configuration called <code class="docutils literal notranslate"><span class="pre">bed.json</span></code>. Put it beside your API case.
 The following complete case uses the temperature and duration
@@ -701,7 +701,7 @@ run, add <code class="docutils literal notranslate"><span class="pre">duration_s
 <input id="sd-tab-item-3" name="sd-tab-set-0" type="radio">
 <label class="sd-tab-label" for="sd-tab-item-3">
 Connected workflow</label><div class="sd-tab-content docutils">
-<p>Download the <a class="reference download internal" download="" href="_downloads/7b7e73597fd9cd92dc22e03fb9babcc1/workflow-example.json"><code class="xref download docutils literal notranslate"><span class="pre">workflow</span> <span class="pre">case</span></code></a>.</p>
+<p>Download the <a class="reference download internal" download="" href="_downloads/52819488be6dfd169c8591938b2de18c/workflow-example.json"><code class="xref download docutils literal notranslate"><span class="pre">workflow</span> <span class="pre">case</span></code></a>.</p>
 <p>Name one adsorbent and each gas. Select a compatible model and
 supply a new fit or a saved fit ID for each component. Include
 <code class="docutils literal notranslate"><span class="pre">mixture</span></code>, <code class="docutils literal notranslate"><span class="pre">breakthrough</span></code> or both. Supply feed fractions for

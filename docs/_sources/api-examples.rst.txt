@@ -3,10 +3,13 @@
 Examples and downloads
 ======================
 
-All six cases come with the :ref:`AIM source files <run-from-source>`.
-Keep the JSON files in the AIM folder beside ``src`` so the file paths
-in each case still point to the supplied data. To use your own
-measurements, follow :doc:`prepare-case`.
+The :ref:`AIM source files <run-from-source>` include six cases in
+``examples/api/``. Each JSON file reads measurements, isotherm parameters
+or a bed configuration from the ``input-files/`` folder beside it.
+
+To run the examples elsewhere, copy the whole ``examples/api/`` folder.
+The individual downloads below contain only the JSON settings. You can
+use them as :doc:`templates for your own data <prepare-case>`.
 
 .. Keep links to the original six-case table working.
 
@@ -28,7 +31,7 @@ The checks below use the results from MATLAB R2025b on Windows.
       Compare your results with :doc:`the two fits <isofit-api>`.
 
       +++
-      :download:`isofit-example.json <../../isofit-example.json>`
+      :download:`isofit-example.json <../../examples/api/isofit-example.json>`
 
    .. grid-item-card:: HeatFit · Clausius–Clapeyron
 
@@ -36,7 +39,7 @@ The checks below use the results from MATLAB R2025b on Windows.
       ΔH was −25.77 kJ/mol. Check the solver trials for warnings.
 
       +++
-      :download:`heatfit-example.json <../../heatfit-example.json>`
+      :download:`heatfit-example.json <../../examples/api/heatfit-example.json>`
 
    .. grid-item-card:: HeatFit · Virial
 
@@ -44,7 +47,7 @@ The checks below use the results from MATLAB R2025b on Windows.
       coefficients, ΔH at zero uptake was −27.31 kJ/mol.
 
       +++
-      :download:`virial-example.json <../../virial-example.json>`
+      :download:`virial-example.json <../../examples/api/virial-example.json>`
 
    .. grid-item-card:: MixPred
 
@@ -52,7 +55,7 @@ The checks below use the results from MATLAB R2025b on Windows.
       CH₄ and CO₂ mixture, six pressures fell outside its measured range.
 
       +++
-      :download:`mixpred-example.json <../../mixpred-example.json>`
+      :download:`mixpred-example.json <../../examples/api/mixpred-example.json>`
 
    .. grid-item-card:: BreakLab
 
@@ -60,7 +63,7 @@ The checks below use the results from MATLAB R2025b on Windows.
       reaches 3. The desktop walkthrough uses 1,500 seconds.
 
       +++
-      :download:`breaklab-example.json <../../breaklab-example.json>`
+      :download:`breaklab-example.json <../../examples/api/breaklab-example.json>`
 
    .. grid-item-card:: Connected workflow
 
@@ -68,7 +71,7 @@ The checks below use the results from MATLAB R2025b on Windows.
       used 32 solver starts. Reusing both fits required no new starts.
 
       +++
-      :download:`workflow-example.json <../../workflow-example.json>`
+      :download:`workflow-example.json <../../examples/api/workflow-example.json>`
 
 The two cases that use BreakLab run for three seconds to check the
 inputs. Extend the simulation to estimate breakthrough times.
@@ -81,11 +84,13 @@ Run a case
 ----------
 
 After :ref:`setting up MATLAB <api-requirements>`, run these commands
-from the AIM folder. Change ``file`` to any of the filenames above.
+from the AIM folder. Replace ``mixpred-example.json`` with any filename
+above. If you copied the examples elsewhere, set ``study`` to that folder.
 
 .. code-block:: matlab
 
-   file = 'mixpred-example.json';
+   study = fullfile(pwd,'examples','api');
+   file = fullfile(study,'mixpred-example.json');
    review = aim.validate_case(file);
    disp(review.issues)
    disp(review.warnings)
@@ -109,9 +114,17 @@ are correct, run the following block.
 
 .. _reopen-the-result:
 
-Check the :ref:`run status <api-status>` and keep the run ID.
-Use :ref:`aim.get_result <api-get-result>` to reopen the
-:doc:`saved results <saved-results>` later.
+Check the :ref:`run status <api-status>` and keep the run ID. AIM saves
+the example results in ``examples/api/aim-runs/``. To reopen a run, pass
+the folder containing the JSON file to :ref:`aim.get_result <api-get-result>`.
+
+.. code-block:: matlab
+
+   saved = aim.get_result(result.run_id,study);
+
+If you ran an earlier example from the AIM root, use that folder as
+``study`` to reopen its :doc:`saved results <saved-results>`.
+
 For help interpreting the results, see :doc:`IsoFit <isofit-api>`,
 :doc:`HeatFit, MixPred and BreakLab <module-cases>` or the
 :doc:`CALF-20 workflow <workflow>`.
@@ -125,13 +138,13 @@ Use these two downloads together if you want to keep the study outside
 the AIM folder. Save them side by side in a new folder.
 
 * :download:`Portable IsoFit case <../../.agents/skills/aim-adsorption/examples/isofit-example.json>`
-* :download:`CO2_MOF-801_298.csv <../../input-files/CO2_MOF-801_298.csv>`
+* :download:`CO2_MOF-801_298.csv <../../examples/api/input-files/CO2_MOF-801_298.csv>`
 
 Both case files are named ``isofit-example.json``. The portable copy
-reads units and temperature from the CSV beside it. The version in the
-AIM folder expects ``input-files/CO2_MOF-801_298.csv``. Use the full path to
-the portable JSON file for ``file`` in the commands above. AIM saves the
-results in that study folder.
+reads units and temperature from the CSV beside it. The version in
+``examples/api/`` expects ``input-files/CO2_MOF-801_298.csv``. For the
+portable copy, set ``study`` to your new folder and use
+``file = fullfile(study,'isofit-example.json');`` in the commands above.
 
 Version 1 case schemas
 ----------------------

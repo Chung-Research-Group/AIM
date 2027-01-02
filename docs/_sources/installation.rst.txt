@@ -36,7 +36,7 @@ Set up the source folder
    cd AIM
 
 In MATLAB, set **Current Folder** to the AIM folder that contains
-``src`` and ``isofit-example.json``. Run this command once per session.
+``src`` and ``examples``. Run this command once per session.
 
 .. code-block:: matlab
 

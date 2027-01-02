@@ -1,6 +1,6 @@
 # Connect pure-component fits to MixPred and BreakLab
 
-The [CALF-20 example](../workflow-example.json) uses the same pair of
+The [CALF-20 example](../examples/api/workflow-example.json) uses the same pair of
 isotherms to predict mixture uptake and simulate a fixed bed. IsoFit
 fits the methane data at 298 K. HeatFit uses the CO₂ measurements at
 three temperatures. MixPred and BreakLab then use the model you selected
@@ -16,13 +16,20 @@ pressure grid without fitting the isotherms again.
 
 ## Review the study
 
-Open the AIM folder in MATLAB. You'll need the source files and
-Optimization Toolbox. The example was tested on Windows with MATLAB
-R2025b. If you later work in a separate study folder, add only AIM's
-`src` folder to the MATLAB path.
+You'll need the AIM source files and Optimization Toolbox. The example
+was tested on Windows with MATLAB R2025b. Start in the AIM folder that
+contains `src` and run these commands once.
 
 ```matlab
-addpath('src')
+addpath(fullfile(pwd,'src'))
+cd(fullfile('examples','api'))
+```
+
+Keep `examples/api` as the current folder throughout the example.
+The workflow reads its measurements and bed configuration from
+`input-files/` and saves each run under `aim-runs/`.
+
+```matlab
 info = aim.capabilities();
 disp(info.fitting_available)
 file = 'workflow-example.json';
@@ -126,8 +133,9 @@ breakthrough simulation and may fall outside those ranges.
 ## Reuse the fits
 
 Suppose you want the same mixture prediction at 120 pressures instead
-of 60. Stay in the original study folder and replace each `fit` with
-the run ID of that gas's fit. This example also leaves out BreakLab.
+of 60. Replace each `fit` with the run ID of that gas's fit. The new
+case is a MATLAB structure, so AIM looks for the saved fits in the
+current folder (`examples/api` here). This example also leaves out BreakLab.
 The check for `solver_starts==0` confirms that AIM won't repeat either fit.
 
 ```matlab
@@ -158,6 +166,7 @@ after checking it, validate it again before running it.
 
 ## Prepare a different workflow
 
+Put your own workflow and its inputs in a separate study folder.
 Keep the [version 1 workflow schema](./workflow-case.schema.json) in the
 same folder as the four module schemas. MATLAB also checks that the data
 and settings in the files agree.

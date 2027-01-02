@@ -459,19 +459,19 @@ To use fitted isotherms in MixPred and BreakLab, follow the
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p><a class="reference download internal" download="" href="_downloads/b9613c0dccd9d9f6ca4093637cffac1f/heatfit-example.json"><span class="xref download myst">heatfit-example.json</span></a></p></td>
+<tr class="row-even"><td><p><a class="reference download internal" download="" href="_downloads/26a2070e210ec868a8f48af6f5a88e29/heatfit-example.json"><span class="xref download myst">heatfit-example.json</span></a></p></td>
 <td><p>Clausius–Clapeyron with a 298 K reference</p></td>
 <td><p><a class="reference download internal" download="" href="_downloads/318f4d81a83bbb9fd0b2729af579a9b9/heatfit-case.schema.json"><span class="xref download myst">HeatFit schema</span></a></p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference download internal" download="" href="_downloads/457fda7506ab1d6afb880c84007cad1f/virial-example.json"><span class="xref download myst">virial-example.json</span></a></p></td>
+<tr class="row-odd"><td><p><a class="reference download internal" download="" href="_downloads/b210fec6c0ac4b527ddcde04356cac0a/virial-example.json"><span class="xref download myst">virial-example.json</span></a></p></td>
 <td><p>Virial on the same three isotherms</p></td>
 <td><p><a class="reference download internal" download="" href="_downloads/318f4d81a83bbb9fd0b2729af579a9b9/heatfit-case.schema.json"><span class="xref download myst">HeatFit schema</span></a></p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference download internal" download="" href="_downloads/3f3910d4a46120af97a805c6d5201b9d/mixpred-example.json"><span class="xref download myst">mixpred-example.json</span></a></p></td>
+<tr class="row-even"><td><p><a class="reference download internal" download="" href="_downloads/da6306d655fea683965aa39651198445/mixpred-example.json"><span class="xref download myst">mixpred-example.json</span></a></p></td>
 <td><p>IAST for CH₄ and CO₂</p></td>
 <td><p><a class="reference download internal" download="" href="_downloads/70da61bb18f9dbc199d339927a84f812/mixpred-case.schema.json"><span class="xref download myst">MixPred schema</span></a></p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference download internal" download="" href="_downloads/816cd0cae37121ddf327389998648bed/breaklab-example.json"><span class="xref download myst">breaklab-example.json</span></a></p></td>
+<tr class="row-odd"><td><p><a class="reference download internal" download="" href="_downloads/24ab7704e2344fafeee9d00b3967d513/breaklab-example.json"><span class="xref download myst">breaklab-example.json</span></a></p></td>
 <td><p>A three-second isothermal simulation</p></td>
 <td><p><a class="reference download internal" download="" href="_downloads/d712a02481a2e5ec527e8eaa8da51cd0/breaklab-case.schema.json"><span class="xref download myst">BreakLab schema</span></a></p></td>
 </tr>
@@ -480,11 +480,15 @@ To use fitted isotherms in MixPred and BreakLab, follow the
 </div>
 <section id="review-a-case-and-run-it">
 <h2>Review a case and run it<a class="headerlink" href="#review-a-case-and-run-it" title="Link to this heading">#</a></h2>
-<p>In MATLAB, open the AIM folder that contains <code class="docutils literal notranslate"><span class="pre">src</span></code>. The script below
-checks the HeatFit example. To try another case, change <code class="docutils literal notranslate"><span class="pre">file</span></code> to one
-of the other filenames in the table.</p>
-<div class="highlight-matlab notranslate"><div class="highlight"><pre><span></span><span class="nb">addpath</span><span class="p">(</span><span class="s">'src'</span><span class="p">)</span>
-<span class="n">file</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">'heatfit-example.json'</span><span class="p">;</span>
+<p>In MATLAB, start in the AIM folder that contains <code class="docutils literal notranslate"><span class="pre">src</span></code>. Run these two
+commands once to open the examples.</p>
+<div class="highlight-matlab notranslate"><div class="highlight"><pre><span></span><span class="nb">addpath</span><span class="p">(</span><span class="nb">fullfile</span><span class="p">(</span><span class="nb">pwd</span><span class="p">,</span><span class="s">'src'</span><span class="p">))</span>
+<span class="nb">cd</span><span class="p">(</span><span class="nb">fullfile</span><span class="p">(</span><span class="s">'examples'</span><span class="p">,</span><span class="s">'api'</span><span class="p">))</span>
+</pre></div>
+</div>
+<p>The script below checks the HeatFit case. To try another case, stay
+in <code class="docutils literal notranslate"><span class="pre">examples/api</span></code> and change <code class="docutils literal notranslate"><span class="pre">file</span></code> to another filename in the table.</p>
+<div class="highlight-matlab notranslate"><div class="highlight"><pre><span></span><span class="n">file</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">'heatfit-example.json'</span><span class="p">;</span>
 <span class="n">review</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">aim</span><span class="p">.</span><span class="n">validate_case</span><span class="p">(</span><span class="n">file</span><span class="p">);</span>
 <span class="k">if</span><span class="w"> </span><span class="n">review</span><span class="p">.</span><span class="n">valid</span>
 <span class="w">    </span><span class="nb">disp</span><span class="p">(</span><span class="n">review</span><span class="p">.</span><span class="n">resolved</span><span class="p">)</span>
@@ -508,8 +512,8 @@ again. Validation stops before AIM runs the solver or creates a folder.</p>
 configuration and settings with what you reviewed. If something changed,
 AIM reports <code class="docutils literal notranslate"><span class="pre">AIM:StaleReview</span></code>. Check the changes and validate again.
 To check and run a case in one step, use <code class="docutils literal notranslate"><span class="pre">aim.run_case(file)</span></code>.</p>
-<p>For your own study, put the case and its inputs in a folder where AIM
-can save results. You can give MATLAB the full path to the case file.
+<p>For your own study, put the case and its inputs in a separate folder
+where AIM can save results. You can give MATLAB the full path to the case file.
 Inside the file, use paths relative to that folder and keep all inputs
 within it. If you pass a MATLAB structure, paths start at <code class="docutils literal notranslate"><span class="pre">pwd</span></code>.</p>
 <p>A schema checks the structure of the JSON file. MATLAB also checks the
@@ -636,7 +640,7 @@ against the original measurements.</p>
 <p>For each gas, set <code class="docutils literal notranslate"><span class="pre">file</span></code> to the path of a <code class="docutils literal notranslate"><span class="pre">.bliso</span></code> file or enter the
 <code class="docutils literal notranslate"><span class="pre">model</span></code> and named <code class="docutils literal notranslate"><span class="pre">parameters</span></code> yourself. You can mix both approaches.
 Here’s how to enter methane by hand in the
-<a class="reference download internal" download="" href="_downloads/3f3910d4a46120af97a805c6d5201b9d/mixpred-example.json"><span class="xref download myst">CH₄ and CO₂ example</span></a>.</p>
+<a class="reference download internal" download="" href="_downloads/da6306d655fea683965aa39651198445/mixpred-example.json"><span class="xref download myst">CH₄ and CO₂ example</span></a>.</p>
 <div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
 <span class="w">  </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"CH4"</span><span class="p">,</span>
 <span class="w">  </span><span class="nt">"feed_fraction"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.5</span><span class="p">,</span>
@@ -718,10 +722,11 @@ optional MATLAB output <code class="docutils literal notranslate"><span class="p
 simulation.</p>
 <section id="stop-and-resume">
 <h3>Stop and resume<a class="headerlink" href="#stop-and-resume" title="Link to this heading">#</a></h3>
-<p>Run this example from the AIM folder. BreakLab passes the elapsed time
-in seconds to <code class="docutils literal notranslate"><span class="pre">&#64;(t)</span> <span class="pre">t</span> <span class="pre">&gt;=</span> <span class="pre">0.62</span></code>. When the function returns true, it
-asks the solver to stop. Pass the function to <code class="docutils literal notranslate"><span class="pre">aim.run_case</span></code> in MATLAB.
-The JSON file holds only data.</p>
+<p>Run this example from <code class="docutils literal notranslate"><span class="pre">examples/api</span></code>. Here <code class="docutils literal notranslate"><span class="pre">c</span></code> is a MATLAB structure,
+so AIM uses the current folder to find the bed configuration and the
+saved checkpoint. BreakLab passes the elapsed time in seconds to
+<code class="docutils literal notranslate"><span class="pre">&#64;(t)</span> <span class="pre">t</span> <span class="pre">&gt;=</span> <span class="pre">0.62</span></code>. When the function returns true, it asks the solver
+to stop.</p>
 <div class="highlight-matlab notranslate"><div class="highlight"><pre><span></span><span class="n">c</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nb">jsondecode</span><span class="p">(</span><span class="nb">fileread</span><span class="p">(</span><span class="s">'breaklab-example.json'</span><span class="p">));</span>
 <span class="n">review</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">aim</span><span class="p">.</span><span class="n">validate_case</span><span class="p">(</span><span class="n">c</span><span class="p">);</span>
 <span class="nb">assert</span><span class="p">(</span><span class="n">review</span><span class="p">.</span><span class="n">valid</span><span class="p">)</span>

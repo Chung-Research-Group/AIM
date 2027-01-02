@@ -19,7 +19,7 @@
         1,
         1000000
       ],
-      "file": "manuscript_data/Section-8.2-BreakLab Isothermal Case Study/IsoFit Isotherm Fitting/CH4.bliso"
+      "file": "input-files/CH4.bliso"
     },
     {
       "name": "CO2",
@@ -31,7 +31,7 @@
         1,
         1000000
       ],
-      "file": "manuscript_data/Section-8.2-BreakLab Isothermal Case Study/IsoFit Isotherm Fitting/CO2.bliso"
+      "file": "input-files/CO2.bliso"
     }
   ]
 }

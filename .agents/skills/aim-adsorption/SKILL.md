@@ -9,6 +9,9 @@ Use the AIM case API for calculations. Identify whether the user wants
 a proposed case, validation only, an executed calculation or an explanation
 of an existing result. Honor that boundary.
 
+For a supplied example, look in `examples/api/` in the AIM checkout.
+Pass the full path to the JSON file so AIM finds its `input-files/` folder.
+
 To prepare or validate a case, follow [Prepare a case](references/case-preparation.md)
 and the relevant module guide below. Record known gas and adsorbent labels
 in fit cases. Check user-supplied conditions against the files before

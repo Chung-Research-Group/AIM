@@ -9,3 +9,8 @@ src/Isotherm_fitting_diffT.m whitespace=cr-at-eol
 src/parse_aif.m whitespace=cr-at-eol
 src/ProcessInputParameters.m whitespace=cr-at-eol
 src/Virial_fitting.m whitespace=cr-at-eol
+
+# Keep the API samples identical to the original measurements and IsoFit exports.
+# The MOF-801 CSVs use CRLF. write_bliso ends each report with a blank line.
+examples/api/input-files/CO2_MOF-801_*.csv -text whitespace=cr-at-eol
+examples/api/input-files/*.bliso whitespace=-blank-at-eof

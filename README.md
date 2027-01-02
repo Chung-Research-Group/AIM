@@ -95,8 +95,11 @@ to compare two fits and check the answer against the saved results.
 To run a study from MATLAB, open the AIM folder and run `addpath('src')`.
 Start with the [MATLAB API guide](https://chung-research-group.github.io/AIM/matlab-api.html),
 [prepare your own case](https://chung-research-group.github.io/AIM/prepare-case.html)
-or browse the [six examples](tutorial/READme.md). To revisit a calculation,
-see [saved results and exports](https://chung-research-group.github.io/AIM/saved-results.html).
+or follow the [example guides](tutorial/READme.md). To run all six
+cases in a separate workspace, copy [examples/api](examples/api/)
+with its `input-files/` subfolder.
+
+To revisit a calculation, see [saved results and exports](https://chung-research-group.github.io/AIM/saved-results.html).
 Look up individual commands in the
 [API reference](https://chung-research-group.github.io/AIM/api-reference.html).
 

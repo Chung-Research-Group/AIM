@@ -13,14 +13,22 @@ desktop app only.
 
 ## Compare two isotherms
 
-In MATLAB, open the AIM folder that contains `src`. The
-[example case](../isofit-example.json) fits SS-Langmuir and Toth to
-[35 measurements of CO₂ uptake on MOF-801](../input-files/CO2_MOF-801_298.csv)
+The [example case](../examples/api/isofit-example.json) fits SS-Langmuir and Toth to
+[35 measurements of CO₂ uptake on MOF-801](../examples/api/input-files/CO2_MOF-801_298.csv)
 at 298 K. Both fits use the trust-region-reflective algorithm and give
 every measurement the same weight.
 
+In MATLAB, start in the AIM folder that contains `src`. Add the source
+folder to the path, then open the folder with the example cases.
+
 ```matlab
-addpath('src')
+addpath(fullfile(pwd,'src'))
+cd(fullfile('examples','api'))
+```
+
+Keep `examples/api` as the current folder while you try the example.
+
+```matlab
 file = 'isofit-example.json';
 review = aim.validate_case(file);
 if ~review.valid
@@ -61,7 +69,8 @@ end
 Passing `review.review_id` lets AIM check that the case still matches
 the one you reviewed. Validate again if you change a measurement, model,
 setting or study folder. To validate and run in one step, call
-`aim.run_case(file)`. Each run has its own folder.
+`aim.run_case(file)`. Each example run has its own folder under
+`examples/api/aim-runs/`.
 
 If you only need the summary, you can omit the second output, `fits`.
 For each successful model, `fits{k}` contains `fitted_params`, `predicted`,
@@ -88,7 +97,7 @@ regression test allows an absolute RMSE difference of `1e-7` mol/kg.
 
 ## Prepare your own study
 
-Save the JSON case in your study folder. If your measurements are in
+Save your JSON case in a separate study folder. If your measurements are in
 a subfolder named `input-files`, for example, set `data.file` to a path
 such as `input-files/CO2_MOF-801_298.csv`. If you pass a MATLAB structure
 instead, MATLAB's current folder becomes the study folder.
@@ -170,7 +179,8 @@ P₀ before fitting. Correct any conflicting or invalid values first.
 ### Change an initial guess or bound
 
 The example below changes the guess and bounds for the SS-Langmuir
-affinity parameter `b`. Run it from the AIM folder. Look in
+affinity parameter `b`. Run it from `examples/api` so MATLAB can find
+the measurements listed in the structure. Look in
 `review.resolved.candidates` for parameter names, units and defaults.
 Group all changes to a parameter in one entry and keep the guess
 within the bounds.
@@ -272,5 +282,5 @@ MATLAB writes the result to the job log as JSON. An invalid, partial
 or failed run returns a nonzero exit code. On Linux, omit `-wait`.
 
 ```text
-matlab -wait -batch "addpath('src'); r = aim.run_case('isofit-example.json'); disp(jsonencode(r)); assert(strcmp(r.status,'completed'))"
+matlab -wait -batch "addpath('src'); r = aim.run_case(fullfile('examples','api','isofit-example.json')); disp(jsonencode(r)); assert(strcmp(r.status,'completed'))"
 ```

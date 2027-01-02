@@ -61,9 +61,9 @@ the original data unchanged.
            CO2_MOF-801_298.csv
 
 To follow the example exactly, save the
-:download:`CO₂ measurements <../../input-files/CO2_MOF-801_298.csv>`
+:download:`CO₂ measurements <../../examples/api/input-files/CO2_MOF-801_298.csv>`
 in ``input-files`` and the
-:download:`IsoFit template <../../isofit-example.json>` in ``my-study``.
+:download:`IsoFit template <../../examples/api/isofit-example.json>` in ``my-study``.
 With your own data you can use any filename. Update ``data.file`` in
 the template to match.
 
@@ -83,7 +83,7 @@ as text. Check the values and units after conversion.
 
 The first lines of the supplied file look like this.
 
-.. literalinclude:: ../../input-files/CO2_MOF-801_298.csv
+.. literalinclude:: ../../examples/api/input-files/CO2_MOF-801_298.csv
    :lines: 1-8
    :language: text
 
@@ -123,7 +123,7 @@ that the pressure is relative. HeatFit requires absolute pressure.
 Open ``isofit-example.json`` in a text editor. The template fits
 SS-Langmuir and Toth to the same measurements.
 
-.. literalinclude:: ../../isofit-example.json
+.. literalinclude:: ../../examples/api/isofit-example.json
    :language: json
 
 **What you need to set**
@@ -227,8 +227,8 @@ parameter files or bed configuration that the case refers to.
 
    .. tab-item:: HeatFit
 
-      Download the :download:`Clausius–Clapeyron case <../../heatfit-example.json>`
-      or the :download:`Virial case <../../virial-example.json>`.
+      Download the :download:`Clausius–Clapeyron case <../../examples/api/heatfit-example.json>`
+      or the :download:`Virial case <../../examples/api/virial-example.json>`.
 
       Use one file per temperature, at least two distinct temperatures,
       absolute pressure and common units. If the files omit temperature,
@@ -241,7 +241,7 @@ parameter files or bed configuration that the case refers to.
 
    .. tab-item:: MixPred
 
-      Download the :download:`MixPred case <../../mixpred-example.json>`.
+      Download the :download:`MixPred case <../../examples/api/mixpred-example.json>`.
 
       Choose ``IAST`` or ``EDSL``. Give the pressure range in Pa. If you
       omit point count or spacing, check the :doc:`grid defaults <api-reference>`
@@ -253,7 +253,7 @@ parameter files or bed configuration that the case refers to.
 
    .. tab-item:: BreakLab
 
-      Download the :download:`BreakLab case <../../breaklab-example.json>`.
+      Download the :download:`BreakLab case <../../examples/api/breaklab-example.json>`.
 
       Use **Save JSON** in :doc:`breaklab` to create a separate bed
       configuration called ``bed.json``. Put it beside your API case.
@@ -273,7 +273,7 @@ parameter files or bed configuration that the case refers to.
 
    .. tab-item:: Connected workflow
 
-      Download the :download:`workflow case <../../workflow-example.json>`.
+      Download the :download:`workflow case <../../examples/api/workflow-example.json>`.
 
       Name one adsorbent and each gas. Select a compatible model and
       supply a new fit or a saved fit ID for each component. Include

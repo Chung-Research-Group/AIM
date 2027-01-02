@@ -442,10 +442,12 @@
 
   <section id="examples-and-downloads">
 <span id="matlab-examples"></span><h1>Examples and downloads<a class="headerlink" href="#examples-and-downloads" title="Link to this heading">#</a></h1>
-<p>All six cases come with the <a class="reference internal" href="installation.html#run-from-source"><span class="std std-ref">AIM source files</span></a>.
-Keep the JSON files in the AIM folder beside <code class="docutils literal notranslate"><span class="pre">src</span></code> so the file paths
-in each case still point to the supplied data. To use your own
-measurements, follow <a class="reference internal" href="prepare-case.html"><span class="doc">Preparing your own case</span></a>.</p>
+<p>The <a class="reference internal" href="installation.html#run-from-source"><span class="std std-ref">AIM source files</span></a> include six cases in
+<code class="docutils literal notranslate"><span class="pre">examples/api/</span></code>. Each JSON file reads measurements, isotherm parameters
+or a bed configuration from the <code class="docutils literal notranslate"><span class="pre">input-files/</span></code> folder beside it.</p>
+<p>To run the examples elsewhere, copy the whole <code class="docutils literal notranslate"><span class="pre">examples/api/</span></code> folder.
+The individual downloads below contain only the JSON settings. You can
+use them as <a class="reference internal" href="prepare-case.html"><span class="doc">templates for your own data</span></a>.</p>
 <section id="choose-a-study">
 <span id="six-runnable-matlab-cases"></span><span id="case-examples"></span><span id="id1"></span><h2>Choose a study<a class="headerlink" href="#choose-a-study" title="Link to this heading">#</a></h2>
 <p>The checks below use the results from MATLAB R2025b on Windows.</p>
@@ -460,7 +462,7 @@ IsoFit</div>
 Compare your results with <a class="reference internal" href="isofit-api.html"><span class="doc">the two fits</span></a>.</p>
 </div>
 <div class="sd-card-footer docutils">
-<p class="sd-card-text"><a class="reference download internal" download="" href="_downloads/4936e116f6997ea85b5bffaeb9d889cc/isofit-example.json"><code class="xref download docutils literal notranslate"><span class="pre">isofit-example.json</span></code></a></p>
+<p class="sd-card-text"><a class="reference download internal" download="" href="_downloads/c0ba01f1ea67812febd73f8ca0b7e4b7/isofit-example.json"><code class="xref download docutils literal notranslate"><span class="pre">isofit-example.json</span></code></a></p>
 </div>
 </div>
 </div>
@@ -473,7 +475,7 @@ HeatFit · Clausius–Clapeyron</div>
 ΔH was −25.77 kJ/mol. Check the solver trials for warnings.</p>
 </div>
 <div class="sd-card-footer docutils">
-<p class="sd-card-text"><a class="reference download internal" download="" href="_downloads/b9613c0dccd9d9f6ca4093637cffac1f/heatfit-example.json"><code class="xref download docutils literal notranslate"><span class="pre">heatfit-example.json</span></code></a></p>
+<p class="sd-card-text"><a class="reference download internal" download="" href="_downloads/26a2070e210ec868a8f48af6f5a88e29/heatfit-example.json"><code class="xref download docutils literal notranslate"><span class="pre">heatfit-example.json</span></code></a></p>
 </div>
 </div>
 </div>
@@ -486,7 +488,7 @@ HeatFit · Virial</div>
 coefficients, ΔH at zero uptake was −27.31 kJ/mol.</p>
 </div>
 <div class="sd-card-footer docutils">
-<p class="sd-card-text"><a class="reference download internal" download="" href="_downloads/457fda7506ab1d6afb880c84007cad1f/virial-example.json"><code class="xref download docutils literal notranslate"><span class="pre">virial-example.json</span></code></a></p>
+<p class="sd-card-text"><a class="reference download internal" download="" href="_downloads/b210fec6c0ac4b527ddcde04356cac0a/virial-example.json"><code class="xref download docutils literal notranslate"><span class="pre">virial-example.json</span></code></a></p>
 </div>
 </div>
 </div>
@@ -499,7 +501,7 @@ MixPred</div>
 CH₄ and CO₂ mixture, six pressures fell outside its measured range.</p>
 </div>
 <div class="sd-card-footer docutils">
-<p class="sd-card-text"><a class="reference download internal" download="" href="_downloads/3f3910d4a46120af97a805c6d5201b9d/mixpred-example.json"><code class="xref download docutils literal notranslate"><span class="pre">mixpred-example.json</span></code></a></p>
+<p class="sd-card-text"><a class="reference download internal" download="" href="_downloads/da6306d655fea683965aa39651198445/mixpred-example.json"><code class="xref download docutils literal notranslate"><span class="pre">mixpred-example.json</span></code></a></p>
 </div>
 </div>
 </div>
@@ -512,7 +514,7 @@ BreakLab</div>
 reaches 3. The desktop walkthrough uses 1,500 seconds.</p>
 </div>
 <div class="sd-card-footer docutils">
-<p class="sd-card-text"><a class="reference download internal" download="" href="_downloads/816cd0cae37121ddf327389998648bed/breaklab-example.json"><code class="xref download docutils literal notranslate"><span class="pre">breaklab-example.json</span></code></a></p>
+<p class="sd-card-text"><a class="reference download internal" download="" href="_downloads/24ab7704e2344fafeee9d00b3967d513/breaklab-example.json"><code class="xref download docutils literal notranslate"><span class="pre">breaklab-example.json</span></code></a></p>
 </div>
 </div>
 </div>
@@ -525,7 +527,7 @@ Connected workflow</div>
 used 32 solver starts. Reusing both fits required no new starts.</p>
 </div>
 <div class="sd-card-footer docutils">
-<p class="sd-card-text"><a class="reference download internal" download="" href="_downloads/7b7e73597fd9cd92dc22e03fb9babcc1/workflow-example.json"><code class="xref download docutils literal notranslate"><span class="pre">workflow-example.json</span></code></a></p>
+<p class="sd-card-text"><a class="reference download internal" download="" href="_downloads/52819488be6dfd169c8591938b2de18c/workflow-example.json"><code class="xref download docutils literal notranslate"><span class="pre">workflow-example.json</span></code></a></p>
 </div>
 </div>
 </div>
@@ -537,8 +539,10 @@ inputs. Extend the simulation to estimate breakthrough times.</p>
 <section id="run-a-case">
 <span id="review-the-inputs"></span><span id="getting-started"></span><span id="api-start"></span><h2>Run a case<a class="headerlink" href="#run-a-case" title="Link to this heading">#</a></h2>
 <p>After <a class="reference internal" href="matlab-api.html#api-requirements"><span class="std std-ref">setting up MATLAB</span></a>, run these commands
-from the AIM folder. Change <code class="docutils literal notranslate"><span class="pre">file</span></code> to any of the filenames above.</p>
-<div class="highlight-matlab notranslate"><div class="highlight"><pre><span></span><span class="n">file</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">'mixpred-example.json'</span><span class="p">;</span>
+from the AIM folder. Replace <code class="docutils literal notranslate"><span class="pre">mixpred-example.json</span></code> with any filename
+above. If you copied the examples elsewhere, set <code class="docutils literal notranslate"><span class="pre">study</span></code> to that folder.</p>
+<div class="highlight-matlab notranslate"><div class="highlight"><pre><span></span><span class="n">study</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nb">fullfile</span><span class="p">(</span><span class="nb">pwd</span><span class="p">,</span><span class="s">'examples'</span><span class="p">,</span><span class="s">'api'</span><span class="p">);</span>
+<span class="n">file</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nb">fullfile</span><span class="p">(</span><span class="n">study</span><span class="p">,</span><span class="s">'mixpred-example.json'</span><span class="p">);</span>
 <span class="n">review</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">aim</span><span class="p">.</span><span class="n">validate_case</span><span class="p">(</span><span class="n">file</span><span class="p">);</span>
 <span class="nb">disp</span><span class="p">(</span><span class="n">review</span><span class="p">.</span><span class="n">issues</span><span class="p">)</span>
 <span class="nb">disp</span><span class="p">(</span><span class="n">review</span><span class="p">.</span><span class="n">warnings</span><span class="p">)</span>
@@ -557,10 +561,15 @@ are correct, run the following block.</p>
 <span class="k">end</span>
 </pre></div>
 </div>
-<p id="reopen-the-result">Check the <a class="reference internal" href="api-reference.html#api-status"><span class="std std-ref">run status</span></a> and keep the run ID.
-Use <a class="reference internal" href="api-reference.html#api-get-result"><span class="std std-ref">aim.get_result</span></a> to reopen the
-<a class="reference internal" href="saved-results.html"><span class="doc">saved results</span></a> later.
-For help interpreting the results, see <a class="reference internal" href="isofit-api.html"><span class="doc">IsoFit</span></a>,
+<p id="reopen-the-result">Check the <a class="reference internal" href="api-reference.html#api-status"><span class="std std-ref">run status</span></a> and keep the run ID. AIM saves
+the example results in <code class="docutils literal notranslate"><span class="pre">examples/api/aim-runs/</span></code>. To reopen a run, pass
+the folder containing the JSON file to <a class="reference internal" href="api-reference.html#api-get-result"><span class="std std-ref">aim.get_result</span></a>.</p>
+<div class="highlight-matlab notranslate"><div class="highlight"><pre><span></span><span class="n">saved</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">aim</span><span class="p">.</span><span class="n">get_result</span><span class="p">(</span><span class="n">result</span><span class="p">.</span><span class="n">run_id</span><span class="p">,</span><span class="n">study</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>If you ran an earlier example from the AIM root, use that folder as
+<code class="docutils literal notranslate"><span class="pre">study</span></code> to reopen its <a class="reference internal" href="saved-results.html"><span class="doc">saved results</span></a>.</p>
+<p>For help interpreting the results, see <a class="reference internal" href="isofit-api.html"><span class="doc">IsoFit</span></a>,
 <a class="reference internal" href="module-cases.html"><span class="doc">HeatFit, MixPred and BreakLab</span></a> or the
 <a class="reference internal" href="workflow.html"><span class="doc">CALF-20 workflow</span></a>.</p>
 </section>
@@ -570,13 +579,13 @@ For help interpreting the results, see <a class="reference internal" href="isofi
 the AIM folder. Save them side by side in a new folder.</p>
 <ul class="simple">
 <li><p><a class="reference download internal" download="" href="_downloads/033d35ba344be7d28b7b168ab5f134f5/isofit-example.json"><code class="xref download docutils literal notranslate"><span class="pre">Portable</span> <span class="pre">IsoFit</span> <span class="pre">case</span></code></a></p></li>
-<li><p><a class="reference download internal" download="" href="_downloads/25e81c2b2c029daf1241efc2447b3dc6/CO2_MOF-801_298.csv"><code class="xref download docutils literal notranslate"><span class="pre">CO2_MOF-801_298.csv</span></code></a></p></li>
+<li><p><a class="reference download internal" download="" href="_downloads/1d9d4c4dfe8265f9d09f0a3455579268/CO2_MOF-801_298.csv"><code class="xref download docutils literal notranslate"><span class="pre">CO2_MOF-801_298.csv</span></code></a></p></li>
 </ul>
 <p>Both case files are named <code class="docutils literal notranslate"><span class="pre">isofit-example.json</span></code>. The portable copy
-reads units and temperature from the CSV beside it. The version in the
-AIM folder expects <code class="docutils literal notranslate"><span class="pre">input-files/CO2_MOF-801_298.csv</span></code>. Use the full path to
-the portable JSON file for <code class="docutils literal notranslate"><span class="pre">file</span></code> in the commands above. AIM saves the
-results in that study folder.</p>
+reads units and temperature from the CSV beside it. The version in
+<code class="docutils literal notranslate"><span class="pre">examples/api/</span></code> expects <code class="docutils literal notranslate"><span class="pre">input-files/CO2_MOF-801_298.csv</span></code>. For the
+portable copy, set <code class="docutils literal notranslate"><span class="pre">study</span></code> to your new folder and use
+<code class="docutils literal notranslate"><span class="pre">file</span> <span class="pre">=</span> <span class="pre">fullfile(study,'isofit-example.json');</span></code> in the commands above.</p>
 </section>
 <section id="version-1-case-schemas">
 <h2>Version 1 case schemas<a class="headerlink" href="#version-1-case-schemas" title="Link to this heading">#</a></h2>

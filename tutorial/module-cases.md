@@ -13,19 +13,25 @@ To use fitted isotherms in MixPred and BreakLab, follow the
 
 | File | What it runs | Format |
 |---|---|---|
-| [heatfit-example.json](../heatfit-example.json) | Clausius–Clapeyron with a 298 K reference | [HeatFit schema](./heatfit-case.schema.json) |
-| [virial-example.json](../virial-example.json) | Virial on the same three isotherms | [HeatFit schema](./heatfit-case.schema.json) |
-| [mixpred-example.json](../mixpred-example.json) | IAST for CH₄ and CO₂ | [MixPred schema](./mixpred-case.schema.json) |
-| [breaklab-example.json](../breaklab-example.json) | A three-second isothermal simulation | [BreakLab schema](./breaklab-case.schema.json) |
+| [heatfit-example.json](../examples/api/heatfit-example.json) | Clausius–Clapeyron with a 298 K reference | [HeatFit schema](./heatfit-case.schema.json) |
+| [virial-example.json](../examples/api/virial-example.json) | Virial on the same three isotherms | [HeatFit schema](./heatfit-case.schema.json) |
+| [mixpred-example.json](../examples/api/mixpred-example.json) | IAST for CH₄ and CO₂ | [MixPred schema](./mixpred-case.schema.json) |
+| [breaklab-example.json](../examples/api/breaklab-example.json) | A three-second isothermal simulation | [BreakLab schema](./breaklab-case.schema.json) |
 
 ## Review a case and run it
 
-In MATLAB, open the AIM folder that contains `src`. The script below
-checks the HeatFit example. To try another case, change `file` to one
-of the other filenames in the table.
+In MATLAB, start in the AIM folder that contains `src`. Run these two
+commands once to open the examples.
 
 ```matlab
-addpath('src')
+addpath(fullfile(pwd,'src'))
+cd(fullfile('examples','api'))
+```
+
+The script below checks the HeatFit case. To try another case, stay
+in `examples/api` and change `file` to another filename in the table.
+
+```matlab
 file = 'heatfit-example.json';
 review = aim.validate_case(file);
 if review.valid
@@ -53,8 +59,8 @@ configuration and settings with what you reviewed. If something changed,
 AIM reports `AIM:StaleReview`. Check the changes and validate again.
 To check and run a case in one step, use `aim.run_case(file)`.
 
-For your own study, put the case and its inputs in a folder where AIM
-can save results. You can give MATLAB the full path to the case file.
+For your own study, put the case and its inputs in a separate folder
+where AIM can save results. You can give MATLAB the full path to the case file.
 Inside the file, use paths relative to that folder and keep all inputs
 within it. If you pass a MATLAB structure, paths start at `pwd`.
 
@@ -180,7 +186,7 @@ against the original measurements.
 For each gas, set `file` to the path of a `.bliso` file or enter the
 `model` and named `parameters` yourself. You can mix both approaches.
 Here's how to enter methane by hand in the
-[CH₄ and CO₂ example](../mixpred-example.json).
+[CH₄ and CO₂ example](../examples/api/mixpred-example.json).
 
 ```json
 {
@@ -266,10 +272,11 @@ simulation.
 
 ### Stop and resume
 
-Run this example from the AIM folder. BreakLab passes the elapsed time
-in seconds to `@(t) t >= 0.62`. When the function returns true, it
-asks the solver to stop. Pass the function to `aim.run_case` in MATLAB.
-The JSON file holds only data.
+Run this example from `examples/api`. Here `c` is a MATLAB structure,
+so AIM uses the current folder to find the bed configuration and the
+saved checkpoint. BreakLab passes the elapsed time in seconds to
+`@(t) t >= 0.62`. When the function returns true, it asks the solver
+to stop.
 
 ```matlab
 c = jsondecode(fileread('breaklab-example.json'));
