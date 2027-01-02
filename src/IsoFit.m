@@ -1,7 +1,7 @@
-classdef IsoFitPreview < matlab.apps.AppBase
-    %ISOFITPREVIEW Try the redesigned IsoFit workspace from the AIM source.
-    %   IsoFitPreview opens an empty workspace.
-    %   app = IsoFitPreview(filename) imports a single isotherm.
+classdef IsoFit < matlab.apps.AppBase
+    %ISOFIT Fit a pure-component isotherm at one temperature.
+    %   IsoFit opens an empty workspace.
+    %   app = IsoFit(filename) imports a single isotherm.
 
     properties (SetAccess = private)
         UIFigure
@@ -28,7 +28,7 @@ classdef IsoFitPreview < matlab.apps.AppBase
     end
 
     methods
-        function app = IsoFitPreview(filename, visible)
+        function app = IsoFit(filename, visible)
             if nargin < 2
                 visible = 'on';
             end
@@ -146,7 +146,7 @@ classdef IsoFitPreview < matlab.apps.AppBase
     methods (Access = private)
         function connect_controls(app)
             ui = app.UI;
-            app.UIFigure.CloseRequestFcn = @(~,~) app.close_preview();
+            app.UIFigure.CloseRequestFcn = @(~,~) app.close_module();
             ui.Workspace.ButtonPushedFcn = @(~,~) app.choose_workspace();
             ui.Export.ButtonPushedFcn = @(~,~) app.save_as('parameters');
             ui.ExportPlot.ButtonPushedFcn = @(~,~) app.save_as('isotherm');
@@ -219,7 +219,7 @@ classdef IsoFitPreview < matlab.apps.AppBase
             parent = app.UIFigure;
             state = parent.WindowState;
             style = parent.WindowStyle;
-            app.SettingsFigure = aim.fit.isofit_settings_preview(app.UI, app.Models, ...
+            app.SettingsFigure = aim.fit.isofit_settings(app.UI, app.Models, ...
                 app.default_parameters(), app.Overrides, @(values) app.apply_bounds(values), ...
                 @() aim.ui.restore_window(parent, style, state));
         end
@@ -656,7 +656,7 @@ classdef IsoFitPreview < matlab.apps.AppBase
             end
         end
 
-        function close_preview(app)
+        function close_module(app)
             if app.confirm_discard()
                 delete(app);
             end

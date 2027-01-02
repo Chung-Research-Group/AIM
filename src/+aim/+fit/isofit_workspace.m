@@ -1,5 +1,5 @@
 function ui = isofit_workspace(fig, models)
-%ISOFIT_WORKSPACE Create the controls for the single-temperature preview.
+%ISOFIT_WORKSPACE Create the controls for the IsoFit workspace.
     ui = aim.ui.workspace(fig, 'IsoFit', 'Fit Isotherm');
     ui.Export.Text = 'Export parameters...';
     ui.Export.Tooltip = 'Save the fitted isotherm as a .bliso file.';

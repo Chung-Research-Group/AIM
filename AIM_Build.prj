@@ -95,7 +95,7 @@
       <file>${PROJECT_ROOT}\src\+aim\+fit\isofit_defaults.m</file>
       <file>${PROJECT_ROOT}\src\+aim\+fit\isofit_parameters.m</file>
       <file>${PROJECT_ROOT}\src\+aim\+fit\run_isofit.m</file>
-      <file>${PROJECT_ROOT}\src\+aim\+fit\isofit_settings_preview.m</file>
+      <file>${PROJECT_ROOT}\src\+aim\+fit\isofit_settings.m</file>
       <file>${PROJECT_ROOT}\src\+aim\+fit\isofit_workspace.m</file>
       <file>${PROJECT_ROOT}\src\+aim\+fit\isotherm_layers.m</file>
       <file>${PROJECT_ROOT}\src\+aim\+io\read_bliso.m</file>
@@ -109,7 +109,7 @@
       <file>${PROJECT_ROOT}\src\+aim\+ui\finish_layout.m</file>
       <file>${PROJECT_ROOT}\src\+aim\+ui\make_grid.m</file>
       <file>${PROJECT_ROOT}\src\+aim\+ui\pin.m</file>
-      <file>${PROJECT_ROOT}\src\+aim\+ui\preview_help.m</file>
+      <file>${PROJECT_ROOT}\src\+aim\+ui\module_help.m</file>
       <file>${PROJECT_ROOT}\src\+aim\+ui\restore_window.m</file>
       <file>${PROJECT_ROOT}\src\+aim\+ui\result_formats.m</file>
       <file>${PROJECT_ROOT}\src\+aim\+ui\result_state.m</file>
@@ -130,8 +130,8 @@
       <file>${PROJECT_ROOT}\src\Adsorption_step_IAST_Non_Iso.m</file>
       <file>${PROJECT_ROOT}\src\aim_launcher.m</file>
       <file>${PROJECT_ROOT}\src\AIM_logo.png</file>
-      <file>${PROJECT_ROOT}\src\AIMModulePreview.m</file>
-      <file>${PROJECT_ROOT}\src\BreakLabPreview.m</file>
+      <file>${PROJECT_ROOT}\src\AIMModule.m</file>
+      <file>${PROJECT_ROOT}\src\BreakLab.m</file>
       <file>${PROJECT_ROOT}\src\calculate_fit_uncertainty.m</file>
       <file>${PROJECT_ROOT}\src\calculate_heatfit_uncertainty.m</file>
       <file>${PROJECT_ROOT}\src\confidence_limits.m</file>
@@ -142,7 +142,7 @@
       <file>${PROJECT_ROOT}\src\EDSL_func_mix_pred_app.m</file>
       <file>${PROJECT_ROOT}\src\get_intro_string.m</file>
       <file>${PROJECT_ROOT}\src\heat_plot.m</file>
-      <file>${PROJECT_ROOT}\src\HeatFitPreview.m</file>
+      <file>${PROJECT_ROOT}\src\HeatFit.m</file>
       <file>${PROJECT_ROOT}\src\IAST_func_mix_pred_app_NR.m</file>
       <file>${PROJECT_ROOT}\src\IAST_func_NR.m</file>
       <file>${PROJECT_ROOT}\src\icons\BreakLab.svg</file>
@@ -153,7 +153,7 @@
       <file>${PROJECT_ROOT}\src\iso_fit_settings.mlapp</file>
       <file>${PROJECT_ROOT}\src\iso_info.mlapp</file>
       <file>${PROJECT_ROOT}\src\iso_params_parsing.m</file>
-      <file>${PROJECT_ROOT}\src\IsoFitPreview.m</file>
+      <file>${PROJECT_ROOT}\src\IsoFit.m</file>
       <file>${PROJECT_ROOT}\src\Isotherm_fit_GUI.mlapp</file>
       <file>${PROJECT_ROOT}\src\Isotherm_fit_GUI_diffT.mlapp</file>
       <file>${PROJECT_ROOT}\src\isotherm_derivatives.m</file>
@@ -165,7 +165,7 @@
       <file>${PROJECT_ROOT}\src\isotherm_plots.m</file>
       <file>${PROJECT_ROOT}\src\Jacobian.m</file>
       <file>${PROJECT_ROOT}\src\Main_app.mlapp</file>
-      <file>${PROJECT_ROOT}\src\MixPredPreview.m</file>
+      <file>${PROJECT_ROOT}\src\MixPred.m</file>
       <file>${PROJECT_ROOT}\src\mixture_plots.m</file>
       <file>${PROJECT_ROOT}\src\mixture_prediction.mlapp</file>
       <file>${PROJECT_ROOT}\src\molebalances.m</file>

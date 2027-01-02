@@ -100,13 +100,13 @@ function loaded = open_module(parent,name,files)
         if isempty(windows)
             switch name
                 case 'IsoFit'
-                    module = IsoFitPreview([],parent.Visible);
+                    module = IsoFit([],parent.Visible);
                 case 'HeatFit'
-                    module = HeatFitPreview([],parent.Visible);
+                    module = HeatFit([],parent.Visible);
                 case 'MixPred'
-                    module = MixPredPreview([],parent.Visible);
+                    module = MixPred([],parent.Visible);
                 case 'BreakLab'
-                    module = BreakLabPreview([],parent.Visible);
+                    module = BreakLab([],parent.Visible);
             end
         else
             module = windows(1).UserData;

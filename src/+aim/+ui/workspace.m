@@ -1,5 +1,5 @@
 function ui = workspace(fig, module, action)
-%WORKSPACE Common layout for the AIM interface previews.
+%WORKSPACE Common layout for the AIM desktop modules.
     ui.blue = [29 95 167] / 255;
     ui.ink = [32 43 56] / 255;
     ui.muted = [82 97 115] / 255;
@@ -46,7 +46,7 @@ function ui = workspace(fig, module, action)
     info.RowHeight = {'1x'};
     ui.Workspace = uibutton(header, 'Text', 'Workspace...', 'BackgroundColor', paper);
     ui.Help = uibutton(header, 'Text', 'Help', 'BackgroundColor', paper);
-    ui.Help.ButtonPushedFcn = @(~,~) uialert(fig,aim.ui.preview_help(module), ...
+    ui.Help.ButtonPushedFcn = @(~,~) uialert(fig,aim.ui.module_help(module), ...
         ['Using ' module],'Interpreter','html','Icon','info');
     left = uigridlayout(body, [2 1]);
     left.Layout.Row = 2;

@@ -1,12 +1,12 @@
-classdef MixPredPreview < AIMModulePreview
-    %MIXPREDPREVIEW Enter or import pure-component isotherms for mixture prediction.
+classdef MixPred < AIMModule
+    %MIXPRED Enter or import pure-component isotherms for mixture prediction.
     properties (SetAccess = private)
         Parameters = zeros(9,0)
     end
 
     methods
-        function app = MixPredPreview(files, visible)
-            app@AIMModulePreview('MixPred','Predict');
+        function app = MixPred(files, visible)
+            app@AIMModule('MixPred','Predict');
             if nargin<2
                 visible = 'on';
             end

@@ -1,5 +1,5 @@
-classdef HeatFitPreview < AIMModulePreview
-    %HEATFITPREVIEW Fit isotherms at several measured temperatures.
+classdef HeatFit < AIMModule
+    %HEATFIT Fit isotherms at several measured temperatures.
     properties (SetAccess = private)
         SettingsFigure = []
     end
@@ -9,8 +9,8 @@ classdef HeatFitPreview < AIMModulePreview
     end
 
     methods
-        function app = HeatFitPreview(files, visible)
-            app@AIMModulePreview('HeatFit','Estimate Heat');
+        function app = HeatFit(files, visible)
+            app@AIMModule('HeatFit','Estimate Heat');
             if nargin < 2
                 visible = 'on';
             end
@@ -327,7 +327,7 @@ classdef HeatFitPreview < AIMModulePreview
             style = fig.WindowStyle;
             state = fig.WindowState;
             items = [app.Models,{'Heat and multiplier','Virial'}];
-            app.SettingsFigure = aim.fit.isofit_settings_preview(app.UI,items,app.defaults(),app.Overrides, ...
+            app.SettingsFigure = aim.fit.isofit_settings(app.UI,items,app.defaults(),app.Overrides, ...
                 @(values) app.apply(values),@() aim.ui.restore_window(fig,style,state),app.selected_model());
         end
 

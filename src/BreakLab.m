@@ -1,5 +1,5 @@
-classdef BreakLabPreview < AIMModulePreview
-    %BREAKLABPREVIEW Edit a complete BreakLab case and inspect simulation results.
+classdef BreakLab < AIMModule
+    %BREAKLAB Edit a complete BreakLab case and inspect simulation results.
     properties (SetAccess = private)
         Config
         Partial = false
@@ -12,8 +12,8 @@ classdef BreakLabPreview < AIMModulePreview
     end
 
     methods
-        function app = BreakLabPreview(file,visible)
-            app@AIMModulePreview('BreakLab','Run');
+        function app = BreakLab(file,visible)
+            app@AIMModule('BreakLab','Run');
             if nargin<2
                 visible = 'on';
             end

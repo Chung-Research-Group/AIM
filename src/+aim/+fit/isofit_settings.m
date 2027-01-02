@@ -1,5 +1,5 @@
-function fig = isofit_settings_preview(ui, models, defaults, overrides, apply, return_focus, model)
-%ISOFIT_SETTINGS_PREVIEW Edit a copy of the guesses and bounds until Apply.
+function fig = isofit_settings(ui, models, defaults, overrides, apply, return_focus, model)
+%ISOFIT_SETTINGS Edit a copy of the guesses and bounds until Apply.
     if nargin < 7
         model = ui.Model.Value;
     end

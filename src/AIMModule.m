@@ -1,5 +1,5 @@
-classdef AIMModulePreview < matlab.apps.AppBase
-    %AIMMODULEPREVIEW Shared window, file dialogs, plots and result controls.
+classdef AIMModule < matlab.apps.AppBase
+    %AIMMODULE Shared window, file dialogs, plots and result controls.
     properties (SetAccess = protected)
         UIFigure
         UI
@@ -15,7 +15,7 @@ classdef AIMModulePreview < matlab.apps.AppBase
     end
 
     methods
-        function app = AIMModulePreview(module, action)
+        function app = AIMModule(module, action)
             app.UIFigure = uifigure('Visible','off','Position',[100 100 1146 753]);
             ui = aim.ui.workspace(app.UIFigure, module, action);
             ui.Views = uitabgroup(ui.Main);

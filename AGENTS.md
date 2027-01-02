@@ -12,9 +12,9 @@
   Keep their `input-files/` folder beside the JSON files when copying
   them. The version 1 schemas are in `tutorial/`.
 - For a source change, start at the repository root in MATLAB with
-  `addpath('src')`. Use `Main_app` for the launcher. The programmatic
-  workspaces are `IsoFitPreview`, `HeatFitPreview`, `MixPredPreview` and
-  `BreakLabPreview`. Check which interface calls the code being changed.
+  `addpath('src')`. Use `Main_app` for the launcher. The desktop modules
+  are `IsoFit`, `HeatFit`, `MixPred` and `BreakLab`. Check which
+  interface calls the code being changed.
 - Use qualified names such as `aim.fit.isofit_defaults`. Add only `src`
   to the MATLAB path. The folders under `src/+aim` are package namespaces
   and `private` holds implementation details.
