@@ -18,7 +18,7 @@ results when available.
 
 ## [Unreleased]
 
-## 1.1.0 — Pending release
+## [1.1.0] — 2027-01-02
 
 The [Windows installer](bin/README.md) (`bin/AIM_Installer_v_1.1.0.exe`)
 includes all four desktop modules and downloads any missing MATLAB Runtime
@@ -152,7 +152,8 @@ studies described by Hassan et al. in *Computer Physics Communications*
 Use the [1.0.0 source code] and [1.0.0 case study files] as the reference
 when comparing later AIM results with Sections 8.1–8.4 of the paper.
 
-[Unreleased]: https://github.com/Chung-Research-Group/AIM/compare/v1.0.0...main
+[Unreleased]: https://github.com/Chung-Research-Group/AIM/compare/v1.1.0...main
+[1.1.0]: https://github.com/Chung-Research-Group/AIM/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/Chung-Research-Group/AIM/releases/tag/v1.0.0
 [1.0.0 source code]: https://github.com/Chung-Research-Group/AIM/tree/v1.0.0/src
 [1.0.0 case study files]: https://github.com/Chung-Research-Group/AIM/tree/v1.0.0/manuscript_data
