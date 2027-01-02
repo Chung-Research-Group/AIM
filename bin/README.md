@@ -30,9 +30,9 @@ MATLAB Runtime R2025b components from MathWorks during installation, so
 keep your internet connection active. An existing R2024a installation
 supports the original AIM version and cannot run AIM 1.1.0.
 
-If AIM 1.0 is already installed, keep the new default folder,
-`Pusan National University\AIM 1.1.0` under Program Files. This keeps
-the new application files separate from those in the original `AIM` folder.
+The default installation folder is `C:\Program Files\AIM\1.1.0\`.
+If you already have AIM 1.0, keep this folder separate from the original
+installation in `C:\Program Files\Pusan National University\AIM\`.
 Check the version in the lower-right corner of the launcher.
 
 Open AIM, select a case under **Examples** and choose **Open**. Review

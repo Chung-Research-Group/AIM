@@ -54,7 +54,8 @@ and [run](https://www.mathworks.com/help/matlab/ref/run.html).
 
 1. Check `AIM_Build/for_testing/readme.txt` for MATLAB Runtime R2025b.
    Confirm that the version in `AIM_Build.prj` matches `aim.app_version()`
-   and that the installer name and installation folder use the same version.
+   and that the installer name and default folder (`%ProgramFiles%\AIM\1.1.0\`)
+   use the same version.
    Launch `AIM.exe` and check that the launcher displays **AIM v1.1.0**.
 2. Run `AIM_Installer_v_1.1.0.exe` from `AIM_Build/for_redistribution/` on
    a Windows machine without MATLAB. [Web delivery](https://www.mathworks.com/help/compiler/compiler.package.installer.html)

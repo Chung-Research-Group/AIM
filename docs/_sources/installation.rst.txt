@@ -13,8 +13,8 @@ Use **AIM 1.1.0** on 64-bit Windows to work with the four
 2. Follow the `checksum instructions <https://github.com/Chung-Research-Group/AIM/blob/main/bin/README.md#check-the-download>`_
    and run the installer. Stay connected to the internet so it can download
    any missing MATLAB Runtime R2025b components from MathWorks.
-3. If you already have AIM 1.0, keep the default ``AIM 1.1.0`` installation
-   folder so the two sets of application files stay separate.
+3. The default installation folder is ``C:\Program Files\AIM\1.1.0\``.
+   If AIM 1.0 is already installed, keep the two versions in separate folders.
 4. Open AIM. To try a sample calculation, choose a case under **Examples**
    and select **Open**. Review the inputs before you run it.
 

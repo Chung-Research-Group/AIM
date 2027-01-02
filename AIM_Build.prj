@@ -16,7 +16,7 @@
     <param.description>AIM provides a graphical environment for adsorption isotherm fitting, isosteric heat estimation, mixture adsorption prediction and multicomponent fixed-bed breakthrough simulation. Developed by the Chung Research Group at Pusan National University.</param.description>
     <param.screenshot>${PROJECT_ROOT}\src\AIM_logo.png</param.screenshot>
     <param.guid />
-    <param.installpath.string>\Pusan National University\AIM 1.1.0\</param.installpath.string>
+    <param.installpath.string>\AIM\1.1.0\</param.installpath.string>
     <param.installpath.combo>option.installpath.programfiles</param.installpath.combo>
     <param.logo />
     <param.install.notes />
